@@ -7,7 +7,7 @@ export const INSTAGRAM_URL = "https://instagram.com/the_nails_biter";
 export const INSTAGRAM_HANDLE = "@the_nails_biter"; // shown next to Instagram buttons
 
 // TODO replace: display phone number
-export const PHONE = "+977-XXXXXXXXXX";
+export const PHONE = "+977-9810154664";
 
 // TODO replace: studio email
 export const EMAIL = "hello@example.com";
@@ -22,8 +22,8 @@ export const ADDRESS = "Nayabazar, Kathmandu — opposite Paradise Banquet";
 
 // Open day/hours rows shown in Booking + Contact sections
 export const OPENING_HOURS = [
-  { days: "Sunday — Friday", time: "10:00 AM – 7:00 PM" },
-  { days: "Saturday", time: "11:00 AM – 6:00 PM" },
+  { days: "Sunday — Friday", time: "10:00 AM - 7:00 PM" },
+  { days: "Saturday", time: "11:00 AM - 6:00 PM" },
 ];
 
 // ── SERVICES ─────────────────────────────────────────────────
@@ -52,8 +52,7 @@ export const SERVICE_CATEGORIES = [
   },
   {
     title: "Refills & Removal",
-    image:
-      "https://images.pexels.com/photos/16041439/pexels-photo-16041439.jpeg?auto=compress&cs=tinysrgb&w=800",
+    image: "",
     items: [
       {
         name: "Gel Refill",
@@ -71,8 +70,7 @@ export const SERVICE_CATEGORIES = [
   },
   {
     title: "Nail Art & Design",
-    image:
-      "https://images.pexels.com/photos/34835305/pexels-photo-34835305.jpeg?auto=compress&cs=tinysrgb&w=800",
+    image: "",
     items: [
       {
         name: "Design",
@@ -121,8 +119,7 @@ export const GALLERY = [
 export const HERO_IMAGE = "https://i.imgur.com/RtEyciV.jpeg";
 
 // ── ABOUT SECTION ────────────────────────────────────────────
-export const ABOUT_IMAGE =
-  "https://images.pexels.com/photos/10401643/pexels-photo-10401643.jpeg?auto=compress&cs=tinysrgb&w=900";
+export const ABOUT_IMAGE = "https://i.imgur.com/bLkcTLi.jpeg";
 
 // ── TESTIMONIALS ─────────────────────────────────────────────
 // Placeholder reviews — replace with real client quotes.
