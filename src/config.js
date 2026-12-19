@@ -79,37 +79,21 @@ export const SERVICE_CATEGORIES = [
         price: "Rs. 30–200",
         unit: "per finger",
         note: "Price depends on the art design",
-        image:
-          "https://images.pexels.com/photos/34835305/pexels-photo-34835305.jpeg?auto=compress&cs=tinysrgb&w=800",
+        image: "https://i.imgur.com/Fj7LUmq.jpeg",
       },
       {
         name: "Stones",
         price: "Rs. 10–250",
         unit: "per piece",
         note: "Price depends on the stone type",
-        image:
-          "https://images.pexels.com/photos/9697759/pexels-photo-9697759.png?auto=compress&cs=tinysrgb&w=800",
+        image: "https://i.imgur.com/VHHi42S.jpeg",
       },
       {
         name: "Cat Eye",
         price: "Rs. 80",
         unit: "per nail",
         note: "Choose from our catalog",
-        image:
-          "https://images.pexels.com/photos/3997384/pexels-photo-3997384.jpeg?auto=compress&cs=tinysrgb&w=800",
-      },
-    ],
-  },
-  {
-    title: "Foot Care",
-    image:
-      "https://images.pexels.com/photos/6954960/pexels-photo-6954960.jpeg?auto=compress&cs=tinysrgb&w=800",
-    items: [
-      {
-        name: "Gel Polish (Feet)",
-        price: "Rs. XXX", // TODO replace: set your real price
-        image:
-          "https://images.pexels.com/photos/6954960/pexels-photo-6954960.jpeg?auto=compress&cs=tinysrgb&w=800",
+        image: "https://i.imgur.com/u8EGlSE.jpeg",
       },
     ],
   },

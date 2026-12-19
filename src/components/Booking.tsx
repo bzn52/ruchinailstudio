@@ -31,7 +31,7 @@ const EMPTY: Form = {
 export default function Booking({
   preselected,
 }: {
-  preselected: string | null;
+  preselected: { service: string; key: number } | null;
 }) {
   const [form, setForm] = useState<Form>(EMPTY);
   const [errors, setErrors] = useState<Partial<Record<keyof Form, string>>>({});
@@ -40,7 +40,7 @@ export default function Booking({
   // A "Book" click in Services preselects the service here
   useEffect(() => {
     if (preselected) {
-      setForm((f) => ({ ...f, service: preselected }));
+      setForm((f) => ({ ...f, service: preselected.service }));
       setSent(false);
     }
   }, [preselected]);

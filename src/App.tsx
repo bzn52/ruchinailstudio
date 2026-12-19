@@ -16,10 +16,13 @@ import WhatsAppFloat from "./components/WhatsAppFloat";
  *  All editable content lives in src/config.js. */
 export default function App() {
   const [introDone, setIntroDone] = useState(false);
-  const [preselected, setPreselected] = useState<string | null>(null);
+  const [preselected, setPreselected] = useState<{
+    service: string;
+    key: number;
+  } | null>(null);
 
   const handleBook = useCallback(
-    (service: string) => setPreselected(service),
+    (service: string) => setPreselected({ service, key: Date.now() }),
     [],
   );
 

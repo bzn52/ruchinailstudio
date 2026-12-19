@@ -1,6 +1,6 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, X } from "lucide-react";
 import { FadeUp, SectionHeading } from "./ui";
 import { SERVICE_CATEGORIES } from "../config";
 
@@ -13,6 +13,21 @@ export default function Services({
 }) {
   const reduce = useReducedMotion();
   const [hovered, setHovered] = useState<string | null>(null);
+  // Tap-to-enlarge photo (mobile / tablet, where there is no hover preview)
+  const [photo, setPhoto] = useState<{ src: string; name: string } | null>(
+    null,
+  );
+
+  useEffect(() => {
+    if (!photo) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setPhoto(null);
+    document.body.style.overflow = "hidden";
+    window.addEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = "";
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [photo]);
 
   return (
     <section
@@ -50,8 +65,14 @@ export default function Services({
                     <FadeUp key={s.name} delay={i * 0.05}>
                       <div
                         className="group relative border-b border-wine/15"
-                        onMouseEnter={() => setHovered(s.name)}
-                        onMouseLeave={() => setHovered(null)}
+                        // Hover state for real mouse pointers only — on touch screens a tap
+                        // would otherwise leave the row stuck in its hovered look.
+                        onPointerEnter={(e) =>
+                          e.pointerType === "mouse" && setHovered(s.name)
+                        }
+                        onPointerLeave={(e) =>
+                          e.pointerType === "mouse" && setHovered(null)
+                        }
                       >
                         {/* Burgundy fill that sweeps in on hover */}
                         <div
@@ -65,7 +86,27 @@ export default function Services({
                           aria-hidden="true"
                         />
 
-                        <div className="relative z-10 grid grid-cols-[1fr_auto] items-center gap-4 px-0 py-5 transition-colors duration-500 sm:grid-cols-[1fr_auto_auto] sm:gap-8 sm:px-4 sm:py-7">
+                        <div className="relative z-10 grid grid-cols-[auto_1fr_auto] items-center gap-4 px-0 py-4 transition-colors duration-500 sm:grid-cols-[auto_1fr_auto_auto] sm:gap-6 sm:px-4 sm:py-6 lg:grid-cols-[1fr_auto_auto] lg:gap-8 lg:py-7">
+                          {/* Thumbnail — tap to enlarge (hidden on desktop, which has the hover preview) */}
+                          <button
+                            type="button"
+                            onClick={() =>
+                              setPhoto({
+                                src: s.image ?? cat.image,
+                                name: s.name,
+                              })
+                            }
+                            aria-label={`View photo: ${s.name}`}
+                            className="arch hairline relative z-20 block h-20 w-16 shrink-0 border-wine/20 p-0.5 sm:h-24 sm:w-20 lg:hidden"
+                          >
+                            <img
+                              src={s.image ?? cat.image}
+                              alt=""
+                              loading="lazy"
+                              className="arch h-full w-full object-cover"
+                            />
+                          </button>
+
                           {/* Name + note (+ price on mobile) */}
                           <div className="min-w-0">
                             <h4
@@ -146,10 +187,10 @@ export default function Services({
                             href="#booking"
                             onClick={() => onBook(s.name)}
                             aria-label={`Book ${s.name} — ${s.price}${s.unit ? " " + s.unit : ""}`}
-                            className={`flex h-11 w-11 items-center justify-center rounded-full border transition-all duration-500 ${
+                            className={`flex h-11 w-11 items-center justify-center rounded-full border transition-all duration-500 after:absolute after:inset-0 after:z-10 after:cursor-pointer ${
                               active
                                 ? "border-cream text-cream"
-                                : "border-wine/30 text-wine hover:bg-wine hover:text-cream"
+                                : "border-wine/30 text-wine [@media(hover:hover)]:hover:bg-wine [@media(hover:hover)]:hover:text-cream"
                             }`}
                           >
                             <ArrowUpRight
@@ -174,6 +215,43 @@ export default function Services({
           </p>
         </FadeUp>
       </div>
+
+      {/* Photo viewer (mobile / tablet) */}
+      <AnimatePresence>
+        {photo && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: reduce ? 0.15 : 0.3 }}
+            className="fixed inset-0 z-[80] flex flex-col items-center justify-center bg-wine-deep/95 p-5 backdrop-blur-sm"
+            role="dialog"
+            aria-modal="true"
+            aria-label={photo.name}
+            onClick={() => setPhoto(null)}
+          >
+            <button
+              type="button"
+              onClick={() => setPhoto(null)}
+              aria-label="Close photo"
+              className="absolute right-5 top-5 flex h-12 w-12 items-center justify-center rounded-full border border-cream-faint text-cream transition-colors hover:bg-cream hover:text-wine"
+            >
+              <X className="h-5 w-5" />
+            </button>
+            <motion.img
+              key={photo.src}
+              src={photo.src}
+              alt={photo.name}
+              initial={{ opacity: 0, scale: reduce ? 1 : 0.92 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: reduce ? 0.15 : 0.4, ease: "easeOut" }}
+              className="max-h-[75vh] max-w-full rounded-2xl border border-cream-faint object-contain"
+              onClick={(e) => e.stopPropagation()}
+            />
+            <p className="mt-5 font-serif text-2xl text-cream">{photo.name}</p>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </section>
   );
 }
