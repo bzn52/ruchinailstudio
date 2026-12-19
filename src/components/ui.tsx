@@ -31,11 +31,19 @@ export function GrainOverlay() {
   return <div className="grain-overlay" aria-hidden="true" />;
 }
 
+// Set to false (or delete the marked block inside <Intro>) when the studio opens.
+const SHOW_OPENING_SOON = true;
+
 /** Full-page load intro: logo fades/scales in over deep burgundy, then curtain lifts. */
 export function Intro({ done }: { done: () => void }) {
   const reduce = useReducedMotion();
   useEffect(() => {
-    const t = setTimeout(done, reduce ? 400 : 2200);
+    // With reduced motion the intro is normally very short; hold it a little longer
+    // so "Opening Soon" can still be read.
+    const t = setTimeout(
+      done,
+      reduce ? (SHOW_OPENING_SOON ? 1600 : 400) : 2200,
+    );
     return () => clearTimeout(t);
   }, [done, reduce]);
 
@@ -46,7 +54,7 @@ export function Intro({ done }: { done: () => void }) {
       animate={{ y: "-100%" }}
       transition={{
         duration: reduce ? 0.2 : 0.8,
-        delay: reduce ? 0.3 : 1.6,
+        delay: reduce ? (SHOW_OPENING_SOON ? 1.3 : 0.3) : 1.6,
         ease: [0.76, 0, 0.24, 1],
       }}
       aria-hidden="true"
@@ -63,6 +71,18 @@ export function Intro({ done }: { done: () => void }) {
           alt=""
           className="h-36 w-auto object-contain sm:h-44"
         />
+        {/* ── OPENING SOON (temporary — remove this block when you open) ── */}
+        {SHOW_OPENING_SOON && (
+          <motion.p
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.5, duration: 0.8, ease: "easeOut" }}
+            className="font-serif text-2xl font-light italic tracking-wide text-cream sm:text-3xl"
+          >
+            Opening Soon
+          </motion.p>
+        )}
+        {/* ── end OPENING SOON ── */}
         <Sparkle className="h-4 w-4 text-cream-dim animate-spin-slow" />
       </motion.div>
     </motion.div>
