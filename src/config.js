@@ -1,12 +1,11 @@
 // TODO replace: WhatsApp number in international format, digits only (no +, spaces or dashes)
 export const WHATSAPP_NUMBER = "9779810154664";
 
-// TODO replace: full Instagram profile URL
 export const INSTAGRAM_URL = "https://www.instagram.com/ruchi_nail_studio/";
 
 export const INSTAGRAM_HANDLE = "@ruchi_nail_studio"; // shown next to Instagram buttons
 
-// TODO replace: display phone number
+// Display phone number
 export const PHONE = "+977-9810154664";
 
 // TODO replace: Google Maps embed URL.
@@ -23,8 +22,8 @@ export const ADDRESS = "Nayabazar, Kathmandu — opposite Paradise Banquet";
 
 // Open day/hours rows shown in Booking + Contact sections
 export const OPENING_HOURS = [
-  { days: "Sunday — Friday", time: "10:00 AM – 7:00 PM" },
-  { days: "Saturday", time: "11:00 AM – 6:00 PM" },
+  { days: "Sunday — Friday", time: "10:00 AM - 7:00 PM" },
+  { days: "Saturday", time: "11:00 AM - 6:00 PM" },
 ];
 
 // ── SERVICES ─────────────────────────────────────────────────
@@ -53,8 +52,7 @@ export const SERVICE_CATEGORIES = [
   },
   {
     title: "Refills & Removal",
-    image:
-      "https://images.pexels.com/photos/16041439/pexels-photo-16041439.jpeg?auto=compress&cs=tinysrgb&w=800",
+    image: "",
     items: [
       {
         name: "Gel Refill",
@@ -72,32 +70,28 @@ export const SERVICE_CATEGORIES = [
   },
   {
     title: "Nail Art & Design",
-    image:
-      "https://images.pexels.com/photos/34835305/pexels-photo-34835305.jpeg?auto=compress&cs=tinysrgb&w=800",
+    image: "",
     items: [
       {
         name: "Design",
         price: "Rs. 30–200",
         unit: "per finger",
         note: "Price depends on the art design",
-        image:
-          "https://images.pexels.com/photos/34835305/pexels-photo-34835305.jpeg?auto=compress&cs=tinysrgb&w=800",
+        image: "https://i.imgur.com/Fj7LUmq.jpeg",
       },
       {
         name: "Stones",
         price: "Rs. 10–250",
         unit: "per piece",
         note: "Price depends on the stone type",
-        image:
-          "https://images.pexels.com/photos/9697759/pexels-photo-9697759.png?auto=compress&cs=tinysrgb&w=800",
+        image: "https://i.imgur.com/VHHi42S.jpeg",
       },
       {
         name: "Cat Eye",
         price: "Rs. 80",
         unit: "per nail",
         note: "Choose from our catalog",
-        image:
-          "https://images.pexels.com/photos/3997384/pexels-photo-3997384.jpeg?auto=compress&cs=tinysrgb&w=800",
+        image: "https://i.imgur.com/u8EGlSE.jpeg",
       },
     ],
   },
@@ -125,8 +119,7 @@ export const GALLERY = [
 export const HERO_IMAGE = "https://i.imgur.com/RtEyciV.jpeg";
 
 // ── ABOUT SECTION ────────────────────────────────────────────
-export const ABOUT_IMAGE =
-  "https://images.pexels.com/photos/10401643/pexels-photo-10401643.jpeg?auto=compress&cs=tinysrgb&w=900";
+export const ABOUT_IMAGE = "https://i.imgur.com/bLkcTLi.jpeg";
 
 // ── TESTIMONIALS ─────────────────────────────────────────────
 // Placeholder reviews — replace with real client quotes.
