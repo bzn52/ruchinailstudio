@@ -67,7 +67,7 @@ export default function Booking({
     if (!validate()) return;
     // Prefilled WhatsApp message with the booking details
     const msg = [
-      `Hello R Nail Studio! I'd like to book an appointment.`,
+      `Hello Ruchi Nail Studio! I'd like to book an appointment.`,
       ``,
       `Name: ${form.name}`,
       `Phone: ${form.phone}`,
@@ -147,7 +147,7 @@ export default function Booking({
               </dl>
               <a
                 href={waLink(
-                  "Hello R Nail Studio! I have a question about appointments.",
+                  "Hello Ruchi Nail Studio! I have a question about appointments.",
                 )}
                 target="_blank"
                 rel="noreferrer"

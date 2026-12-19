@@ -8,11 +8,11 @@ export default function WhatsAppFloat() {
   return (
     <motion.a
       href={waLink(
-        "Hello R Nail Studio! I'd like to ask about booking an appointment.",
+        "Hello Ruchi Nail Studio! I'd like to ask about booking an appointment.",
       )}
       target="_blank"
       rel="noreferrer"
-      aria-label="Chat with R Nail Studio on WhatsApp"
+      aria-label="Chat with Ruchi Nail Studio on WhatsApp"
       initial={{ opacity: 0, scale: 0.6 }}
       animate={{ opacity: 1, scale: 1 }}
       transition={{ delay: reduce ? 0.5 : 3.2, duration: 0.5, ease: "easeOut" }}

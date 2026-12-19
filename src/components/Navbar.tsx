@@ -55,12 +55,12 @@ export default function Navbar() {
           <a
             href="#top"
             className="flex items-center gap-3"
-            aria-label="R Nail Studio — home"
+            aria-label="Ruchi Nail Studio — home"
           >
             <img
               src="/logo.png"
-              alt="R Nail Studio logo"
-              className="h-10 w-10 sm:h-11 sm:w-11 object-contain"
+              alt="Ruchi Nail Studio logo"
+              className={`w-auto object-contain transition-all duration-500 ${scrolled ? "h-11 sm:h-12" : "h-14 sm:h-16"}`}
             />
           </a>
 
@@ -87,7 +87,7 @@ export default function Navbar() {
               href={INSTAGRAM_URL}
               target="_blank"
               rel="noreferrer"
-              aria-label="R Nail Studio on Instagram"
+              aria-label="Ruchi Nail Studio on Instagram"
               className="text-cream/70 transition-colors hover:text-cream"
             >
               <Instagram className="h-5 w-5" />
@@ -132,8 +132,8 @@ export default function Navbar() {
             <div className="flex items-center justify-between px-5 py-5">
               <img
                 src="/logo.png"
-                alt="R Nail Studio logo"
-                className="h-10 w-10 object-contain"
+                alt="Ruchi Nail Studio logo"
+                className="h-14 w-auto object-contain"
               />
               <button
                 type="button"

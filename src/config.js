@@ -7,10 +7,7 @@ export const INSTAGRAM_URL = "https://instagram.com/the_nails_biter";
 export const INSTAGRAM_HANDLE = "@the_nails_biter"; // shown next to Instagram buttons
 
 // TODO replace: display phone number
-export const PHONE = "+977-9810154664";
-
-// TODO replace: studio email
-export const EMAIL = "hello@example.com";
+export const PHONE = "+977-XXXXXXXXXX";
 
 // TODO replace: Google Maps embed URL.
 // How: open Google Maps, search your location, click "Share" → "Embed a map",
@@ -18,12 +15,16 @@ export const EMAIL = "hello@example.com";
 export const MAPS_EMBED_URL =
   "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d220.7554810027564!2d85.30344287440963!3d27.714578491118267!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39eb18fa9b9f5d37%3A0x46948fca1d4d8eea!2sP873%2BRFM%2C%20Kathmandu%2C%20Bagmati%20Province%2044600!5e0!3m2!1sen!2snp!4v1797616859698!5m2!1sen!2snp";
 
+// "Visit" link — opens the exact same spot as the map above (coordinates taken from the embed).
+export const MAPS_LINK =
+  "https://www.google.com/maps?q=27.714578491118267,85.30344287440963";
+
 export const ADDRESS = "Nayabazar, Kathmandu — opposite Paradise Banquet";
 
 // Open day/hours rows shown in Booking + Contact sections
 export const OPENING_HOURS = [
-  { days: "Sunday — Friday", time: "10:00 AM - 7:00 PM" },
-  { days: "Saturday", time: "11:00 AM - 6:00 PM" },
+  { days: "Sunday — Friday", time: "10:00 AM – 7:00 PM" },
+  { days: "Saturday", time: "11:00 AM – 6:00 PM" },
 ];
 
 // ── SERVICES ─────────────────────────────────────────────────
@@ -52,7 +53,8 @@ export const SERVICE_CATEGORIES = [
   },
   {
     title: "Refills & Removal",
-    image: "",
+    image:
+      "https://images.pexels.com/photos/16041439/pexels-photo-16041439.jpeg?auto=compress&cs=tinysrgb&w=800",
     items: [
       {
         name: "Gel Refill",
@@ -70,28 +72,32 @@ export const SERVICE_CATEGORIES = [
   },
   {
     title: "Nail Art & Design",
-    image: "",
+    image:
+      "https://images.pexels.com/photos/34835305/pexels-photo-34835305.jpeg?auto=compress&cs=tinysrgb&w=800",
     items: [
       {
         name: "Design",
         price: "Rs. 30–200",
         unit: "per finger",
         note: "Price depends on the art design",
-        image: "https://i.imgur.com/Fj7LUmq.jpeg",
+        image:
+          "https://images.pexels.com/photos/34835305/pexels-photo-34835305.jpeg?auto=compress&cs=tinysrgb&w=800",
       },
       {
         name: "Stones",
         price: "Rs. 10–250",
         unit: "per piece",
         note: "Price depends on the stone type",
-        image: "https://i.imgur.com/VHHi42S.jpeg",
+        image:
+          "https://images.pexels.com/photos/9697759/pexels-photo-9697759.png?auto=compress&cs=tinysrgb&w=800",
       },
       {
         name: "Cat Eye",
         price: "Rs. 80",
         unit: "per nail",
         note: "Choose from our catalog",
-        image: "https://i.imgur.com/u8EGlSE.jpeg",
+        image:
+          "https://images.pexels.com/photos/3997384/pexels-photo-3997384.jpeg?auto=compress&cs=tinysrgb&w=800",
       },
     ],
   },
@@ -119,7 +125,8 @@ export const GALLERY = [
 export const HERO_IMAGE = "https://i.imgur.com/RtEyciV.jpeg";
 
 // ── ABOUT SECTION ────────────────────────────────────────────
-export const ABOUT_IMAGE = "https://i.imgur.com/bLkcTLi.jpeg";
+export const ABOUT_IMAGE =
+  "https://images.pexels.com/photos/10401643/pexels-photo-10401643.jpeg?auto=compress&cs=tinysrgb&w=900";
 
 // ── TESTIMONIALS ─────────────────────────────────────────────
 // Placeholder reviews — replace with real client quotes.

@@ -1,11 +1,11 @@
-import { Clock, Mail, MapPin, Phone, Instagram } from "lucide-react";
+import { Clock, MapPin, Phone, Instagram } from "lucide-react";
 import { FadeUp, RevealLines, SectionHeading } from "./ui";
 import {
   ADDRESS,
-  EMAIL,
   INSTAGRAM_URL,
   INSTAGRAM_HANDLE,
   MAPS_EMBED_URL,
+  MAPS_LINK,
   OPENING_HOURS,
   PHONE,
   waLink,
@@ -18,7 +18,7 @@ export default function Contact() {
       icon: MapPin,
       label: "Visit",
       value: ADDRESS,
-      href: `https://www.google.com/maps?q=${encodeURIComponent("Nayabazar, Kathmandu")}`,
+      href: MAPS_LINK,
       external: true,
     },
     {
@@ -27,7 +27,6 @@ export default function Contact() {
       value: PHONE,
       href: `tel:${PHONE.replace(/[^+\d]/g, "")}`,
     },
-    { icon: Mail, label: "Email", value: EMAIL, href: `mailto:${EMAIL}` },
     {
       icon: Instagram,
       label: "Instagram",
@@ -48,7 +47,7 @@ export default function Contact() {
       />
 
       <div className="relative mx-auto max-w-7xl px-5 sm:px-8">
-        <SectionHeading number="06" label="Find Us" />
+        <SectionHeading number="05" label="Find Us" />
 
         <div className="mt-6 grid grid-cols-1 gap-14 lg:grid-cols-2 lg:gap-20">
           {/* Left: heading + contact rows */}
@@ -120,7 +119,7 @@ export default function Contact() {
                 ))}
               </dl>
               <a
-                href={waLink("Hello R Nail Studio! I have a question.")}
+                href={waLink("Hello Ruchi Nail Studio! I have a question.")}
                 target="_blank"
                 rel="noreferrer"
                 className="mt-6 inline-block text-sm font-light text-cream underline underline-offset-4 transition-colors hover:text-cream-dim"
@@ -137,7 +136,7 @@ export default function Contact() {
                   Sepia/grayscale CSS filter keeps the map on-palette. */}
               <iframe
                 src={MAPS_EMBED_URL}
-                title="Map — R Nail Studio, Nayabazar, Kathmandu"
+                title="Map — Ruchi Nail Studio, Nayabazar, Kathmandu"
                 loading="lazy"
                 allowFullScreen
                 referrerPolicy="no-referrer-when-downgrade"

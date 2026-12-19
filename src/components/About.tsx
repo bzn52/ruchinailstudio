@@ -60,7 +60,7 @@ export default function About() {
                 {/* About image — swap in src/config.js (ABOUT_IMAGE) */}
                 <motion.img
                   src={ABOUT_IMAGE}
-                  alt="Inside R Nail Studio — a nail technician shaping a client's nails"
+                  alt="Inside Ruchi Nail Studio — a nail technician shaping a client's nails"
                   loading="lazy"
                   style={reduce ? undefined : { y: imgY }}
                   className="h-[110%] w-full scale-105 object-cover"
@@ -84,11 +84,11 @@ export default function About() {
             />
             <FadeUp delay={0.15}>
               <p className="mt-8 max-w-xl text-base font-light leading-relaxed text-wine/70 sm:text-lg">
-                R Nail Studio began with a simple belief: nail care in Kathmandu
-                deserves the same polish, precision and poetry as any atelier in
-                Paris or Seoul. Tucked into Nayabazar, opposite Paradise
-                Banquet, our studio is a quiet, light-filled space built around
-                you.
+                Ruchi Nail Studio began with a simple belief: nail care in
+                Kathmandu deserves the same polish, precision and poetry as any
+                atelier in Paris or Seoul. Tucked into Nayabazar, opposite
+                Paradise Banquet, our studio is a quiet, light-filled space
+                built around you.
               </p>
               <p className="mt-5 max-w-xl text-base font-light leading-relaxed text-wine/70 sm:text-lg">
                 Every appointment is unhurried. Every tool is sterilised. Every
@@ -133,9 +133,12 @@ export default function About() {
         >
           <Sparkle className="mx-auto mb-8 h-5 w-5 text-wine/40" />
           <blockquote className="font-serif text-3xl font-light italic leading-snug text-wine sm:text-5xl sm:leading-tight">
-            “Life is not perfect but your nails can be.”
+            “A woman’s hands tell her story before she says a word. We make sure
+            it’s a beautiful one.”
           </blockquote>
-          <p className="eyebrow mt-8 text-wine/60">— R Nail Studio</p>
+          <p className="eyebrow mt-8 text-wine/60">
+            — Ruchi Nail Studio Philosophy
+          </p>
         </FadeUp>
       </div>
     </section>

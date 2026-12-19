@@ -1,6 +1,6 @@
-import { Instagram, Phone, Mail, MessageCircle } from "lucide-react";
+import { Instagram, Phone, MessageCircle } from "lucide-react";
 import { Sparkle } from "./ui";
-import { EMAIL, INSTAGRAM_URL, PHONE, waLink } from "../config";
+import { INSTAGRAM_URL, PHONE, waLink } from "../config";
 
 const QUICK_LINKS = [
   { label: "Services", href: "#services" },
@@ -20,13 +20,13 @@ export default function Footer() {
           <a
             href="#top"
             className="flex items-center gap-4"
-            aria-label="Back to top — R Nail Studio"
+            aria-label="Back to top — Ruchi Nail Studio"
           >
             {/* Logo — placeholder /logo.png */}
             <img
               src="/logo.png"
-              alt="R Nail Studio logo"
-              className="h-14 w-14 object-contain"
+              alt="Ruchi Nail Studio logo"
+              className="h-24 w-auto object-contain sm:h-28"
             />
             <Sparkle className="h-4 w-4 text-cream-faint" />
           </a>
@@ -52,48 +52,41 @@ export default function Footer() {
               href={INSTAGRAM_URL}
               target="_blank"
               rel="noreferrer"
-              aria-label="R Nail Studio on Instagram"
+              aria-label="Ruchi Nail Studio on Instagram"
               className="flex h-11 w-11 items-center justify-center rounded-full border border-cream-faint text-cream-dim transition-colors duration-300 hover:bg-cream hover:text-wine"
             >
               <Instagram className="h-[18px] w-[18px]" />
             </a>
             <a
-              href={waLink("Hello R Nail Studio!")}
+              href={waLink("Hello Ruchi Nail Studio!")}
               target="_blank"
               rel="noreferrer"
-              aria-label="Message R Nail Studio on WhatsApp"
+              aria-label="Message Ruchi Nail Studio on WhatsApp"
               className="flex h-11 w-11 items-center justify-center rounded-full border border-cream-faint text-cream-dim transition-colors duration-300 hover:bg-cream hover:text-wine"
             >
               <MessageCircle className="h-[18px] w-[18px]" />
             </a>
             <a
               href={`tel:${PHONE.replace(/[^+\d]/g, "")}`}
-              aria-label="Call R Nail Studio"
+              aria-label="Call Ruchi Nail Studio"
               className="flex h-11 w-11 items-center justify-center rounded-full border border-cream-faint text-cream-dim transition-colors duration-300 hover:bg-cream hover:text-wine"
             >
               <Phone className="h-[18px] w-[18px]" />
-            </a>
-            <a
-              href={`mailto:${EMAIL}`}
-              aria-label="Email R Nail Studio"
-              className="flex h-11 w-11 items-center justify-center rounded-full border border-cream-faint text-cream-dim transition-colors duration-300 hover:bg-cream hover:text-wine"
-            >
-              <Mail className="h-[18px] w-[18px]" />
             </a>
           </div>
         </div>
 
         {/* Oversized outlined wordmark */}
         <div className="mt-14 select-none text-center" aria-hidden="true">
-          <p className="outline-word whitespace-nowrap font-serif text-[clamp(3rem,11.5vw,10rem)] font-medium leading-none tracking-wide">
-            R NAIL STUDIO
+          <p className="outline-word whitespace-nowrap font-serif text-[clamp(1.6rem,7vw,6rem)] font-medium leading-none tracking-wide">
+            RUCHI NAIL STUDIO
           </p>
         </div>
 
         {/* Bottom bar */}
         <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-cream-ghost pt-8 sm:flex-row">
           <p className="text-xs font-light text-cream-dim">
-            © 2026 R Nail Studio. All rights reserved.
+            © 2026 Ruchi Nail Studio. All rights reserved.
           </p>
           <p className="eyebrow text-cream-dim">Nayabazar, Kathmandu</p>
         </div>

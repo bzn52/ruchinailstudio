@@ -9,7 +9,7 @@ import { motion, useReducedMotion, type Variants } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 
 /* ────────────────────────────────────────────────────────────
-   R Nail Studio — shared UI primitives
+   Ruchi Nail Studio — shared UI primitives
    ──────────────────────────────────────────────────────────── */
 
 /** Four-point sparkle motif (echoes the logo), as an inline SVG. */
@@ -58,7 +58,11 @@ export function Intro({ done }: { done: () => void }) {
         exit={{ opacity: 0 }}
         transition={{ duration: 0.9, ease: "easeOut" }}
       >
-        <img src="/logo.png" alt="" className="h-24 w-24 object-contain" />
+        <img
+          src="/logo.png"
+          alt=""
+          className="h-36 w-auto object-contain sm:h-44"
+        />
         <Sparkle className="h-4 w-4 text-cream-dim animate-spin-slow" />
       </motion.div>
     </motion.div>

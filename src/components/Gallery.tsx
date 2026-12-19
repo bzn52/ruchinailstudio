@@ -64,7 +64,7 @@ export default function Gallery() {
                 {/* Gallery placeholder — swap URLs in src/config.js (GALLERY) */}
                 <img
                   src={src}
-                  alt={`Nail art by R Nail Studio — look ${i + 1}`}
+                  alt={`Nail art by Ruchi Nail Studio — look ${i + 1}`}
                   loading="lazy"
                   className={`h-full w-full object-cover transition-transform duration-700 ease-out ${
                     reduce ? "" : "group-hover:scale-110"
@@ -147,7 +147,7 @@ export default function Gallery() {
             <motion.img
               key={active}
               src={GALLERY[active]}
-              alt={`Nail art by R Nail Studio — look ${active + 1}`}
+              alt={`Nail art by Ruchi Nail Studio — look ${active + 1}`}
               initial={{ opacity: 0, scale: reduce ? 1 : 0.92 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: reduce ? 0.15 : 0.4, ease: "easeOut" }}
