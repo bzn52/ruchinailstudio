@@ -27,18 +27,27 @@ export const OPENING_HOURS = [
 ];
 
 // ── SERVICES ─────────────────────────────────────────────────
-// Grouped by category. Edit names, prices and notes here — they appear in the
-// Services section AND in the booking form dropdown automatically.
+// Grouped by category. Edit names, prices, notes and images here — they appear in
+// the Services section AND in the booking form dropdown automatically.
 //   price: shown big      unit: small text under the price (optional)
 //   note:  small line under the service name (optional)
+//   image: hover preview photo for THIS service. Optional — if you remove it,
+//          the category's image is used instead.
 export const SERVICE_CATEGORIES = [
   {
     title: "Nail Extension",
-    image:
-      "https://images.pexels.com/photos/3997384/pexels-photo-3997384.jpeg?auto=compress&cs=tinysrgb&w=800",
+    image: "https://i.imgur.com/6wkaxm9.jpeg",
     items: [
-      { name: "Gel Extension", price: "Rs. 1,800" },
-      { name: "Gel Overlay on Natural Nail", price: "Rs. 1,200" },
+      {
+        name: "Gel Extension",
+        price: "Rs. 1,800",
+        image: "https://i.imgur.com/6wkaxm9.jpeg",
+      },
+      {
+        name: "Gel Overlay on Natural Nail",
+        price: "Rs. 1,200",
+        image: "https://i.imgur.com/Q5PiWxk.jpeg",
+      },
     ],
   },
   {
@@ -46,8 +55,18 @@ export const SERVICE_CATEGORIES = [
     image:
       "https://images.pexels.com/photos/16041439/pexels-photo-16041439.jpeg?auto=compress&cs=tinysrgb&w=800",
     items: [
-      { name: "Gel Refill", price: "Rs. 1,400" },
-      { name: "Removing", price: "Rs. 500" },
+      {
+        name: "Gel Refill",
+        price: "Rs. 1,400",
+        image:
+          "https://images.pexels.com/photos/4677845/pexels-photo-4677845.jpeg?auto=compress&cs=tinysrgb&w=800",
+      },
+      {
+        name: "Removing",
+        price: "Rs. 500",
+        image:
+          "https://images.pexels.com/photos/16041439/pexels-photo-16041439.jpeg?auto=compress&cs=tinysrgb&w=800",
+      },
     ],
   },
   {
@@ -60,18 +79,24 @@ export const SERVICE_CATEGORIES = [
         price: "Rs. 30–200",
         unit: "per finger",
         note: "Price depends on the art design",
+        image:
+          "https://images.pexels.com/photos/34835305/pexels-photo-34835305.jpeg?auto=compress&cs=tinysrgb&w=800",
       },
       {
         name: "Stones",
         price: "Rs. 10–250",
         unit: "per piece",
         note: "Price depends on the stone type",
+        image:
+          "https://images.pexels.com/photos/6954960/pexels-photo-6954960.jpeg?auto=compress&cs=tinysrgb&w=800",
       },
       {
         name: "Cat Eye",
         price: "Rs. 80",
         unit: "per nail",
         note: "Choose from our catalog",
+        image:
+          "https://images.pexels.com/photos/3997384/pexels-photo-3997384.jpeg?auto=compress&cs=tinysrgb&w=800",
       },
     ],
   },
@@ -79,7 +104,7 @@ export const SERVICE_CATEGORIES = [
 
 // Flat list (used where a simple list is handy)
 export const SERVICES = SERVICE_CATEGORIES.flatMap((c) =>
-  c.items.map((i) => ({ ...i, category: c.title, image: c.image })),
+  c.items.map((i) => ({ ...i, category: c.title, image: i.image ?? c.image })),
 );
 
 // ── GALLERY ──────────────────────────────────────────────────

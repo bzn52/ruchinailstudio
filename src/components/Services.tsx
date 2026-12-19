@@ -111,9 +111,9 @@ export default function Services({
                                 aria-hidden="true"
                               >
                                 <div className="arch hairline border-cream-faint p-1.5 shadow-2xl shadow-wine-deep/50">
-                                  {/* Category preview image — edit in src/config.js (SERVICE_CATEGORIES) */}
+                                  {/* Per-service image — edit in src/config.js (SERVICE_CATEGORIES); falls back to the category image */}
                                   <img
-                                    src={cat.image}
+                                    src={s.image ?? cat.image}
                                     alt=""
                                     loading="lazy"
                                     className="arch aspect-[3/4] w-full object-cover"

@@ -3,6 +3,7 @@ export type ServiceItem = {
   price: string;
   unit?: string;
   note?: string;
+  image?: string; // hover preview photo; falls back to the category image
 };
 
 export type ServiceCategory = {
