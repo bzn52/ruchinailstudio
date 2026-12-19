@@ -88,7 +88,7 @@ export const SERVICE_CATEGORIES = [
         unit: "per piece",
         note: "Price depends on the stone type",
         image:
-          "https://images.pexels.com/photos/6954960/pexels-photo-6954960.jpeg?auto=compress&cs=tinysrgb&w=800",
+          "https://images.pexels.com/photos/9697759/pexels-photo-9697759.png?auto=compress&cs=tinysrgb&w=800",
       },
       {
         name: "Cat Eye",
@@ -97,6 +97,19 @@ export const SERVICE_CATEGORIES = [
         note: "Choose from our catalog",
         image:
           "https://images.pexels.com/photos/3997384/pexels-photo-3997384.jpeg?auto=compress&cs=tinysrgb&w=800",
+      },
+    ],
+  },
+  {
+    title: "Foot Care",
+    image:
+      "https://images.pexels.com/photos/6954960/pexels-photo-6954960.jpeg?auto=compress&cs=tinysrgb&w=800",
+    items: [
+      {
+        name: "Gel Polish (Feet)",
+        price: "Rs. XXX", // TODO replace: set your real price
+        image:
+          "https://images.pexels.com/photos/6954960/pexels-photo-6954960.jpeg?auto=compress&cs=tinysrgb&w=800",
       },
     ],
   },
