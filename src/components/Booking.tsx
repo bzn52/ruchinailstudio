@@ -8,6 +8,7 @@ import {
 } from "lucide-react";
 import { FadeUp, RevealLines, SectionHeading, MagneticButton } from "./ui";
 import { SERVICE_CATEGORIES, OPENING_HOURS, PHONE, waLink } from "../config";
+import { track } from "../Analytics";
 
 type Form = {
   name: string;
@@ -65,6 +66,7 @@ export default function Booking({
   const onSubmit = (e: FormEvent) => {
     e.preventDefault();
     if (!validate()) return;
+    track("booking_submit", { service: form.service });
     // Prefilled WhatsApp message with the booking details
     const msg = [
       `Hello Ruchi Nail Studio! I'd like to book an appointment.`,

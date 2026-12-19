@@ -10,6 +10,7 @@ export default function WhatsAppFloat() {
       href={waLink(
         "Hello Ruchi Nail Studio! I'd like to ask about booking an appointment.",
       )}
+      data-track-location="whatsapp-float"
       target="_blank"
       rel="noreferrer"
       aria-label="Chat with Ruchi Nail Studio on WhatsApp"

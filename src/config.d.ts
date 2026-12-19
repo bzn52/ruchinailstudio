@@ -19,6 +19,7 @@ export type Testimonial = {
 };
 
 export const WHATSAPP_NUMBER: string;
+export const GA_MEASUREMENT_ID: string;
 export const INSTAGRAM_URL: string;
 export const INSTAGRAM_HANDLE: string;
 export const PHONE: string;

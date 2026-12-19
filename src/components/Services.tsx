@@ -192,6 +192,7 @@ export default function Services({
                           {/* Book arrow */}
                           <a
                             href="#booking"
+                            data-track-service={s.name}
                             onClick={() => onBook(s.name)}
                             aria-label={`Book ${s.name} — ${s.price}${s.unit ? " " + s.unit : ""}`}
                             className={`flex h-11 w-11 items-center justify-center rounded-full border transition-all duration-500 after:absolute after:inset-0 after:z-10 after:cursor-pointer ${
