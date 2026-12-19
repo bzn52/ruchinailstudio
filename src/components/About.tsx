@@ -133,12 +133,9 @@ export default function About() {
         >
           <Sparkle className="mx-auto mb-8 h-5 w-5 text-wine/40" />
           <blockquote className="font-serif text-3xl font-light italic leading-snug text-wine sm:text-5xl sm:leading-tight">
-            “A woman’s hands tell her story before she says a word. We make sure
-            it’s a beautiful one.”
+            “Life is not perfect but your nails can be.”
           </blockquote>
-          <p className="eyebrow mt-8 text-wine/60">
-            — Ruchi Nail Studio Philosophy
-          </p>
+          <p className="eyebrow mt-8 text-wine/60">— Ruchi Nail Studio</p>
         </FadeUp>
       </div>
     </section>
