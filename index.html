@@ -5,50 +5,102 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" type="image/png" href="/logo.png" />
 
-    <title>The R Studio | Nail Studio in Nayabazar, Kathmandu</title>
+    <title>Ruchi Nail Studio — Nail Studio in Kathmandu, Nepal</title>
     <meta
       name="description"
-      content="The R Studio is a luxury nail studio in Nayabazar, Kathmandu (opposite Paradise Banquet). Gel manicures, acrylic extensions, nail art, pedicures and bridal packages."
+      content="Ruchi Nail Studio in Nayabazar, Kathmandu: gel extensions, gel overlay, refills, removal and custom nail art. Book your appointment on WhatsApp."
     />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <link rel="canonical" href="https://ruchinailstudio.vercel.app/" />
+    <meta name="theme-color" content="#300206" />
 
-    <!-- Open Graph -->
+    <!-- Local / geo signals -->
+    <meta name="geo.region" content="NP-BA" />
+    <meta name="geo.placename" content="Kathmandu" />
+    <meta name="geo.position" content="27.714578;85.303443" />
+    <meta name="ICBM" content="27.714578, 85.303443" />
+
+    <!-- Open Graph (WhatsApp, Facebook, Instagram link previews) -->
     <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Ruchi Nail Studio" />
     <meta
       property="og:title"
-      content="The R Studio | Nail Studio in Nayabazar, Kathmandu"
+      content="Ruchi Nail Studio — Nail Studio in Kathmandu, Nepal"
     />
     <meta
       property="og:description"
-      content="Luxury nail care in Nayabazar, Kathmandu. Gel, acrylics, nail art, pedicure and bridal packages. Book your appointment today."
+      content="Ruchi Nail Studio in Nayabazar, Kathmandu: gel extensions, gel overlay, refills, removal and custom nail art. Book your appointment on WhatsApp."
     />
-    <meta property="og:image" content="/logo.png" />
-    <meta property="og:locale" content="en_NP" />
+    <meta property="og:url" content="https://ruchinailstudio.vercel.app/" />
+    <meta
+      property="og:image"
+      content="https://ruchinailstudio.vercel.app/og-image.png"
+    />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Ruchi Nail Studio — nail studio in Kathmandu, Nepal"
+    />
+    <meta property="og:locale" content="en_US" />
+
+    <!-- Twitter / X card -->
     <meta name="twitter:card" content="summary_large_image" />
-
-    <!-- Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600&family=Jost:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap"
-      rel="stylesheet"
+    <meta
+      name="twitter:title"
+      content="Ruchi Nail Studio — Nail Studio in Kathmandu, Nepal"
+    />
+    <meta
+      name="twitter:description"
+      content="Ruchi Nail Studio in Nayabazar, Kathmandu: gel extensions, gel overlay, refills, removal and custom nail art. Book your appointment on WhatsApp."
+    />
+    <meta
+      name="twitter:image"
+      content="https://ruchinailstudio.vercel.app/og-image.png"
     />
 
-    <!-- LocalBusiness JSON-LD -->
+    <!-- Structured data: tells Google this is a local nail salon (address, hours, services, prices) -->
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "NailSalon",
-        "name": "The R Studio",
-        "image": "/logo.png",
+        "@type": ["NailSalon", "BeautySalon", "LocalBusiness"],
+        "@id": "https://ruchinailstudio.vercel.app/#business",
+        "name": "Ruchi Nail Studio",
+        "alternateName": [
+          "Ruchi Nail Studio Kathmandu",
+          "Ruchi Nail Studio Nayabazar"
+        ],
+        "description": "Nail studio in Nayabazar, Kathmandu, Nepal offering gel extensions, gel overlay, gel refills, removal and custom nail art.",
+        "url": "https://ruchinailstudio.vercel.app/",
+        "image": "https://ruchinailstudio.vercel.app/og-image.png",
+        "logo": "https://ruchinailstudio.vercel.app/logo.png",
+        "telephone": "+9779810154664",
+        "priceRange": "Rs. 30 - Rs. 1,800",
+        "currenciesAccepted": "NPR",
         "address": {
           "@type": "PostalAddress",
           "streetAddress": "Nayabazar, opposite Paradise Banquet",
           "addressLocality": "Kathmandu",
+          "addressRegion": "Bagmati Province",
+          "postalCode": "44600",
           "addressCountry": "NP"
         },
-        "telephone": "+977-XXXXXXXXXX",
-        "url": "https://therstudio.example.com",
-        "priceRange": "Rs. 500 - Rs. 8000",
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": 27.714578,
+          "longitude": 85.303443
+        },
+        "hasMap": "https://www.google.com/maps?q=27.714578491118267,85.30344287440963",
+        "areaServed": [
+          {
+            "@type": "City",
+            "name": "Kathmandu"
+          },
+          {
+            "@type": "Country",
+            "name": "Nepal"
+          }
+        ],
         "openingHoursSpecification": [
           {
             "@type": "OpeningHoursSpecification",
@@ -58,15 +110,117 @@
               "Tuesday",
               "Wednesday",
               "Thursday",
-              "Friday",
-              "Saturday"
+              "Friday"
             ],
             "opens": "10:00",
             "closes": "19:00"
+          },
+          {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": "Saturday",
+            "opens": "11:00",
+            "closes": "18:00"
           }
-        ]
+        ],
+        "sameAs": ["https://www.instagram.com/ruchi_nail_studio/"],
+        "hasOfferCatalog": {
+          "@type": "OfferCatalog",
+          "name": "Nail services",
+          "itemListElement": [
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "Gel Extension",
+                "category": "Nail Extension"
+              },
+              "priceCurrency": "NPR",
+              "price": "1800"
+            },
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "Gel Overlay on Natural Nail",
+                "category": "Nail Extension"
+              },
+              "priceCurrency": "NPR",
+              "price": "1200"
+            },
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "Gel Refill",
+                "category": "Refills & Removal"
+              },
+              "priceCurrency": "NPR",
+              "price": "1400"
+            },
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "Removing",
+                "category": "Refills & Removal"
+              },
+              "priceCurrency": "NPR",
+              "price": "500"
+            },
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "Design",
+                "category": "Nail Art & Design"
+              },
+              "priceCurrency": "NPR",
+              "priceSpecification": {
+                "@type": "PriceSpecification",
+                "priceCurrency": "NPR",
+                "minPrice": 30,
+                "maxPrice": 200
+              },
+              "description": "per finger"
+            },
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "Stones",
+                "category": "Nail Art & Design"
+              },
+              "priceCurrency": "NPR",
+              "priceSpecification": {
+                "@type": "PriceSpecification",
+                "priceCurrency": "NPR",
+                "minPrice": 10,
+                "maxPrice": 250
+              },
+              "description": "per piece"
+            },
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "Cat Eye",
+                "category": "Nail Art & Design"
+              },
+              "priceCurrency": "NPR",
+              "price": "80"
+            }
+          ]
+        }
       }
     </script>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600&family=Jost:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap"
+      rel="stylesheet"
+    />
   </head>
   <body>
     <div id="root"></div>

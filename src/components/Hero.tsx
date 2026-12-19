@@ -108,8 +108,8 @@ export default function Hero() {
             transition={{ delay: baseDelay + 0.7, duration: 0.8 }}
             className="mt-8 max-w-md text-base font-light leading-relaxed text-cream-dim sm:text-lg"
           >
-            A luxury nail studio in the heart of Nayabazar — where every set is
-            crafted like couture, and every detail is deliberate.
+            A luxury nail studio in Nayabazar, Kathmandu, Nepal — where every
+            set is crafted like couture, and every detail is deliberate.
           </motion.p>
 
           <motion.div

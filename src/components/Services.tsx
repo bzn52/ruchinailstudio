@@ -43,6 +43,13 @@ export default function Services({
           </h2>
         </FadeUp>
 
+        <FadeUp delay={0.15}>
+          <p className="mt-6 max-w-2xl text-base font-light leading-relaxed text-wine/70 sm:text-lg">
+            Gel extensions, gel overlays, refills, removal and custom nail art —
+            at Ruchi Nail Studio, Nayabazar, Kathmandu.
+          </p>
+        </FadeUp>
+
         <div className="mt-12 space-y-12 sm:mt-16 sm:space-y-16">
           {SERVICE_CATEGORIES.map((cat, ci) => (
             <div key={cat.title}>

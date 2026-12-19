@@ -63,8 +63,9 @@ export default function Contact() {
             />
             <FadeUp delay={0.15}>
               <p className="mt-6 max-w-md text-base font-light leading-relaxed text-cream-dim">
-                You'll find us in Nayabazar, directly opposite Paradise Banquet
-                — look for the cream sign and the sparkle.
+                You'll find our nail studio in Nayabazar, Kathmandu, directly
+                opposite Paradise Banquet — look for the cream sign and the
+                sparkle.
               </p>
             </FadeUp>
 
