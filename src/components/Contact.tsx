@@ -1,0 +1,159 @@
+import { Clock, Mail, MapPin, Phone, Instagram } from "lucide-react";
+import { FadeUp, RevealLines, SectionHeading } from "./ui";
+import {
+  ADDRESS,
+  EMAIL,
+  INSTAGRAM_URL,
+  INSTAGRAM_HANDLE,
+  MAPS_EMBED_URL,
+  OPENING_HOURS,
+  PHONE,
+  waLink,
+} from "../config";
+
+/** Contact & Location — dark section with palette-filtered map, hours, contact rows. */
+export default function Contact() {
+  const contactRows = [
+    {
+      icon: MapPin,
+      label: "Visit",
+      value: ADDRESS,
+      href: `https://www.google.com/maps?q=${encodeURIComponent("Nayabazar, Kathmandu")}`,
+      external: true,
+    },
+    {
+      icon: Phone,
+      label: "Call",
+      value: PHONE,
+      href: `tel:${PHONE.replace(/[^+\d]/g, "")}`,
+    },
+    { icon: Mail, label: "Email", value: EMAIL, href: `mailto:${EMAIL}` },
+    {
+      icon: Instagram,
+      label: "Instagram",
+      value: INSTAGRAM_HANDLE,
+      href: INSTAGRAM_URL,
+      external: true,
+    },
+  ];
+
+  return (
+    <section
+      id="contact"
+      className="relative overflow-hidden bg-wine-deep py-16 sm:py-32"
+    >
+      <div
+        className="pointer-events-none absolute left-1/2 top-0 h-[24rem] w-[40rem] -translate-x-1/2 bg-glow-radial opacity-50"
+        aria-hidden="true"
+      />
+
+      <div className="relative mx-auto max-w-7xl px-5 sm:px-8">
+        <SectionHeading number="06" label="Find Us" />
+
+        <div className="mt-6 grid grid-cols-1 gap-14 lg:grid-cols-2 lg:gap-20">
+          {/* Left: heading + contact rows */}
+          <div>
+            <RevealLines
+              className="font-serif text-5xl font-medium leading-[1.02] text-cream sm:text-7xl"
+              lines={[
+                <>Come,</>,
+                <>
+                  Say <em className="font-light italic">Hello.</em>
+                </>,
+              ]}
+            />
+            <FadeUp delay={0.15}>
+              <p className="mt-6 max-w-md text-base font-light leading-relaxed text-cream-dim">
+                You'll find us in Nayabazar, directly opposite Paradise Banquet
+                — look for the cream sign and the sparkle.
+              </p>
+            </FadeUp>
+
+            <div className="mt-10 divide-y divide-cream-ghost border-y border-cream-ghost">
+              {contactRows.map((row, i) => (
+                <FadeUp key={row.label} delay={i * 0.08}>
+                  <a
+                    href={row.href}
+                    {...(row.external
+                      ? { target: "_blank", rel: "noreferrer" }
+                      : {})}
+                    className="group flex items-center gap-5 py-5"
+                  >
+                    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-cream-faint text-cream-dim transition-colors duration-300 group-hover:bg-cream group-hover:text-wine">
+                      <row.icon
+                        className="h-[18px] w-[18px]"
+                        aria-hidden="true"
+                      />
+                    </span>
+                    <span className="min-w-0">
+                      <span className="eyebrow block text-cream-dim">
+                        {row.label}
+                      </span>
+                      <span className="mt-1 block truncate text-base text-cream transition-colors group-hover:text-cream-dim sm:text-lg">
+                        {row.value}
+                      </span>
+                    </span>
+                  </a>
+                </FadeUp>
+              ))}
+            </div>
+
+            {/* Hours */}
+            <FadeUp delay={0.2} className="mt-10">
+              <h3 className="flex items-center gap-3 font-serif text-2xl text-cream">
+                <Clock className="h-5 w-5 text-cream-dim" aria-hidden="true" />
+                Hours
+              </h3>
+              <dl className="mt-4 space-y-2.5">
+                {OPENING_HOURS.map((h) => (
+                  <div
+                    key={h.days}
+                    className="flex items-baseline justify-between gap-4"
+                  >
+                    <dt className="text-sm font-light text-cream-dim">
+                      {h.days}
+                    </dt>
+                    <dd className="text-sm tracking-wide text-cream">
+                      {h.time}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+              <a
+                href={waLink("Hello R Nail Studio! I have a question.")}
+                target="_blank"
+                rel="noreferrer"
+                className="mt-6 inline-block text-sm font-light text-cream underline underline-offset-4 transition-colors hover:text-cream-dim"
+              >
+                Prefer to chat? Message us on WhatsApp
+              </a>
+            </FadeUp>
+          </div>
+
+          {/* Right: palette-filtered map */}
+          <FadeUp delay={0.2} className="flex flex-col">
+            <div className="hairline relative flex-1 overflow-hidden rounded-3xl p-2.5">
+              {/* Google Maps embed — set your exact location in src/config.js (MAPS_EMBED_URL).
+                  Sepia/grayscale CSS filter keeps the map on-palette. */}
+              <iframe
+                src={MAPS_EMBED_URL}
+                title="Map — R Nail Studio, Nayabazar, Kathmandu"
+                loading="lazy"
+                allowFullScreen
+                referrerPolicy="no-referrer-when-downgrade"
+                className="h-[26rem] w-full rounded-2xl border-0 lg:h-full lg:min-h-[32rem]"
+                style={{
+                  filter:
+                    "grayscale(0.85) sepia(0.35) brightness(0.82) contrast(1.05)",
+                }}
+              />
+            </div>
+            <p className="eyebrow mt-4 text-center text-cream-dim">
+              Nayabazar · Kathmandu · Nepal
+            </p>
+          </FadeUp>
+        </div>
+      </div>
+    </section>
+  );
+}
