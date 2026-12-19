@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { Menu, X, Instagram, Sparkles } from "lucide-react";
 import { INSTAGRAM_URL } from "../config";
+import { REVEAL_DELAY } from "./ui";
 
 const LINKS = [
   { label: "Services", href: "#services" },
@@ -38,7 +39,7 @@ export default function Navbar() {
         animate={{ y: 0, opacity: 1 }}
         transition={{
           duration: 0.8,
-          delay: reduce ? 0.4 : 2.4,
+          delay: REVEAL_DELAY,
           ease: [0.22, 1, 0.36, 1],
         }}
         className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ${
@@ -60,6 +61,8 @@ export default function Navbar() {
             <img
               src="/logo.png"
               alt="Ruchi Nail Studio logo"
+              width={640}
+              height={560}
               className={`w-auto object-contain transition-all duration-500 ${scrolled ? "h-11 sm:h-12" : "h-14 sm:h-16"}`}
             />
           </a>

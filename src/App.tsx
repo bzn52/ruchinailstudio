@@ -1,5 +1,5 @@
 import { useCallback, useState } from "react";
-import { GrainOverlay, Intro } from "./components/ui";
+import { GrainOverlay, Intro, INTRO_ENABLED } from "./components/ui";
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
 import Marquee from "./components/Marquee";
@@ -14,7 +14,7 @@ import WhatsAppFloat from "./components/WhatsAppFloat";
 /** Ruchi Nail Studio — single-page luxury nail studio site.
  *  All editable content lives in src/config.js. */
 export default function App() {
-  const [introDone, setIntroDone] = useState(false);
+  const [introDone, setIntroDone] = useState(!INTRO_ENABLED);
   const [preselected, setPreselected] = useState<{
     service: string;
     key: number;

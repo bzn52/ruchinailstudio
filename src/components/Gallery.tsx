@@ -1,8 +1,9 @@
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { X, ChevronLeft, ChevronRight, Instagram, ZoomIn } from "lucide-react";
+import { X, ChevronLeft, ChevronRight, ZoomIn } from "lucide-react";
 import { FadeUp, SectionHeading, Sparkle, MagneticButton } from "./ui";
 import { GALLERY, INSTAGRAM_URL, INSTAGRAM_HANDLE } from "../config";
+import { imgProps } from "../images";
 
 /** Gallery — dark even grid (4 x 2) with lightbox. */
 export default function Gallery() {
@@ -63,7 +64,9 @@ export default function Gallery() {
               >
                 {/* Gallery placeholder — swap URLs in src/config.js (GALLERY) */}
                 <img
-                  src={src}
+                  {...imgProps(src, "(min-width: 768px) 25vw, 42vw")}
+                  width={600}
+                  height={800}
                   alt={`Nail art by Ruchi Nail Studio — look ${i + 1}`}
                   loading="lazy"
                   className={`h-full w-full object-cover transition-transform duration-700 ease-out ${
@@ -146,7 +149,7 @@ export default function Gallery() {
 
             <motion.img
               key={active}
-              src={GALLERY[active]}
+              {...imgProps(GALLERY[active], "90vw")}
               alt={`Nail art by Ruchi Nail Studio — look ${active + 1}`}
               initial={{ opacity: 0, scale: reduce ? 1 : 0.92 }}
               animate={{ opacity: 1, scale: 1 }}

@@ -3,6 +3,7 @@ import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ArrowUpRight, X } from "lucide-react";
 import { FadeUp, SectionHeading } from "./ui";
 import { SERVICE_CATEGORIES } from "../config";
+import { imgProps } from "../images";
 
 /** Services — categorised editorial rows on cream; hovering fills the row burgundy
  *  with an image preview. "Book" preselects the service in the booking form. */
@@ -107,7 +108,9 @@ export default function Services({
                             className="arch hairline relative z-20 block h-20 w-16 shrink-0 border-wine/20 p-0.5 sm:h-24 sm:w-20 lg:hidden"
                           >
                             <img
-                              src={s.image ?? cat.image}
+                              {...imgProps(s.image ?? cat.image, "80px")}
+                              width={80}
+                              height={96}
                               alt=""
                               loading="lazy"
                               className="arch h-full w-full object-cover"
@@ -161,7 +164,7 @@ export default function Services({
                                 <div className="arch hairline border-cream-faint p-1.5 shadow-2xl shadow-wine-deep/50">
                                   {/* Per-service image — edit in src/config.js (SERVICE_CATEGORIES); falls back to the category image */}
                                   <img
-                                    src={s.image ?? cat.image}
+                                    {...imgProps(s.image ?? cat.image, "144px")}
                                     alt=""
                                     loading="lazy"
                                     className="arch aspect-[3/4] w-full object-cover"
@@ -248,7 +251,7 @@ export default function Services({
             </button>
             <motion.img
               key={photo.src}
-              src={photo.src}
+              {...imgProps(photo.src, "90vw")}
               alt={photo.name}
               initial={{ opacity: 0, scale: reduce ? 1 : 0.92 }}
               animate={{ opacity: 1, scale: 1 }}

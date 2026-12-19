@@ -1,10 +1,10 @@
 import { MessageCircle } from "lucide-react";
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
 import { waLink } from "../config";
+import { REVEAL_DELAY } from "./ui";
 
 /** Floating WhatsApp button — bottom-right cream circle with a soft pulse. */
 export default function WhatsAppFloat() {
-  const reduce = useReducedMotion();
   return (
     <motion.a
       href={waLink(
@@ -16,7 +16,7 @@ export default function WhatsAppFloat() {
       aria-label="Chat with Ruchi Nail Studio on WhatsApp"
       initial={{ opacity: 0, scale: 0.6 }}
       animate={{ opacity: 1, scale: 1 }}
-      transition={{ delay: reduce ? 0.5 : 3.2, duration: 0.5, ease: "easeOut" }}
+      transition={{ delay: REVEAL_DELAY + 0.5, duration: 0.5, ease: "easeOut" }}
       className="group fixed bottom-6 right-6 z-40 flex h-14 w-14 items-center justify-center"
     >
       {/* Soft pulse ring */}

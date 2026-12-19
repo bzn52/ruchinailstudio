@@ -34,18 +34,44 @@ export function GrainOverlay() {
 // Set to false (or delete the marked block inside <Intro>) when the studio opens.
 const SHOW_OPENING_SOON = true;
 
+/* ── Intro timing ───────────────────────────────────────────
+   The curtain plays once per visit (first page load only), then page content
+   animates in the moment the curtain starts lifting. On repeat loads in the
+   same visit there is no intro at all and nothing is delayed. */
+const INTRO_KEY = "rns-intro-seen";
+const hasSeenIntro = () => {
+  try {
+    return sessionStorage.getItem(INTRO_KEY) === "1";
+  } catch {
+    return false;
+  }
+};
+const REDUCED_MOTION =
+  typeof window !== "undefined" &&
+  !!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+
+export const INTRO_ENABLED = !hasSeenIntro();
+const CURTAIN_AT = REDUCED_MOTION ? 0.9 : 1.3; // seconds until the curtain starts lifting
+const CURTAIN_DURATION = REDUCED_MOTION ? 0.2 : 0.6;
+/** Hero, navbar and WhatsApp button use this as their start delay. */
+export const REVEAL_DELAY = INTRO_ENABLED ? CURTAIN_AT : 0;
+
 /** Full-page load intro: logo fades/scales in over deep burgundy, then curtain lifts. */
 export function Intro({ done }: { done: () => void }) {
-  const reduce = useReducedMotion();
   useEffect(() => {
-    // With reduced motion the intro is normally very short; hold it a little longer
-    // so "Opening Soon" can still be read.
     const t = setTimeout(
-      done,
-      reduce ? (SHOW_OPENING_SOON ? 1600 : 400) : 2200,
+      () => {
+        try {
+          sessionStorage.setItem(INTRO_KEY, "1");
+        } catch {
+          /* storage unavailable — intro just plays again next time */
+        }
+        done();
+      },
+      (CURTAIN_AT + CURTAIN_DURATION) * 1000,
     );
     return () => clearTimeout(t);
-  }, [done, reduce]);
+  }, [done]);
 
   return (
     <motion.div
@@ -53,8 +79,8 @@ export function Intro({ done }: { done: () => void }) {
       initial={{ y: 0 }}
       animate={{ y: "-100%" }}
       transition={{
-        duration: reduce ? 0.2 : 0.8,
-        delay: reduce ? (SHOW_OPENING_SOON ? 1.3 : 0.3) : 1.6,
+        duration: CURTAIN_DURATION,
+        delay: CURTAIN_AT,
         ease: [0.76, 0, 0.24, 1],
       }}
       aria-hidden="true"
@@ -63,12 +89,13 @@ export function Intro({ done }: { done: () => void }) {
         className="flex flex-col items-center gap-5"
         initial={{ opacity: 0, scale: 0.92 }}
         animate={{ opacity: 1, scale: 1 }}
-        exit={{ opacity: 0 }}
-        transition={{ duration: 0.9, ease: "easeOut" }}
+        transition={{ duration: 0.6, ease: "easeOut" }}
       >
         <img
           src="/logo.png"
           alt=""
+          width={640}
+          height={560}
           className="h-36 w-auto object-contain sm:h-44"
         />
         {/* ── OPENING SOON (temporary — remove this block when you open) ── */}
@@ -76,7 +103,7 @@ export function Intro({ done }: { done: () => void }) {
           <motion.p
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.5, duration: 0.8, ease: "easeOut" }}
+            transition={{ delay: 0.3, duration: 0.6, ease: "easeOut" }}
             className="font-serif text-2xl font-light italic tracking-wide text-cream sm:text-3xl"
           >
             Opening Soon

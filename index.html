@@ -214,6 +214,18 @@
       }
     </script>
 
+    <!-- Preload: the intro logo and the hero image (largest picture on first load) -->
+    <link rel="preload" as="image" href="/logo.png" />
+    <link
+      rel="preload"
+      as="image"
+      type="image/webp"
+      href="/images/hero-960.webp"
+      imagesrcset="/images/hero-480.webp 480w, /images/hero-960.webp 960w"
+      imagesizes="(min-width: 1024px) 448px, (min-width: 640px) 384px, 224px"
+      fetchpriority="high"
+    />
+
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />

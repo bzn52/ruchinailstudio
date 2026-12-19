@@ -26,6 +26,8 @@ export default function Footer() {
             <img
               src="/logo.png"
               alt="Ruchi Nail Studio logo"
+              width={640}
+              height={560}
               className="h-24 w-auto object-contain sm:h-28"
             />
             <Sparkle className="h-4 w-4 text-cream-faint" />

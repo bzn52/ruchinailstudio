@@ -3,7 +3,7 @@ export const WHATSAPP_NUMBER = "9779810154664";
 
 // Analytics (Google Analytics 4). Paste your Measurement ID, e.g. "G-XXXXXXXXXX".
 // Leave it "" to switch analytics off completely.
-export const GA_MEASUREMENT_ID = "G-FS3ZNLQ6WM";
+export const GA_MEASUREMENT_ID = "";
 
 export const INSTAGRAM_URL = "https://www.instagram.com/ruchi_nail_studio/";
 
@@ -35,67 +35,66 @@ export const OPENING_HOURS = [
 // the Services section AND in the booking form dropdown automatically.
 //   price: shown big      unit: small text under the price (optional)
 //   note:  small line under the service name (optional)
-//   image: hover preview photo for THIS service. Optional — if you remove it,
-//          the category's image is used instead.
+//   image: photo for THIS service, as a base path like "/images/gel-extension"
+//          (the site loads /images/gel-extension-480.webp and -960.webp).
+//          Optional — if you remove it, the category's image is used instead.
 export const SERVICE_CATEGORIES = [
   {
     title: "Nail Extension",
-    image: "https://i.imgur.com/6wkaxm9.jpeg",
+    image: "/images/gel-extension",
     items: [
       {
         name: "Gel Extension",
         price: "Rs. 1,800",
-        image: "https://i.imgur.com/6wkaxm9.jpeg",
+        image: "/images/gel-extension",
       },
       {
         name: "Gel Overlay on Natural Nail",
         price: "Rs. 1,200",
-        image: "https://i.imgur.com/Q5PiWxk.jpeg",
+        image: "/images/gel-overlay",
       },
     ],
   },
   {
     title: "Refills & Removal",
-    image: "",
+    image: "/images/gel-refill",
     items: [
       {
         name: "Gel Refill",
         price: "Rs. 1,400",
-        image:
-          "https://images.pexels.com/photos/4677845/pexels-photo-4677845.jpeg?auto=compress&cs=tinysrgb&w=800",
+        image: "/images/gel-refill",
       },
       {
         name: "Removing",
         price: "Rs. 500",
-        image:
-          "https://images.pexels.com/photos/16041439/pexels-photo-16041439.jpeg?auto=compress&cs=tinysrgb&w=800",
+        image: "/images/removing",
       },
     ],
   },
   {
     title: "Nail Art & Design",
-    image: "",
+    image: "/images/design",
     items: [
       {
         name: "Design",
         price: "Rs. 30–200",
         unit: "per finger",
         note: "Price depends on the art design",
-        image: "https://i.imgur.com/Fj7LUmq.jpeg",
+        image: "/images/design",
       },
       {
         name: "Stones",
         price: "Rs. 10–250",
         unit: "per piece",
         note: "Price depends on the stone type",
-        image: "https://i.imgur.com/VHHi42S.jpeg",
+        image: "/images/stones",
       },
       {
         name: "Cat Eye",
         price: "Rs. 80",
         unit: "per nail",
         note: "Choose from our catalog",
-        image: "https://i.imgur.com/u8EGlSE.jpeg",
+        image: "/images/gallery-4",
       },
     ],
   },
@@ -107,23 +106,25 @@ export const SERVICES = SERVICE_CATEGORIES.flatMap((c) =>
 );
 
 // ── GALLERY ──────────────────────────────────────────────────
-// Placeholder nail photography — swap the URLs with your own work.
+// Photos are self-hosted in public/images (see scripts/optimize-images.mjs).
+// Each entry is a base path: "/images/gallery-1" → gallery-1-480.webp + gallery-1-960.webp.
 export const GALLERY = [
-  "https://i.imgur.com/WKHKzTF.jpeg",
-  "https://i.imgur.com/txU9Vtv.jpeg",
-  "https://i.imgur.com/nRXOcnx.jpeg",
-  "https://i.imgur.com/u8EGlSE.jpeg",
-  "https://i.imgur.com/5oi2ewP.jpeg",
-  "https://i.imgur.com/DChhk7c.jpeg",
-  "https://i.imgur.com/LHJRTQN.jpeg",
-  "https://i.imgur.com/4QHgWoA.jpeg",
+  "/images/gallery-1",
+  "/images/gallery-2",
+  "/images/gallery-3",
+  "/images/gallery-4",
+  "/images/gallery-5",
+  "/images/gallery-6",
+  "/images/gallery-7",
+  "/images/gallery-8",
 ];
 
 // ── HERO IMAGE ───────────────────────────────────────────────
-export const HERO_IMAGE = "https://i.imgur.com/RtEyciV.jpeg";
+// (base path, like the gallery)
+export const HERO_IMAGE = "/images/hero";
 
 // ── ABOUT SECTION ────────────────────────────────────────────
-export const ABOUT_IMAGE = "https://i.imgur.com/fsU9hHh.jpeg";
+export const ABOUT_IMAGE = "/images/about";
 
 // ── TESTIMONIALS ─────────────────────────────────────────────
 // Placeholder reviews — replace with real client quotes.

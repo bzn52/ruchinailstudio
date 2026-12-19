@@ -8,6 +8,7 @@ import {
 import { ShieldCheck, Gem, Scissors } from "lucide-react";
 import { FadeUp, RevealLines, SectionHeading, Sparkle } from "./ui";
 import { ABOUT_IMAGE } from "../config";
+import { imgProps } from "../images";
 
 const HIGHLIGHTS = [
   {
@@ -59,7 +60,9 @@ export default function About() {
               <div className="arch aspect-[3/4] overflow-hidden">
                 {/* About image — swap in src/config.js (ABOUT_IMAGE) */}
                 <motion.img
-                  src={ABOUT_IMAGE}
+                  {...imgProps(ABOUT_IMAGE, "(min-width: 640px) 448px, 240px")}
+                  width={900}
+                  height={1200}
                   alt="Inside Ruchi Nail Studio — a nail technician shaping a client's nails"
                   loading="lazy"
                   style={reduce ? undefined : { y: imgY }}
@@ -133,9 +136,12 @@ export default function About() {
         >
           <Sparkle className="mx-auto mb-8 h-5 w-5 text-wine/40" />
           <blockquote className="font-serif text-3xl font-light italic leading-snug text-wine sm:text-5xl sm:leading-tight">
-            “Life is not perfect but your nails can be.”
+            “A woman’s hands tell her story before she says a word. We make sure
+            it’s a beautiful one.”
           </blockquote>
-          <p className="eyebrow mt-8 text-wine/60">— Ruchi Nail Studio</p>
+          <p className="eyebrow mt-8 text-wine/60">
+            — Ruchi Nail Studio Philosophy
+          </p>
         </FadeUp>
       </div>
     </section>

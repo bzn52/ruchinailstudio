@@ -6,8 +6,12 @@ import {
   useTransform,
 } from "framer-motion";
 import { MapPin } from "lucide-react";
-import { MagneticButton, RevealLines, Sparkle } from "./ui";
+import { MagneticButton, RevealLines, Sparkle, REVEAL_DELAY } from "./ui";
+import { imgProps } from "../images";
 import { HERO_IMAGE, INSTAGRAM_URL } from "../config";
+
+// Rendered width of the hero image at each breakpoint (matches the CSS max-widths below)
+const HERO_SIZES = "(min-width: 1024px) 448px, (min-width: 640px) 384px, 224px";
 
 const SPARKLES = [
   { top: "18%", left: "8%", size: "h-4 w-4", delay: "0s" },
@@ -36,7 +40,7 @@ export default function Hero() {
   );
   const fade = useTransform(scrollYProgress, [0, 0.8], [1, 0]);
 
-  const baseDelay = reduce ? 0.1 : 2.5;
+  const baseDelay = REVEAL_DELAY;
 
   return (
     <section
@@ -151,7 +155,9 @@ export default function Hero() {
             <div className="arch relative aspect-[3/4.4] overflow-hidden bg-wine-rich">
               {/* Placeholder hero image — swap in src/config.js (HERO_IMAGE) */}
               <img
-                src={HERO_IMAGE}
+                {...imgProps(HERO_IMAGE, HERO_SIZES)}
+                width={900}
+                height={1320}
                 alt="Elegant French manicured hand with rings, resting gracefully"
                 loading="eager"
                 className="h-full w-full object-cover"
