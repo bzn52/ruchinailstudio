@@ -2,12 +2,12 @@
 export const WHATSAPP_NUMBER = "9779810154664";
 
 // TODO replace: full Instagram profile URL
-export const INSTAGRAM_URL = "https://instagram.com/the_nails_biter";
+export const INSTAGRAM_URL = "https://www.instagram.com/ruchi_nail_studio/";
 
-export const INSTAGRAM_HANDLE = "@the_nails_biter"; // shown next to Instagram buttons
+export const INSTAGRAM_HANDLE = "@ruchi_nail_studio"; // shown next to Instagram buttons
 
 // TODO replace: display phone number
-export const PHONE = "+977-XXXXXXXXXX";
+export const PHONE = "+977-9810154664";
 
 // TODO replace: Google Maps embed URL.
 // How: open Google Maps, search your location, click "Share" → "Embed a map",
