@@ -8,7 +8,12 @@ import {
 import { MapPin } from "lucide-react";
 import { MagneticButton, RevealLines, Sparkle, REVEAL_DELAY } from "./ui";
 import { imgProps } from "../images";
-import { HERO_IMAGE, INSTAGRAM_URL } from "../config";
+import {
+  ADDRESS_PARTS,
+  BUSINESS_NAME,
+  HERO_IMAGE,
+  INSTAGRAM_URL,
+} from "../config";
 
 // Rendered width of the hero image at each breakpoint (matches the CSS max-widths below)
 const HERO_SIZES = "(min-width: 1024px) 448px, (min-width: 640px) 384px, 224px";
@@ -91,7 +96,9 @@ export default function Hero() {
             className="mb-8 inline-flex items-center gap-2 rounded-full border border-cream-faint px-4 py-2"
           >
             <MapPin className="h-3.5 w-3.5 text-cream-dim" aria-hidden="true" />
-            <span className="eyebrow text-cream-dim">Nayabazar, Kathmandu</span>
+            <span className="eyebrow text-cream-dim">
+              Nail Studio · {ADDRESS_PARTS.area}, {ADDRESS_PARTS.city}
+            </span>
           </motion.p>
 
           <RevealLines
@@ -99,9 +106,15 @@ export default function Hero() {
             delay={baseDelay + 0.15}
             className="font-serif font-medium leading-[0.95] text-cream text-[clamp(3.6rem,12vw,10rem)]"
             lines={[
-              <>Nails,</>,
+              <>Nails, </>,
               <>
                 <em className="font-light italic text-cream">Elevated.</em>
+                {/* Reads as part of the H1 for search engines and screen readers */}
+                <span className="sr-only">
+                  {" "}
+                  — {BUSINESS_NAME}, nail studio in {ADDRESS_PARTS.area},{" "}
+                  {ADDRESS_PARTS.city}, {ADDRESS_PARTS.country}
+                </span>
               </>,
             ]}
           />

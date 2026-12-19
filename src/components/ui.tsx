@@ -39,7 +39,11 @@ const SHOW_OPENING_SOON = true;
    animates in the moment the curtain starts lifting. On repeat loads in the
    same visit there is no intro at all and nothing is delayed. */
 const INTRO_KEY = "rns-intro-seen";
+// true  = the intro plays on the first page load of a visit, then is skipped on refresh/return
+// false = the intro plays on EVERY page load
+const INTRO_ONCE_PER_VISIT = true;
 const hasSeenIntro = () => {
+  if (!INTRO_ONCE_PER_VISIT) return false;
   try {
     return sessionStorage.getItem(INTRO_KEY) === "1";
   } catch {
@@ -59,12 +63,23 @@ export const REVEAL_DELAY = INTRO_ENABLED ? CURTAIN_AT : 0;
 /** Full-page load intro: logo fades/scales in over deep burgundy, then curtain lifts. */
 export function Intro({ done }: { done: () => void }) {
   useEffect(() => {
+    if (!INTRO_ONCE_PER_VISIT) {
+      // make sure an old "seen" marker from earlier can't hide the intro
+      document.documentElement.classList.remove("intro-seen");
+      try {
+        sessionStorage.removeItem(INTRO_KEY);
+      } catch {
+        /* ignore */
+      }
+    }
     const t = setTimeout(
       () => {
-        try {
-          sessionStorage.setItem(INTRO_KEY, "1");
-        } catch {
-          /* storage unavailable — intro just plays again next time */
+        if (INTRO_ONCE_PER_VISIT) {
+          try {
+            sessionStorage.setItem(INTRO_KEY, "1");
+          } catch {
+            /* storage unavailable — intro just plays again next time */
+          }
         }
         done();
       },
@@ -75,6 +90,7 @@ export function Intro({ done }: { done: () => void }) {
 
   return (
     <motion.div
+      data-intro
       className="fixed inset-0 z-[100] flex items-center justify-center bg-wine-deep"
       initial={{ y: 0 }}
       animate={{ y: "-100%" }}

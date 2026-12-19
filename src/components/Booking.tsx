@@ -1,34 +1,38 @@
 import { useEffect, useState, type FormEvent } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import {
-  Check,
-  Clock,
-  MessageCircle,
-  Sparkles as SparklesIcon,
-} from "lucide-react";
+import { Clock, MessageCircle, Sparkles as SparklesIcon } from "lucide-react";
 import { FadeUp, RevealLines, SectionHeading, MagneticButton } from "./ui";
-import { SERVICE_CATEGORIES, OPENING_HOURS, PHONE, waLink } from "../config";
+import {
+  SERVICE_CATEGORIES,
+  OPENING_HOURS,
+  BOOKING_LAST_SLOT_BUFFER_MIN,
+  PHONE,
+  waLink,
+} from "../config";
 import { track } from "../Analytics";
+import {
+  fmtDate,
+  fmtTime,
+  hoursFor,
+  hoursHint,
+  lastSlot,
+  nepalToday,
+  slotError,
+} from "../booking";
 
+// Only service, date and time are required — WhatsApp already tells us who is writing.
 type Form = {
   name: string;
-  phone: string;
   service: string;
   date: string;
   time: string;
   notes: string;
 };
-const EMPTY: Form = {
-  name: "",
-  phone: "",
-  service: "",
-  date: "",
-  time: "",
-  notes: "",
-};
+const EMPTY: Form = { name: "", service: "", date: "", time: "", notes: "" };
 
-/** Booking — the visual centerpiece. Validates, then opens WhatsApp with a
- *  prefilled message and shows an animated success state. */
+/** Booking — validates (in Nepal time, against opening hours), then opens WhatsApp with a
+ *  prefilled message. The next screen is honest: the request is only sent once the visitor
+ *  presses send inside WhatsApp. */
 export default function Booking({
   preselected,
 }: {
@@ -36,29 +40,40 @@ export default function Booking({
 }) {
   const [form, setForm] = useState<Form>(EMPTY);
   const [errors, setErrors] = useState<Partial<Record<keyof Form, string>>>({});
-  const [sent, setSent] = useState(false);
+  const [step, setStep] = useState<"form" | "handoff">("form");
+  const [waUrl, setWaUrl] = useState("");
 
   // A "Book" click in Services preselects the service here
   useEffect(() => {
     if (preselected) {
       setForm((f) => ({ ...f, service: preselected.service }));
-      setSent(false);
+      setErrors((er) => ({ ...er, service: undefined }));
+      setStep("form");
     }
   }, [preselected]);
 
   const set = (k: keyof Form) => (e: { target: { value: string } }) => {
     setForm((f) => ({ ...f, [k]: e.target.value }));
-    setErrors((er) => ({ ...er, [k]: undefined }));
+    // changing the date can fix a time error (and vice-versa), so clear both
+    setErrors((er) => ({
+      ...er,
+      [k]: undefined,
+      ...(k === "date" ? { time: undefined } : {}),
+    }));
   };
 
   const validate = (): boolean => {
     const er: Partial<Record<keyof Form, string>> = {};
-    if (form.name.trim().length < 2) er.name = "Please tell us your name.";
-    if (!/^[\d+\-\s()]{7,16}$/.test(form.phone.trim()))
-      er.phone = "Please enter a valid phone number.";
     if (!form.service) er.service = "Please choose a service.";
     if (!form.date) er.date = "Please pick a date.";
     if (!form.time) er.time = "Please pick a time.";
+
+    if (form.date) {
+      const bad = slotError(form.date, form.time, OPENING_HOURS, {
+        lastSlotBufferMin: BOOKING_LAST_SLOT_BUFFER_MIN,
+      });
+      if (bad && !er[bad.field]) er[bad.field] = bad.message;
+    }
     setErrors(er);
     return Object.keys(er).length === 0;
   };
@@ -66,27 +81,42 @@ export default function Booking({
   const onSubmit = (e: FormEvent) => {
     e.preventDefault();
     if (!validate()) return;
-    track("booking_submit", { service: form.service });
+
     // Prefilled WhatsApp message with the booking details
     const msg = [
       `Hello Ruchi Nail Studio! I'd like to book an appointment.`,
       ``,
-      `Name: ${form.name}`,
-      `Phone: ${form.phone}`,
+      form.name.trim() ? `Name: ${form.name.trim()}` : "",
       `Service: ${form.service}`,
-      `Date: ${form.date}`,
-      `Time: ${form.time}`,
+      `Date: ${fmtDate(form.date)}`,
+      `Time: ${fmtTime(form.time)}`,
       form.notes.trim() ? `Notes: ${form.notes.trim()}` : "",
     ]
-      .filter(Boolean)
+      .filter((l, i) => l !== "" || i === 1) // keep the blank spacer line, drop empty optional lines
       .join("\n");
-    window.open(waLink(msg), "_blank", "noopener");
-    setSent(true);
+
+    const url = waLink(msg);
+    const w = window.open(url, "_blank");
+    if (w) w.opener = null;
+    setWaUrl(url);
+    setStep("handoff");
+    track("booking_submit", { service: form.service });
   };
+
+  const today = nepalToday();
+  const dayHours = form.date ? hoursFor(form.date, OPENING_HOURS) : null;
+  const timeHint = hoursHint(
+    form.date,
+    OPENING_HOURS,
+    BOOKING_LAST_SLOT_BUFFER_MIN,
+  );
 
   const inputCls =
     "w-full rounded-lg border border-cream-faint bg-wine-rich/60 px-4 py-3 text-cream placeholder:text-cream-dim/60 transition-colors duration-300 focus:border-cream focus:outline-none";
   const labelCls = "mb-2 block eyebrow text-cream-dim";
+  const optional = (
+    <span className="normal-case tracking-normal opacity-60">(optional)</span>
+  );
 
   return (
     <section
@@ -119,8 +149,9 @@ export default function Booking({
             />
             <FadeUp delay={0.15}>
               <p className="mt-6 max-w-md text-base font-light leading-relaxed text-cream-dim">
-                Choose your service, pick a time, and we'll confirm instantly on
-                WhatsApp. No apps, no accounts — just a message.
+                Choose your service and a time, then send it to us on WhatsApp.
+                We'll reply there to confirm your appointment — no apps, no
+                accounts.
               </p>
             </FadeUp>
 
@@ -177,10 +208,10 @@ export default function Booking({
               </span>
 
               <AnimatePresence mode="wait">
-                {sent ? (
-                  /* ── Animated success state ── */
+                {step === "handoff" ? (
+                  /* ── Hand-off state: honest about what has (not) happened ── */
                   <motion.div
-                    key="success"
+                    key="handoff"
                     initial={{ opacity: 0, scale: 0.94 }}
                     animate={{ opacity: 1, scale: 1 }}
                     exit={{ opacity: 0 }}
@@ -197,27 +228,51 @@ export default function Booking({
                         stiffness: 200,
                         damping: 14,
                       }}
-                      className="flex h-20 w-20 items-center justify-center rounded-full bg-cream text-wine"
+                      className="flex h-20 w-20 items-center justify-center rounded-full border border-cream-faint text-cream"
                     >
-                      <Check className="h-9 w-9" aria-hidden="true" />
+                      <MessageCircle className="h-9 w-9" aria-hidden="true" />
                     </motion.span>
                     <h3 className="mt-8 font-serif text-4xl text-cream">
-                      Almost <em className="font-light italic">there.</em>
+                      One last <em className="font-light italic">step.</em>
                     </h3>
                     <p className="mt-4 max-w-sm text-sm font-light leading-relaxed text-cream-dim">
-                      We've opened WhatsApp with your booking details — just hit
-                      send and we'll confirm your appointment right away.
+                      WhatsApp should have opened with your details filled in.{" "}
+                      <strong className="font-medium text-cream">
+                        Your request is only sent once you press send there.
+                      </strong>{" "}
+                      We'll reply to confirm your time.
                     </p>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setSent(false);
-                        setForm(EMPTY);
-                      }}
-                      className="mt-8 rounded-full border border-cream-faint px-7 py-3 text-xs uppercase tracking-[0.18em] text-cream transition-colors hover:bg-cream hover:text-wine"
+                    <a
+                      href={waUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="mt-8 rounded-full bg-cream px-7 py-3.5 text-sm font-medium uppercase tracking-[0.18em] text-wine transition-opacity hover:opacity-90"
                     >
-                      Make another booking
-                    </button>
+                      Open WhatsApp
+                    </a>
+                    <p className="mt-3 text-xs font-light text-cream-dim">
+                      Nothing opened? Tap the button above.
+                    </p>
+                    <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
+                      <button
+                        type="button"
+                        onClick={() => setStep("form")}
+                        className="rounded-full border border-cream-faint px-6 py-2.5 text-xs uppercase tracking-[0.18em] text-cream transition-colors hover:bg-cream hover:text-wine"
+                      >
+                        Edit details
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setStep("form");
+                          setForm(EMPTY);
+                          setErrors({});
+                        }}
+                        className="rounded-full border border-cream-faint px-6 py-2.5 text-xs uppercase tracking-[0.18em] text-cream transition-colors hover:bg-cream hover:text-wine"
+                      >
+                        New booking
+                      </button>
+                    </div>
                   </motion.div>
                 ) : (
                   /* ── The form ── */
@@ -231,44 +286,6 @@ export default function Booking({
                     noValidate
                     className="grid grid-cols-1 gap-5 sm:grid-cols-2"
                   >
-                    <div>
-                      <label htmlFor="bk-name" className={labelCls}>
-                        Name
-                      </label>
-                      <input
-                        id="bk-name"
-                        type="text"
-                        value={form.name}
-                        onChange={set("name")}
-                        placeholder="Your full name"
-                        className={inputCls}
-                        aria-invalid={!!errors.name}
-                      />
-                      {errors.name && (
-                        <p className="mt-1.5 text-xs text-cream-dim">
-                          {errors.name}
-                        </p>
-                      )}
-                    </div>
-                    <div>
-                      <label htmlFor="bk-phone" className={labelCls}>
-                        Phone
-                      </label>
-                      <input
-                        id="bk-phone"
-                        type="tel"
-                        value={form.phone}
-                        onChange={set("phone")}
-                        placeholder="98XXXXXXXX"
-                        className={inputCls}
-                        aria-invalid={!!errors.phone}
-                      />
-                      {errors.phone && (
-                        <p className="mt-1.5 text-xs text-cream-dim">
-                          {errors.phone}
-                        </p>
-                      )}
-                    </div>
                     <div className="sm:col-span-2">
                       <label htmlFor="bk-service" className={labelCls}>
                         Service
@@ -303,7 +320,10 @@ export default function Booking({
                         ))}
                       </select>
                       {errors.service && (
-                        <p className="mt-1.5 text-xs text-cream-dim">
+                        <p
+                          className="mt-1.5 text-xs text-cream-dim"
+                          role="alert"
+                        >
                           {errors.service}
                         </p>
                       )}
@@ -317,12 +337,15 @@ export default function Booking({
                         type="date"
                         value={form.date}
                         onChange={set("date")}
-                        min={new Date().toISOString().split("T")[0]}
+                        min={today}
                         className={`${inputCls} [color-scheme:dark]`}
                         aria-invalid={!!errors.date}
                       />
                       {errors.date && (
-                        <p className="mt-1.5 text-xs text-cream-dim">
+                        <p
+                          className="mt-1.5 text-xs text-cream-dim"
+                          role="alert"
+                        >
                           {errors.date}
                         </p>
                       )}
@@ -336,21 +359,52 @@ export default function Booking({
                         type="time"
                         value={form.time}
                         onChange={set("time")}
+                        min={dayHours?.open}
+                        max={
+                          dayHours
+                            ? lastSlot(dayHours, BOOKING_LAST_SLOT_BUFFER_MIN)
+                            : undefined
+                        }
                         className={`${inputCls} [color-scheme:dark]`}
                         aria-invalid={!!errors.time}
+                        aria-describedby="bk-time-hint"
                       />
-                      {errors.time && (
-                        <p className="mt-1.5 text-xs text-cream-dim">
+                      {errors.time ? (
+                        <p
+                          id="bk-time-hint"
+                          className="mt-1.5 text-xs text-cream-dim"
+                          role="alert"
+                        >
                           {errors.time}
                         </p>
+                      ) : (
+                        timeHint && (
+                          <p
+                            id="bk-time-hint"
+                            className="mt-1.5 text-xs text-cream-dim/80"
+                          >
+                            {timeHint}
+                          </p>
+                        )
                       )}
                     </div>
                     <div className="sm:col-span-2">
+                      <label htmlFor="bk-name" className={labelCls}>
+                        Name {optional}
+                      </label>
+                      <input
+                        id="bk-name"
+                        type="text"
+                        value={form.name}
+                        onChange={set("name")}
+                        placeholder="Your name"
+                        autoComplete="name"
+                        className={inputCls}
+                      />
+                    </div>
+                    <div className="sm:col-span-2">
                       <label htmlFor="bk-notes" className={labelCls}>
-                        Notes{" "}
-                        <span className="normal-case tracking-normal opacity-60">
-                          (optional)
-                        </span>
+                        Notes {optional}
                       </label>
                       <textarea
                         id="bk-notes"
@@ -366,13 +420,13 @@ export default function Booking({
                         type="submit"
                         variant="cream"
                         className="w-full"
-                        ariaLabel="Send booking via WhatsApp"
+                        ariaLabel="Send booking request via WhatsApp"
                       >
-                        Confirm on WhatsApp
+                        Send on WhatsApp
                       </MagneticButton>
                       <p className="mt-4 text-center text-xs font-light text-cream-dim">
-                        Submitting opens WhatsApp with your details prefilled —
-                        nothing is sent until you press send.
+                        This opens WhatsApp with your details prefilled —
+                        nothing is sent until you press send there.
                       </p>
                     </div>
                   </motion.form>

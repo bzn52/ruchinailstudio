@@ -1,3 +1,14 @@
+// ── BUSINESS (single source of truth) ────────────────────────
+// The page title, structured data (JSON-LD), sitemap and robots.txt are generated from
+// this file at build time, so change things HERE and they stay in sync everywhere.
+export const BUSINESS_NAME = "Ruchi Nail Studio";
+export const SITE_URL = "https://ruchinailstudio.vercel.app"; // no trailing slash
+
+// Text for Google results and link previews
+export const SEO_TITLE = "Ruchi Nail Studio — Nail Studio in Kathmandu, Nepal";
+export const SEO_DESCRIPTION =
+  "Ruchi Nail Studio in Nayabazar, Kathmandu: gel extensions, gel overlay, refills, removal and custom nail art. Book your appointment on WhatsApp.";
+
 // TODO replace: WhatsApp number in international format, digits only (no +, spaces or dashes)
 export const WHATSAPP_NUMBER = "9779810154664";
 
@@ -18,17 +29,49 @@ export const PHONE = "+977-9810154664";
 export const MAPS_EMBED_URL =
   "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d220.7554810027564!2d85.30344287440963!3d27.714578491118267!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39eb18fa9b9f5d37%3A0x46948fca1d4d8eea!2sP873%2BRFM%2C%20Kathmandu%2C%20Bagmati%20Province%2044600!5e0!3m2!1sen!2snp!4v1797616859698!5m2!1sen!2snp";
 
-// "Visit" link — opens the exact same spot as the map above (coordinates taken from the embed).
-export const MAPS_LINK =
-  "https://www.google.com/maps?q=27.714578491118267,85.30344287440963";
+// Exact pin (same spot as the map embed above)
+export const LOCATION = { lat: 27.714578491118267, lng: 85.30344287440963 };
 
-export const ADDRESS = "Nayabazar, Kathmandu — opposite Paradise Banquet";
+// "Visit" link — opens the same spot as the map.
+export const MAPS_LINK = `https://www.google.com/maps?q=${LOCATION.lat},${LOCATION.lng}`;
 
-// Open day/hours rows shown in Booking + Contact sections
+export const ADDRESS_PARTS = {
+  area: "Nayabazar",
+  landmark: "opposite Paradise Banquet",
+  city: "Kathmandu",
+  region: "Bagmati Province",
+  postalCode: "44600",
+  countryCode: "NP",
+  country: "Nepal",
+};
+
+export const ADDRESS = `${ADDRESS_PARTS.area}, ${ADDRESS_PARTS.city} — ${ADDRESS_PARTS.landmark}`;
+
+// Open day/hours rows shown in Booking + Contact sections.
+//   days / time : the text shown on the site
+//   dayIndexes  : which days this row covers (0 = Sunday ... 6 = Saturday)
+//   open / close: 24-hour times the booking form checks against
+// Keep "time" and open/close saying the same thing.
 export const OPENING_HOURS = [
-  { days: "Sunday — Friday", time: "10:00 AM - 7:00 PM" },
-  { days: "Saturday", time: "11:00 AM - 6:00 PM" },
+  {
+    days: "Sunday — Friday",
+    time: "10:00 AM - 7:00 PM",
+    dayIndexes: [0, 1, 2, 3, 4, 5],
+    open: "10:00",
+    close: "19:00",
+  },
+  {
+    days: "Saturday",
+    time: "11:00 AM - 6:00 PM",
+    dayIndexes: [6],
+    open: "11:00",
+    close: "18:00",
+  },
 ];
+
+// The booking form won't accept a start time later than this many minutes before closing.
+// (Set to 0 to allow bookings right up to closing time.)
+export const BOOKING_LAST_SLOT_BUFFER_MIN = 60;
 
 // ── SERVICES ─────────────────────────────────────────────────
 // Grouped by category. Edit names, prices, notes and images here — they appear in
