@@ -123,7 +123,7 @@ export const GALLERY = [
 export const HERO_IMAGE = "https://i.imgur.com/RtEyciV.jpeg";
 
 // ── ABOUT SECTION ────────────────────────────────────────────
-export const ABOUT_IMAGE = "https://i.imgur.com/bLkcTLi.jpeg";
+export const ABOUT_IMAGE = "https://i.imgur.com/fsU9hHh.jpeg";
 
 // ── TESTIMONIALS ─────────────────────────────────────────────
 // Placeholder reviews — replace with real client quotes.
