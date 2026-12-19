@@ -39,6 +39,13 @@ function classify(href: string): string | null {
 export function initAnalytics(): void {
   if (!GA_MEASUREMENT_ID || typeof window === "undefined" || window.gtag)
     return;
+  if (!/^G-[A-Z0-9]+$/i.test(GA_MEASUREMENT_ID)) {
+    console.warn(
+      `Analytics is off: "${GA_MEASUREMENT_ID}" is not a GA4 Measurement ID. ` +
+        "It should look like G-XXXXXXXXXX (Google Analytics → Admin → Data streams).",
+    );
+    return;
+  }
 
   window.dataLayer = window.dataLayer || [];
   window.gtag = function () {
