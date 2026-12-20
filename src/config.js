@@ -14,7 +14,7 @@ export const WHATSAPP_NUMBER = "9779810154664";
 
 // Analytics (Google Analytics 4). Paste your Measurement ID, e.g. "G-XXXXXXXXXX".
 // Leave it "" to switch analytics off completely.
-export const GA_MEASUREMENT_ID = "";
+export const GA_MEASUREMENT_ID = "G-FS3ZNLQ6WM";
 
 export const INSTAGRAM_URL = "https://www.instagram.com/ruchi_nail_studio/";
 
