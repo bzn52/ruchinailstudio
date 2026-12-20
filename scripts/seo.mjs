@@ -1,4 +1,9 @@
-// Build-time SEO generators. Pure functions: nothing runs on import.
+// Builds everything search engines read — <head> tags, structured data (JSON-LD),
+// robots.txt and sitemap.xml — straight from src/config.js, so prices, hours, phone and
+// address are written down in exactly ONE place.
+//
+// Used by vite.config.ts at build time. Nothing here runs in the browser.
+
 const DAYS = [
   "Sunday",
   "Monday",
@@ -8,8 +13,6 @@ const DAYS = [
   "Friday",
   "Saturday",
 ];
-const DEFAULT_SITE = "https://ruchinailstudio.vercel.app";
-const NAME = "Ruchi Nail Studio";
 
 const esc = (s) =>
   String(s)
@@ -17,120 +20,93 @@ const esc = (s) =>
     .replace(/"/g, "&quot;")
     .replace(/</g, "&lt;")
     .replace(/>/g, "&gt;");
-const site = (c) => (c.SITE_URL ?? DEFAULT_SITE).replace(/\/+$/, "");
 
-function to24(t) {
-  const m = /(\d{1,2}):(\d{2})\s*(AM|PM)/i.exec(t);
-  if (!m) return null;
-  const h = (Number(m[1]) % 12) + (m[3].toUpperCase() === "PM" ? 12 : 0);
-  return `${String(h).padStart(2, "0")}:${m[2]}`;
+/** "Rs. 1,800" → [1800, 1800]   "Rs. 30–200" → [30, 200] */
+function parsePrice(text) {
+  const nums =
+    String(text)
+      .replace(/,/g, "")
+      .match(/\d+(\.\d+)?/g)
+      ?.map(Number) ?? [];
+  if (!nums.length) return null;
+  return [Math.min(...nums), Math.max(...nums)];
 }
 
-function hoursSpec(rows = []) {
-  return rows.flatMap((r) => {
-    const [a, b] = r.days
-      .split(/\s*[—–-]\s*/)
-      .map((d) => DAYS.indexOf(d.trim()));
-    const [open, close] = r.time.split(/\s+[-–—]\s+/).map(to24);
-    if (a < 0 || !open || !close) return [];
-    const days = [];
-    if (b === undefined || b < 0) days.push(DAYS[a]);
-    else
-      for (let i = a; ; i = (i + 1) % 7) {
-        days.push(DAYS[i]);
-        if (i === b) break;
-      }
-    return [
-      {
-        "@type": "OpeningHoursSpecification",
-        dayOfWeek: days.length === 1 ? days[0] : days,
-        opens: open,
-        closes: close,
-      },
-    ];
-  });
-}
+const rs = (n) => `Rs. ${n.toLocaleString("en-US")}`;
 
-function offers(c) {
+export function buildJsonLd(c) {
+  const offers = [];
   const all = [];
-  for (const cat of c.SERVICE_CATEGORIES ?? []) {
-    for (const s of cat.items) {
-      const nums = (s.price.match(/\d[\d,]*/g) ?? []).map((n) =>
-        Number(n.replace(/,/g, "")),
-      );
+  for (const cat of c.SERVICE_CATEGORIES) {
+    for (const item of cat.items) {
+      const range = parsePrice(item.price);
       const offer = {
         "@type": "Offer",
-        itemOffered: { "@type": "Service", name: s.name, category: cat.title },
         priceCurrency: "NPR",
+        itemOffered: {
+          "@type": "Service",
+          name: item.name,
+          category: cat.title,
+        },
       };
-      if (nums.length === 1) offer.price = String(nums[0]);
-      else if (nums.length > 1)
-        offer.priceSpecification = {
-          "@type": "PriceSpecification",
-          priceCurrency: "NPR",
-          minPrice: Math.min(...nums),
-          maxPrice: Math.max(...nums),
-        };
-      if (s.unit) offer.description = s.unit;
-      all.push({ offer, nums });
+      if (range) {
+        all.push(...range);
+        if (range[0] === range[1]) offer.price = String(range[0]);
+        else
+          offer.priceSpecification = {
+            "@type": "PriceSpecification",
+            priceCurrency: "NPR",
+            minPrice: range[0],
+            maxPrice: range[1],
+          };
+      }
+      if (item.unit) offer.description = item.unit;
+      if (item.note)
+        offer.description = [item.unit, item.note].filter(Boolean).join(" — ");
+      offers.push(offer);
     }
   }
-  return all;
-}
 
-function geo(c) {
-  if (c.LAT && c.LNG) return { lat: c.LAT, lng: c.LNG };
-  const m = /q=(-?\d+\.\d+),(-?\d+\.\d+)/.exec(c.MAPS_LINK ?? "");
-  return m
-    ? {
-        lat: Number(Number(m[1]).toFixed(6)),
-        lng: Number(Number(m[2]).toFixed(6)),
-      }
-    : null;
-}
-
-export function buildSeoHead(c) {
-  const url = site(c) + "/";
-  const og = `${site(c)}/og-image.png`;
-  const title = c.SEO_TITLE ?? `${NAME} — Nail Studio in Kathmandu, Nepal`;
-  const desc =
-    c.SEO_DESCRIPTION ??
-    `${NAME} in Nayabazar, Kathmandu: gel extensions, gel overlay, refills, removal and custom nail art. Book your appointment on WhatsApp.`;
-  const g = geo(c);
-  const all = offers(c);
-  const prices = all.flatMap((o) => o.nums);
-
-  const ld = {
+  const a = c.ADDRESS_PARTS;
+  return {
     "@context": "https://schema.org",
-    "@type": ["NailSalon", "BeautySalon", "LocalBusiness"],
-    "@id": `${url}#business`,
-    name: NAME,
-    description: desc,
-    url,
-    image: og,
-    logo: `${site(c)}/logo.png`,
-    telephone: (c.PHONE ?? "").replace(/[^+\d]/g, ""),
-    ...(prices.length && {
-      priceRange: `Rs. ${Math.min(...prices)} - Rs. ${Math.max(...prices).toLocaleString("en-US")}`,
-    }),
+    "@type": "NailSalon",
+    "@id": `${c.SITE_URL}/#business`,
+    name: c.BUSINESS_NAME,
+    description: c.SEO_DESCRIPTION,
+    url: `${c.SITE_URL}/`,
+    image: `${c.SITE_URL}/og-image.png`,
+    logo: `${c.SITE_URL}/logo.png`,
+    telephone: c.PHONE,
+    ...(all.length
+      ? { priceRange: `${rs(Math.min(...all))} - ${rs(Math.max(...all))}` }
+      : {}),
     currenciesAccepted: "NPR",
     address: {
       "@type": "PostalAddress",
-      streetAddress: c.STREET_ADDRESS ?? "Nayabazar, opposite Paradise Banquet",
-      addressLocality: "Kathmandu",
-      addressRegion: "Bagmati Province",
-      postalCode: "44600",
-      addressCountry: "NP",
+      streetAddress: `${a.area}, ${a.landmark}`,
+      addressLocality: a.city,
+      addressRegion: a.region,
+      postalCode: a.postalCode,
+      addressCountry: a.countryCode,
     },
-    ...(g && {
-      geo: { "@type": "GeoCoordinates", latitude: g.lat, longitude: g.lng },
-    }),
+    geo: {
+      "@type": "GeoCoordinates",
+      latitude: c.LOCATION.lat,
+      longitude: c.LOCATION.lng,
+    },
     hasMap: c.MAPS_LINK,
     areaServed: [
-      { "@type": "City", name: "Kathmandu" },
-      { "@type": "Country", name: "Nepal" },
+      { "@type": "City", name: a.city },
+      { "@type": "Country", name: a.country },
     ],
-    openingHoursSpecification: hoursSpec(c.OPENING_HOURS),
+    openingHoursSpecification: c.OPENING_HOURS.map((h) => ({
+      "@type": "OpeningHoursSpecification",
+      dayOfWeek: h.dayIndexes.map((i) => DAYS[i]),
+      opens: h.open,
+      closes: h.close,
+    })),
+    // Optional extras: add FACEBOOK_URL, TIKTOK_URL or GOOGLE_BUSINESS_URL to config.js and they appear here.
     sameAs: [
       c.INSTAGRAM_URL,
       c.FACEBOOK_URL,
@@ -140,42 +116,68 @@ export function buildSeoHead(c) {
     hasOfferCatalog: {
       "@type": "OfferCatalog",
       name: "Nail services",
-      itemListElement: all.map((o) => o.offer),
+      itemListElement: offers,
     },
+    // NOTE: deliberately no aggregateRating / review. Google ignores (and can penalise) star
+    // markup a business writes about itself — real reviews belong on the Google Business Profile.
   };
+}
 
-  return [
-    `<title>${esc(title)}</title>`,
-    `<meta name="description" content="${esc(desc)}" />`,
-    `<meta name="robots" content="index, follow, max-image-preview:large" />`,
-    `<link rel="canonical" href="${url}" />`,
-    `<meta name="theme-color" content="#300206" />`,
-    `<meta name="geo.region" content="NP-BA" />`,
-    `<meta name="geo.placename" content="Kathmandu" />`,
-    g && `<meta name="geo.position" content="${g.lat};${g.lng}" />`,
-    g && `<meta name="ICBM" content="${g.lat}, ${g.lng}" />`,
-    `<meta property="og:type" content="website" />`,
-    `<meta property="og:site_name" content="${NAME}" />`,
-    `<meta property="og:title" content="${esc(title)}" />`,
-    `<meta property="og:description" content="${esc(desc)}" />`,
-    `<meta property="og:url" content="${url}" />`,
-    `<meta property="og:image" content="${og}" />`,
-    `<meta property="og:image:width" content="1200" />`,
-    `<meta property="og:image:height" content="630" />`,
-    `<meta property="og:image:alt" content="${esc(title)}" />`,
-    `<meta property="og:locale" content="${c.LOCALE ?? "en_US"}" />`,
-    `<meta name="twitter:card" content="summary_large_image" />`,
-    `<meta name="twitter:title" content="${esc(title)}" />`,
-    `<meta name="twitter:description" content="${esc(desc)}" />`,
-    `<meta name="twitter:image" content="${og}" />`,
-    `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, "\\u003c")}</script>`,
-  ]
-    .filter(Boolean)
-    .join("\n    ");
+export function buildSeoHead(c) {
+  const url = `${c.SITE_URL}/`;
+  const image = `${c.SITE_URL}/og-image.png`;
+  const t = esc(c.SEO_TITLE);
+  const d = esc(c.SEO_DESCRIPTION);
+  // "<" escaped so the JSON can never close the <script> tag early
+  const json = JSON.stringify(buildJsonLd(c), null, 2).replace(/</g, "\\u003c");
+
+  return `<title>${t}</title>
+    <meta name="description" content="${d}" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <link rel="canonical" href="${url}" />
+    <link rel="alternate" hreflang="en-NP" href="${url}" />
+    <link rel="alternate" hreflang="x-default" href="${url}" />
+    <meta name="theme-color" content="#300206" />
+
+    <!-- Local / geo signals -->
+    <meta name="geo.region" content="NP-BA" />
+    <meta name="geo.placename" content="${esc(c.ADDRESS_PARTS.city)}" />
+    <meta name="geo.position" content="${c.LOCATION.lat.toFixed(6)};${c.LOCATION.lng.toFixed(6)}" />
+    <meta name="ICBM" content="${c.LOCATION.lat.toFixed(6)}, ${c.LOCATION.lng.toFixed(6)}" />
+
+    <!-- Open Graph (WhatsApp, Facebook, Instagram link previews).
+         Facebook has no en_NP locale (its English options are en_US and en_GB), so en_GB —
+         the closest match for Nepal — is used; hreflang above carries the Nepal signal. -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="${esc(c.BUSINESS_NAME)}" />
+    <meta property="og:title" content="${t}" />
+    <meta property="og:description" content="${d}" />
+    <meta property="og:url" content="${url}" />
+    <meta property="og:image" content="${image}" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="${esc(c.BUSINESS_NAME)} — nail studio in ${esc(c.ADDRESS_PARTS.city)}, ${esc(c.ADDRESS_PARTS.country)}" />
+    <meta property="og:locale" content="en_GB" />
+
+    <!-- Twitter / X card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="${t}" />
+    <meta name="twitter:description" content="${d}" />
+    <meta name="twitter:image" content="${image}" />
+
+    <!-- Structured data (generated from src/config.js) -->
+    <script type="application/ld+json">
+${json}
+    </script>`;
 }
 
 export const buildRobots = (c) =>
-  `User-agent: *\nAllow: /\n\nSitemap: ${site(c)}/sitemap.xml\n`;
+  `User-agent: *\nAllow: /\n\nSitemap: ${c.SITE_URL}/sitemap.xml\n`;
 
-export const buildSitemap = (c) =>
-  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url>\n    <loc>${site(c)}/</loc>\n    <lastmod>${new Date().toISOString().slice(0, 10)}</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>1.0</priority>\n  </url>\n</urlset>\n`;
+export const buildSitemap = (c) => `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>${c.SITE_URL}/</loc>
+  </url>
+</urlset>
+`;
