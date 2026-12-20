@@ -15,10 +15,7 @@ import WhatsAppFloat from "./components/WhatsAppFloat";
  *  All editable content lives in src/config.js. */
 export default function App() {
   const [introDone, setIntroDone] = useState(!INTRO_ENABLED);
-  const [preselected, setPreselected] = useState<{
-    service: string;
-    key: number;
-  } | null>(null);
+  const [preselected, setPreselected] = useState<{ service: string; key: number } | null>(null);
 
   const handleBook = useCallback(
     (service: string) => setPreselected({ service, key: Date.now() }),
@@ -27,10 +24,17 @@ export default function App() {
 
   return (
     <>
+      {/* Skip link: first thing keyboard users reach; jumps past the navbar */}
+      <a
+        href="#main"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[110] focus:rounded-full focus:bg-cream focus:px-5 focus:py-3 focus:text-sm focus:font-medium focus:text-wine"
+      >
+        Skip to content
+      </a>
       {!introDone && <Intro done={() => setIntroDone(true)} />}
       <GrainOverlay />
       <Navbar />
-      <main>
+      <main id="main" tabIndex={-1} className="focus:outline-none">
         <Hero />
         <Marquee />
         <Services onBook={handleBook} />

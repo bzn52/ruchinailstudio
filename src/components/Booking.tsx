@@ -75,7 +75,10 @@ export default function Booking({
       if (bad && !er[bad.field]) er[bad.field] = bad.message;
     }
     setErrors(er);
-    return Object.keys(er).length === 0;
+    // Move keyboard / screen-reader focus to the first field that needs fixing
+    const first = (["service", "date", "time"] as const).find((k) => er[k]);
+    if (first) document.getElementById(`bk-${first}`)?.focus();
+    return !first;
   };
 
   const onSubmit = (e: FormEvent) => {
@@ -112,7 +115,7 @@ export default function Booking({
   );
 
   const inputCls =
-    "w-full rounded-lg border border-cream-faint bg-wine-rich/60 px-4 py-3 text-cream placeholder:text-cream-dim/60 transition-colors duration-300 focus:border-cream focus:outline-none";
+    "w-full rounded-lg border border-cream/50 bg-wine-rich/60 px-4 py-3 text-cream placeholder:text-cream-dim transition-colors duration-300 focus:border-cream focus:outline-none";
   const labelCls = "mb-2 block eyebrow text-cream-dim";
   const optional = (
     <span className="normal-case tracking-normal opacity-60">(optional)</span>
@@ -286,6 +289,9 @@ export default function Booking({
                     noValidate
                     className="grid grid-cols-1 gap-5 sm:grid-cols-2"
                   >
+                    <p className="text-xs font-light text-cream-dim sm:col-span-2">
+                      Service, date and time are required.
+                    </p>
                     <div className="sm:col-span-2">
                       <label htmlFor="bk-service" className={labelCls}>
                         Service
@@ -295,7 +301,11 @@ export default function Booking({
                         value={form.service}
                         onChange={set("service")}
                         className={`${inputCls} appearance-none`}
+                        aria-required="true"
                         aria-invalid={!!errors.service}
+                        aria-describedby={
+                          errors.service ? "bk-service-error" : undefined
+                        }
                       >
                         <option value="" disabled className="bg-wine">
                           Select a service…
@@ -321,7 +331,8 @@ export default function Booking({
                       </select>
                       {errors.service && (
                         <p
-                          className="mt-1.5 text-xs text-cream-dim"
+                          id="bk-service-error"
+                          className="mt-1.5 text-xs text-cream"
                           role="alert"
                         >
                           {errors.service}
@@ -339,11 +350,16 @@ export default function Booking({
                         onChange={set("date")}
                         min={today}
                         className={`${inputCls} [color-scheme:dark]`}
+                        aria-required="true"
                         aria-invalid={!!errors.date}
+                        aria-describedby={
+                          errors.date ? "bk-date-error" : undefined
+                        }
                       />
                       {errors.date && (
                         <p
-                          className="mt-1.5 text-xs text-cream-dim"
+                          id="bk-date-error"
+                          className="mt-1.5 text-xs text-cream"
                           role="alert"
                         >
                           {errors.date}
@@ -366,13 +382,20 @@ export default function Booking({
                             : undefined
                         }
                         className={`${inputCls} [color-scheme:dark]`}
+                        aria-required="true"
                         aria-invalid={!!errors.time}
-                        aria-describedby="bk-time-hint"
+                        aria-describedby={
+                          errors.time
+                            ? "bk-time-error"
+                            : timeHint
+                              ? "bk-time-hint"
+                              : undefined
+                        }
                       />
                       {errors.time ? (
                         <p
-                          id="bk-time-hint"
-                          className="mt-1.5 text-xs text-cream-dim"
+                          id="bk-time-error"
+                          className="mt-1.5 text-xs text-cream"
                           role="alert"
                         >
                           {errors.time}
@@ -381,7 +404,7 @@ export default function Booking({
                         timeHint && (
                           <p
                             id="bk-time-hint"
-                            className="mt-1.5 text-xs text-cream-dim/80"
+                            className="mt-1.5 text-xs text-cream-dim"
                           >
                             {timeHint}
                           </p>

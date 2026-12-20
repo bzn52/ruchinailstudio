@@ -118,7 +118,7 @@ export default function About() {
                         />
                         {h.title}
                       </h3>
-                      <p className="mt-1.5 max-w-md text-sm font-light leading-relaxed text-wine/60">
+                      <p className="mt-1.5 max-w-md text-sm font-light leading-relaxed text-wine/70">
                         {h.text}
                       </p>
                     </div>
@@ -139,7 +139,7 @@ export default function About() {
             “A woman’s hands tell her story before she says a word. We make sure
             it’s a beautiful one.”
           </blockquote>
-          <p className="eyebrow mt-8 text-wine/60">
+          <p className="eyebrow mt-8 text-wine/70">
             — Ruchi Nail Studio Philosophy
           </p>
         </FadeUp>

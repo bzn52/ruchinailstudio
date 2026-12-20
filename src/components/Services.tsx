@@ -57,7 +57,10 @@ export default function Services({
               {/* Category header */}
               <FadeUp>
                 <div className="flex items-baseline gap-4 pb-4 sm:gap-6">
-                  <span className="font-serif text-2xl text-wine/30 sm:text-3xl">
+                  <span
+                    className="font-serif text-2xl text-wine/30 sm:text-3xl"
+                    aria-hidden="true"
+                  >
                     {String(ci + 1).padStart(2, "0")}
                   </span>
                   <h3 className="font-serif text-3xl font-medium leading-tight sm:text-5xl">
@@ -129,7 +132,7 @@ export default function Services({
                             {s.note && (
                               <p
                                 className={`mt-1 text-xs font-light leading-relaxed transition-colors duration-500 sm:text-sm ${
-                                  active ? "text-cream-dim" : "text-wine/60"
+                                  active ? "text-cream-dim" : "text-wine/70"
                                 }`}
                               >
                                 {s.note}
@@ -138,7 +141,7 @@ export default function Services({
                             <p className="mt-1.5 text-sm tracking-wide text-wine/80 sm:hidden">
                               {s.price}
                               {s.unit && (
-                                <span className="text-wine/50">
+                                <span className="text-wine/70">
                                   {" "}
                                   · {s.unit}
                                 </span>
@@ -185,7 +188,7 @@ export default function Services({
                             </p>
                             {s.unit && (
                               <p
-                                className={`text-xs font-light ${active ? "text-cream-dim" : "text-wine/50"}`}
+                                className={`text-xs font-light ${active ? "text-cream-dim" : "text-wine/70"}`}
                               >
                                 {s.unit}
                               </p>
@@ -220,7 +223,7 @@ export default function Services({
         </div>
 
         <FadeUp delay={0.15}>
-          <p className="mt-10 text-sm font-light text-wine/60">
+          <p className="mt-10 text-sm font-light text-wine/70">
             All prices include premium products and sterile, single-use tools.
             Walk-ins welcome, appointments preferred.
           </p>
