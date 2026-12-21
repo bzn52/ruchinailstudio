@@ -10,6 +10,9 @@ import { FadeUp, RevealLines, SectionHeading, Sparkle } from "./ui";
 import { ABOUT_IMAGE, ADDRESS } from "../config";
 import { imgProps } from "../images";
 
+// The quote shown at the bottom of this section. Change the wording here.
+const QUOTE = "Life is not perfect but your life can be";
+
 const HIGHLIGHTS = [
   {
     icon: Tag,
@@ -127,6 +130,17 @@ export default function About() {
             </div>
           </div>
         </div>
+
+        {/* Pull-quote */}
+        <FadeUp
+          delay={0.1}
+          className="mx-auto mt-16 max-w-4xl text-center sm:mt-24"
+        >
+          <Sparkle className="mx-auto mb-8 h-5 w-5 text-wine/40" />
+          <blockquote className="font-serif text-3xl font-light italic leading-snug text-wine sm:text-5xl sm:leading-tight">
+            “{QUOTE}”
+          </blockquote>
+        </FadeUp>
       </div>
     </section>
   );
