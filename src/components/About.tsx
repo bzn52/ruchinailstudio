@@ -11,7 +11,7 @@ import { ABOUT_IMAGE, ADDRESS } from "../config";
 import { imgProps } from "../images";
 
 // The quote shown at the bottom of this section. Change the wording here.
-const QUOTE = "Life is not perfect but your life can be";
+const QUOTE = "Life is not perfect but your nails can be";
 
 const HIGHLIGHTS = [
   {
