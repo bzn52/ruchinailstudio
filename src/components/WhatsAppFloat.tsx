@@ -3,7 +3,7 @@ import { motion } from "framer-motion";
 import { waLink } from "../config";
 import { REVEAL_DELAY } from "./ui";
 
-/** Floating WhatsApp button — bottom-right cream circle with a soft pulse. */
+/** Floating WhatsApp button - bottom-right cream circle with a soft pulse. */
 export default function WhatsAppFloat() {
   return (
     <motion.a

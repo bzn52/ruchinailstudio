@@ -8,9 +8,9 @@ import {
 import { motion, useReducedMotion, type Variants } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 
-/* ────────────────────────────────────────────────────────────
-   Ruchi Nail Studio — shared UI primitives
-   ──────────────────────────────────────────────────────────── */
+/* 
+   Ruchi Nail Studio - shared UI primitives
+ */
 
 /** Four-point sparkle motif (echoes the logo), as an inline SVG. */
 export function Sparkle({ className = "" }: { className?: string }) {
@@ -34,7 +34,7 @@ export function GrainOverlay() {
 // Set to false (or delete the marked block inside <Intro>) when the studio opens.
 const SHOW_OPENING_SOON = true;
 
-/* ── Intro timing ───────────────────────────────────────────
+/* Intro timing  
    The curtain plays once per visit (first page load only), then page content
    animates in the moment the curtain starts lifting. On repeat loads in the
    same visit there is no intro at all and nothing is delayed. */
@@ -78,7 +78,7 @@ export function Intro({ done }: { done: () => void }) {
           try {
             sessionStorage.setItem(INTRO_KEY, "1");
           } catch {
-            /* storage unavailable — intro just plays again next time */
+            /* storage unavailable - intro just plays again next time */
           }
         }
         done();
@@ -114,7 +114,7 @@ export function Intro({ done }: { done: () => void }) {
           height={560}
           className="h-36 w-auto object-contain sm:h-44"
         />
-        {/* ── OPENING SOON (temporary — remove this block when you open) ── */}
+        {/* OPENING SOON (temporary - remove this block when you open) */}
         {SHOW_OPENING_SOON && (
           <motion.p
             initial={{ opacity: 0, y: 10 }}
@@ -125,14 +125,14 @@ export function Intro({ done }: { done: () => void }) {
             Opening Soon
           </motion.p>
         )}
-        {/* ── end OPENING SOON ── */}
+        {/* end OPENING SOON */}
         <Sparkle className="h-4 w-4 text-cream-dim animate-spin-slow" />
       </motion.div>
     </motion.div>
   );
 }
 
-/** Staggered line-by-line headline reveal — lines slide up from a mask. */
+/** Staggered line-by-line headline reveal - lines slide up from a mask. */
 export function RevealLines({
   lines,
   className = "",

@@ -5,7 +5,7 @@ import { FadeUp, SectionHeading, Sparkle, MagneticButton } from "./ui";
 import { GALLERY, INSTAGRAM_URL, INSTAGRAM_HANDLE } from "../config";
 import { imgProps } from "../images";
 
-/** Gallery — dark even grid (4 x 2) with lightbox. */
+/** Gallery - dark even grid (4 x 2) with lightbox. */
 export default function Gallery() {
   const reduce = useReducedMotion();
   const [active, setActive] = useState<number | null>(null);
@@ -44,7 +44,7 @@ export default function Gallery() {
         <SectionHeading number="02" label="Our Work" />
         <FadeUp delay={0.1}>
           <h2 className="mt-6 font-serif text-5xl font-medium leading-[1.02] text-cream sm:text-7xl">
-            Recent <em className="font-light italic">Work.</em>
+            Nail Art <em className="font-light italic">Gallery.</em>
           </h2>
         </FadeUp>
 
@@ -62,12 +62,12 @@ export default function Gallery() {
                 aria-label={`Open gallery image ${i + 1}`}
                 className="group relative block h-full w-full overflow-hidden rounded-2xl border border-cream-ghost"
               >
-                {/* Gallery placeholder — swap URLs in src/config.js (GALLERY) */}
+                {/* Gallery placeholder - swap URLs in src/config.js (GALLERY) */}
                 <img
                   {...imgProps(src, "(min-width: 768px) 25vw, 42vw")}
                   width={600}
                   height={800}
-                  alt={`Nail art by Ruchi Nail Studio — look ${i + 1}`}
+                  alt={`Nail art by Ruchi Nail Studio, Kathmandu (photo ${i + 1})`}
                   loading="lazy"
                   className={`h-full w-full object-cover transition-transform duration-700 ease-out ${
                     reduce ? "" : "group-hover:scale-110"
@@ -150,7 +150,7 @@ export default function Gallery() {
             <motion.img
               key={active}
               {...imgProps(GALLERY[active], "90vw")}
-              alt={`Nail art by Ruchi Nail Studio — look ${active + 1}`}
+              alt={`Nail art by Ruchi Nail Studio, Kathmandu (photo ${active + 1})`}
               initial={{ opacity: 0, scale: reduce ? 1 : 0.92 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: reduce ? 0.15 : 0.4, ease: "easeOut" }}

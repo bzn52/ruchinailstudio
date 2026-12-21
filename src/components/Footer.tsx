@@ -10,7 +10,7 @@ const QUICK_LINKS = [
   { label: "Contact", href: "#contact" },
 ];
 
-/** Footer — oversized outlined wordmark, logo, quick links, socials. */
+/** Footer - oversized outlined wordmark, logo, quick links, socials. */
 export default function Footer() {
   return (
     <footer className="relative overflow-hidden border-t border-cream-ghost bg-wine-deep pb-10 pt-16">
@@ -20,9 +20,9 @@ export default function Footer() {
           <a
             href="#top"
             className="flex items-center gap-4"
-            aria-label="Back to top — Ruchi Nail Studio"
+            aria-label="Back to top, Ruchi Nail Studio"
           >
-            {/* Logo — placeholder /logo.png */}
+            {/* Logo - placeholder /logo.png */}
             <img
               src="/logo.png"
               alt="Ruchi Nail Studio logo"

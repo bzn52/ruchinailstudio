@@ -1,10 +1,10 @@
 import { useCallback, useEffect, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ChevronLeft, ChevronRight, Star } from "lucide-react";
-import { FadeUp, SectionHeading, Sparkle } from "./ui";
+import { SectionHeading, Sparkle } from "./ui";
 import { TESTIMONIALS } from "../config";
 
-/** Testimonials — cream slider with large italic serif quotes. */
+/** Testimonials - cream slider with large italic serif quotes. */
 export default function Testimonials() {
   const reduce = useReducedMotion();
   const [index, setIndex] = useState(0);
@@ -23,6 +23,7 @@ export default function Testimonials() {
     return () => clearInterval(t);
   }, [paused, reduce, go]);
 
+  if (TESTIMONIALS.length === 0) return null;
   const t = TESTIMONIALS[index];
 
   return (
@@ -70,7 +71,7 @@ export default function Testimonials() {
                   <p className="text-sm font-medium uppercase tracking-[0.18em]">
                     {t.name}
                   </p>
-                  <p className="eyebrow mt-1 text-wine/60">{t.service}</p>
+                  <p className="eyebrow mt-1 text-wine/70">{t.service}</p>
                 </figcaption>
               </motion.figure>
             </AnimatePresence>

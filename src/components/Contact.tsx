@@ -11,7 +11,7 @@ import {
   waLink,
 } from "../config";
 
-/** Contact & Location — dark section with palette-filtered map, hours, contact rows. */
+/** Contact & Location - dark section with palette-filtered map, hours, contact rows. */
 export default function Contact() {
   const contactRows = [
     {
@@ -47,7 +47,7 @@ export default function Contact() {
       />
 
       <div className="relative mx-auto max-w-7xl px-5 sm:px-8">
-        <SectionHeading number="05" label="Find Us" />
+        <SectionHeading number="06" label="Find Us" />
 
         <div className="mt-6 grid grid-cols-1 gap-14 lg:grid-cols-2 lg:gap-20">
           {/* Left: heading + contact rows */}
@@ -55,17 +55,16 @@ export default function Contact() {
             <RevealLines
               className="font-serif text-5xl font-medium leading-[1.02] text-cream sm:text-7xl"
               lines={[
-                <>Come,</>,
+                <>Visit</>,
                 <>
-                  Say <em className="font-light italic">Hello.</em>
+                  <em className="font-light italic">us.</em>
                 </>,
               ]}
             />
             <FadeUp delay={0.15}>
               <p className="mt-6 max-w-md text-base font-light leading-relaxed text-cream-dim">
-                You'll find our nail studio in Nayabazar, Kathmandu, directly
-                opposite Paradise Banquet — look for the cream sign and the
-                sparkle.
+                Our nail studio is in Nayabazar, Kathmandu, directly opposite
+                Paradise Banquet.
               </p>
             </FadeUp>
 
@@ -133,11 +132,11 @@ export default function Contact() {
           {/* Right: palette-filtered map */}
           <FadeUp delay={0.2} className="flex flex-col">
             <div className="hairline relative flex-1 overflow-hidden rounded-3xl p-2.5">
-              {/* Google Maps embed — set your exact location in src/config.js (MAPS_EMBED_URL).
+              {/* Google Maps embed - set your exact location in src/config.js (MAPS_EMBED_URL).
                   Sepia/grayscale CSS filter keeps the map on-palette. */}
               <iframe
                 src={MAPS_EMBED_URL}
-                title="Map — Ruchi Nail Studio, Nayabazar, Kathmandu"
+                title="Map: Ruchi Nail Studio, Nayabazar, Kathmandu"
                 loading="lazy"
                 allowFullScreen
                 referrerPolicy="no-referrer-when-downgrade"

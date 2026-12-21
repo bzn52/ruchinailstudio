@@ -1,5 +1,5 @@
-// Builds everything search engines read — <head> tags, structured data (JSON-LD),
-// robots.txt and sitemap.xml — straight from src/config.js, so prices, hours, phone and
+// Builds everything search engines read - <head> tags, structured data (JSON-LD),
+// robots.txt and sitemap.xml - straight from src/config.js, so prices, hours, phone and
 // address are written down in exactly ONE place.
 //
 // Used by vite.config.ts at build time. Nothing here runs in the browser.
@@ -62,7 +62,7 @@ export function buildJsonLd(c) {
       }
       if (item.unit) offer.description = item.unit;
       if (item.note)
-        offer.description = [item.unit, item.note].filter(Boolean).join(" — ");
+        offer.description = [item.unit, item.note].filter(Boolean).join(", ");
       offers.push(offer);
     }
   }
@@ -119,7 +119,7 @@ export function buildJsonLd(c) {
       itemListElement: offers,
     },
     // NOTE: deliberately no aggregateRating / review. Google ignores (and can penalise) star
-    // markup a business writes about itself — real reviews belong on the Google Business Profile.
+    // markup a business writes about itself - real reviews belong on the Google Business Profile.
   };
 }
 
@@ -146,8 +146,8 @@ export function buildSeoHead(c) {
     <meta name="ICBM" content="${c.LOCATION.lat.toFixed(6)}, ${c.LOCATION.lng.toFixed(6)}" />
 
     <!-- Open Graph (WhatsApp, Facebook, Instagram link previews).
-         Facebook has no en_NP locale (its English options are en_US and en_GB), so en_GB —
-         the closest match for Nepal — is used; hreflang above carries the Nepal signal. -->
+         Facebook has no en_NP locale (its English options are en_US and en_GB), so en_GB,
+         the closest match for Nepal - is used; hreflang above carries the Nepal signal. -->
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="${esc(c.BUSINESS_NAME)}" />
     <meta property="og:title" content="${t}" />
@@ -156,7 +156,7 @@ export function buildSeoHead(c) {
     <meta property="og:image" content="${image}" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="${esc(c.BUSINESS_NAME)} — nail studio in ${esc(c.ADDRESS_PARTS.city)}, ${esc(c.ADDRESS_PARTS.country)}" />
+    <meta property="og:image:alt" content="${esc(c.BUSINESS_NAME)}, nail studio in ${esc(c.ADDRESS_PARTS.city)}, ${esc(c.ADDRESS_PARTS.country)}" />
     <meta property="og:locale" content="en_GB" />
 
     <!-- Twitter / X card -->

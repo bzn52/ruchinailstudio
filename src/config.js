@@ -1,27 +1,27 @@
-// ── BUSINESS (single source of truth) ────────────────────────
+// BUSINESS (single source of truth)
 // The page title, structured data (JSON-LD), sitemap and robots.txt are generated from
 // this file at build time, so change things HERE and they stay in sync everywhere.
 export const BUSINESS_NAME = "Ruchi Nail Studio";
-export const SITE_URL = "https://ruchinailstudio.vercel.app"; // no trailing slash
+export const SITE_URL = "https://ruchinailstudio.com"; // no trailing slash
 
 // Text for Google results and link previews
-export const SEO_TITLE = "Ruchi Nail Studio — Nail Studio in Kathmandu, Nepal";
+export const SEO_TITLE = "Ruchi Nail Studio | Nail Studio in Kathmandu, Nepal";
 export const SEO_DESCRIPTION =
   "Ruchi Nail Studio in Nayabazar, Kathmandu: gel extensions, gel overlay, refills, removal and custom nail art. Book your appointment on WhatsApp.";
 
 // TODO replace: WhatsApp number in international format, digits only (no +, spaces or dashes)
-export const WHATSAPP_NUMBER = "9779767981464";
+export const WHATSAPP_NUMBER = "9779810154664";
 
 // Analytics (Google Analytics 4). Paste your Measurement ID, e.g. "G-XXXXXXXXXX".
 // Leave it "" to switch analytics off completely.
-export const GA_MEASUREMENT_ID = "G-FS3ZNLQ6WM";
+export const GA_MEASUREMENT_ID = "";
 
 export const INSTAGRAM_URL = "https://www.instagram.com/ruchi_nail_studio/";
 
 export const INSTAGRAM_HANDLE = "@ruchi_nail_studio"; // shown next to Instagram buttons
 
 // Display phone number
-export const PHONE = "+977-9767981464";
+export const PHONE = "+977-9810154664";
 
 // TODO replace: Google Maps embed URL.
 // How: open Google Maps, search your location, click "Share" → "Embed a map",
@@ -32,7 +32,7 @@ export const MAPS_EMBED_URL =
 // Exact pin (same spot as the map embed above)
 export const LOCATION = { lat: 27.714578491118267, lng: 85.30344287440963 };
 
-// "Visit" link — opens the same spot as the map.
+// "Visit" link - opens the same spot as the map.
 export const MAPS_LINK = `https://www.google.com/maps?q=${LOCATION.lat},${LOCATION.lng}`;
 
 export const ADDRESS_PARTS = {
@@ -45,16 +45,16 @@ export const ADDRESS_PARTS = {
   country: "Nepal",
 };
 
-export const ADDRESS = `${ADDRESS_PARTS.area}, ${ADDRESS_PARTS.city} — ${ADDRESS_PARTS.landmark}`;
+export const ADDRESS = `${ADDRESS_PARTS.area}, ${ADDRESS_PARTS.city}, ${ADDRESS_PARTS.landmark}`;
 
 // Open day/hours rows shown in Booking + Contact sections.
-//   days / time : the text shown on the site
-//   dayIndexes  : which days this row covers (0 = Sunday ... 6 = Saturday)
-//   open / close: 24-hour times the booking form checks against
+// days / time : the text shown on the site
+// dayIndexes  : which days this row covers (0 = Sunday ... 6 = Saturday)
+// open / close: 24-hour times the booking form checks against
 // Keep "time" and open/close saying the same thing.
 export const OPENING_HOURS = [
   {
-    days: "Sunday — Friday",
+    days: "Sunday to Friday",
     time: "10:00 AM - 7:00 PM",
     dayIndexes: [0, 1, 2, 3, 4, 5],
     open: "10:00",
@@ -73,14 +73,14 @@ export const OPENING_HOURS = [
 // (Set to 0 to allow bookings right up to closing time.)
 export const BOOKING_LAST_SLOT_BUFFER_MIN = 60;
 
-// ── SERVICES ─────────────────────────────────────────────────
-// Grouped by category. Edit names, prices, notes and images here — they appear in
+// SERVICES
+// Grouped by category. Edit names, prices, notes and images here - they appear in
 // the Services section AND in the booking form dropdown automatically.
-//   price: shown big      unit: small text under the price (optional)
-//   note:  small line under the service name (optional)
-//   image: photo for THIS service, as a base path like "/images/gel-extension"
-//          (the site loads /images/gel-extension-480.webp and -960.webp).
-//          Optional — if you remove it, the category's image is used instead.
+// price: shown big      unit: small text under the price (optional)
+// note:  small line under the service name (optional)
+// image: photo for THIS service, as a base path like "/images/gel-extension"
+// (the site loads /images/gel-extension-480.webp and -960.webp).
+// Optional - if you remove it, the category's image is used instead.
 export const SERVICE_CATEGORIES = [
   {
     title: "Nail Extension",
@@ -120,14 +120,14 @@ export const SERVICE_CATEGORIES = [
     items: [
       {
         name: "Design",
-        price: "Rs. 30–200",
+        price: "Rs. 30 to 200",
         unit: "per finger",
         note: "Price depends on the art design",
         image: "/images/design",
       },
       {
         name: "Stones",
-        price: "Rs. 10–250",
+        price: "Rs. 10 to 250",
         unit: "per piece",
         note: "Price depends on the stone type",
         image: "/images/stones",
@@ -148,7 +148,7 @@ export const SERVICES = SERVICE_CATEGORIES.flatMap((c) =>
   c.items.map((i) => ({ ...i, category: c.title, image: i.image ?? c.image })),
 );
 
-// ── GALLERY ──────────────────────────────────────────────────
+// GALLERY
 // Photos are self-hosted in public/images (see scripts/optimize-images.mjs).
 // Each entry is a base path: "/images/gallery-1" → gallery-1-480.webp + gallery-1-960.webp.
 export const GALLERY = [
@@ -162,37 +162,19 @@ export const GALLERY = [
   "/images/gallery-8",
 ];
 
-// ── HERO IMAGE ───────────────────────────────────────────────
+// HERO IMAGE
 // (base path, like the gallery)
 export const HERO_IMAGE = "/images/hero";
 
-// ── ABOUT SECTION ────────────────────────────────────────────
+// ABOUT SECTION
 export const ABOUT_IMAGE = "/images/about";
 
-// ── TESTIMONIALS ─────────────────────────────────────────────
-// Placeholder reviews — replace with real client quotes.
-export const TESTIMONIALS = [
-  {
-    quote:
-      "The most relaxing two hours of my month. My gel extensions lasted four weeks without a single chip — I have never had that anywhere in Kathmandu.",
-    name: "Aarati Shrestha",
-    service: "Gel Extension",
-  },
-  {
-    quote:
-      "They understood exactly the look I wanted. The nail art was delicate, unique and photographed beautifully. Truly an artist’s studio.",
-    name: "Priya Maharjan",
-    service: "Design",
-  },
-  {
-    quote:
-      "Spotless studio, premium products and so much attention to detail. My gel overlay feels natural and strong. Worth every rupee.",
-    name: "Sujata Tamang",
-    service: "Gel Overlay on Natural Nail",
-  },
-];
+// TESTIMONIALS
+// Add REAL client reviews here (with the client's permission). The Testimonials
+// section is not shown on the site right now.
+export const TESTIMONIALS = [];
 
-// ── MARQUEE WORDS ────────────────────────────────────────────
+// MARQUEE WORDS
 export const MARQUEE_ITEMS = ["Gel", "Nail Art", "Cat Eye"];
 
 // Builds a wa.me link with a prefilled message

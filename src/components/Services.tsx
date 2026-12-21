@@ -5,7 +5,7 @@ import { FadeUp, SectionHeading } from "./ui";
 import { SERVICE_CATEGORIES } from "../config";
 import { imgProps } from "../images";
 
-/** Services — categorised editorial rows on cream; hovering fills the row burgundy
+/** Services - categorised editorial rows on cream; hovering fills the row burgundy
  *  with an image preview. "Book" preselects the service in the booking form. */
 export default function Services({
   onBook,
@@ -40,14 +40,14 @@ export default function Services({
 
         <FadeUp delay={0.1}>
           <h2 className="mt-6 font-serif text-5xl font-medium leading-[1.02] sm:text-7xl">
-            The Menu, <em className="font-light italic">Curated.</em>
+            Services <em className="font-light italic">& Prices.</em>
           </h2>
         </FadeUp>
 
         <FadeUp delay={0.15}>
           <p className="mt-6 max-w-2xl text-base font-light leading-relaxed text-wine/70 sm:text-lg">
-            Gel extensions, gel overlays, refills, removal and custom nail art —
-            at Ruchi Nail Studio, Nayabazar, Kathmandu.
+            Gel extensions, gel overlay, refills, removal and nail art at Ruchi
+            Nail Studio in Nayabazar, Kathmandu.
           </p>
         </FadeUp>
 
@@ -76,7 +76,7 @@ export default function Services({
                     <FadeUp key={s.name} delay={i * 0.05}>
                       <div
                         className="group relative border-b border-wine/15"
-                        // Hover state for real mouse pointers only — on touch screens a tap
+                        // Hover state for real mouse pointers only - on touch screens a tap
                         // would otherwise leave the row stuck in its hovered look.
                         onPointerEnter={(e) =>
                           e.pointerType === "mouse" && setHovered(s.name)
@@ -98,7 +98,7 @@ export default function Services({
                         />
 
                         <div className="relative z-10 grid grid-cols-[auto_1fr_auto] items-center gap-4 px-0 py-4 transition-colors duration-500 sm:grid-cols-[auto_1fr_auto_auto] sm:gap-6 sm:px-4 sm:py-6 lg:grid-cols-[1fr_auto_auto] lg:gap-8 lg:py-7">
-                          {/* Thumbnail — tap to enlarge (hidden on desktop, which has the hover preview) */}
+                          {/* Thumbnail - tap to enlarge (hidden on desktop, which has the hover preview) */}
                           <button
                             type="button"
                             onClick={() =>
@@ -149,7 +149,7 @@ export default function Services({
                             </p>
                           </div>
 
-                          {/* Image preview — floats beside the row on hover (desktop) */}
+                          {/* Image preview - floats beside the row on hover (desktop) */}
                           <AnimatePresence>
                             {active && !reduce && (
                               <motion.div
@@ -165,7 +165,7 @@ export default function Services({
                                 aria-hidden="true"
                               >
                                 <div className="arch hairline border-cream-faint p-1.5 shadow-2xl shadow-wine-deep/50">
-                                  {/* Per-service image — edit in src/config.js (SERVICE_CATEGORIES); falls back to the category image */}
+                                  {/* Per-service image - edit in src/config.js (SERVICE_CATEGORIES); falls back to the category image */}
                                   <img
                                     {...imgProps(s.image ?? cat.image, "144px")}
                                     alt=""
@@ -200,7 +200,7 @@ export default function Services({
                             href="#booking"
                             data-track-service={s.name}
                             onClick={() => onBook(s.name)}
-                            aria-label={`Book ${s.name} — ${s.price}${s.unit ? " " + s.unit : ""}`}
+                            aria-label={`Book ${s.name}, ${s.price}${s.unit ? " " + s.unit : ""}`}
                             className={`flex h-11 w-11 items-center justify-center rounded-full border transition-all duration-500 after:absolute after:inset-0 after:z-10 after:cursor-pointer ${
                               active
                                 ? "border-cream text-cream"
@@ -224,8 +224,8 @@ export default function Services({
 
         <FadeUp delay={0.15}>
           <p className="mt-10 text-sm font-light text-wine/70">
-            All prices include premium products and sterile, single-use tools.
-            Walk-ins welcome, appointments preferred.
+            Prices are in Nepali rupees. Nail art and stone prices depend on the
+            design and the stone type.
           </p>
         </FadeUp>
       </div>

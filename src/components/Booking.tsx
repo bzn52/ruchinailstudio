@@ -20,7 +20,7 @@ import {
   slotError,
 } from "../booking";
 
-// Only service, date and time are required — WhatsApp already tells us who is writing.
+// Only service, date and time are required - WhatsApp already tells us who is writing.
 type Form = {
   name: string;
   service: string;
@@ -30,7 +30,7 @@ type Form = {
 };
 const EMPTY: Form = { name: "", service: "", date: "", time: "", notes: "" };
 
-/** Booking — validates (in Nepal time, against opening hours), then opens WhatsApp with a
+/** Booking - validates (in Nepal time, against opening hours), then opens WhatsApp with a
  *  prefilled message. The next screen is honest: the request is only sent once the visitor
  *  presses send inside WhatsApp. */
 export default function Booking({
@@ -144,16 +144,16 @@ export default function Booking({
             <RevealLines
               className="font-serif text-5xl font-medium leading-[1.02] text-cream sm:text-7xl"
               lines={[
-                <>Reserve</>,
+                <>Book an</>,
                 <>
-                  Your <em className="font-light italic">Seat.</em>
+                  <em className="font-light italic">appointment.</em>
                 </>,
               ]}
             />
             <FadeUp delay={0.15}>
               <p className="mt-6 max-w-md text-base font-light leading-relaxed text-cream-dim">
                 Choose your service and a time, then send it to us on WhatsApp.
-                We'll reply there to confirm your appointment — no apps, no
+                We'll reply there to confirm your appointment. No apps, no
                 accounts.
               </p>
             </FadeUp>
@@ -212,7 +212,7 @@ export default function Booking({
 
               <AnimatePresence mode="wait">
                 {step === "handoff" ? (
-                  /* ── Hand-off state: honest about what has (not) happened ── */
+                  /* Hand-off state: honest about what has (not) happened */
                   <motion.div
                     key="handoff"
                     initial={{ opacity: 0, scale: 0.94 }}
@@ -278,7 +278,7 @@ export default function Booking({
                     </div>
                   </motion.div>
                 ) : (
-                  /* ── The form ── */
+                  /* The form */
                   <motion.form
                     key="form"
                     initial={{ opacity: 0 }}
@@ -322,7 +322,7 @@ export default function Booking({
                                 value={s.name}
                                 className="bg-wine"
                               >
-                                {s.name} — {s.price}
+                                {s.name}: {s.price}
                                 {s.unit ? ` ${s.unit}` : ""}
                               </option>
                             ))}
@@ -448,8 +448,8 @@ export default function Booking({
                         Send on WhatsApp
                       </MagneticButton>
                       <p className="mt-4 text-center text-xs font-light text-cream-dim">
-                        This opens WhatsApp with your details prefilled —
-                        nothing is sent until you press send there.
+                        This opens WhatsApp with your details filled in. Nothing
+                        is sent until you press send there.
                       </p>
                     </div>
                   </motion.form>

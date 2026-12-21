@@ -1,7 +1,7 @@
-/* ────────────────────────────────────────────────────────────
-   Booking helpers — all dates/times are handled in Nepal time
+/* 
+   Booking helpers - all dates/times are handled in Nepal time
    (UTC+05:45, no daylight saving), whatever the visitor's device says.
-   ──────────────────────────────────────────────────────────── */
+ */
 
 export type HoursRow = { dayIndexes: number[]; open: string; close: string };
 
@@ -115,7 +115,7 @@ export function slotError(
   if (!row) {
     return {
       field: "date",
-      message: `We're closed on ${WEEKDAYS[weekdayOf(date)]}s — please pick another day.`,
+      message: `We're closed on ${WEEKDAYS[weekdayOf(date)]}s. Please pick another day.`,
     };
   }
 

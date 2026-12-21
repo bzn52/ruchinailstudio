@@ -11,11 +11,14 @@ import Contact from "./components/Contact";
 import Footer from "./components/Footer";
 import WhatsAppFloat from "./components/WhatsAppFloat";
 
-/** Ruchi Nail Studio — single-page luxury nail studio site.
+/** Ruchi Nail Studio - single-page nail studio site.
  *  All editable content lives in src/config.js. */
 export default function App() {
   const [introDone, setIntroDone] = useState(!INTRO_ENABLED);
-  const [preselected, setPreselected] = useState<{ service: string; key: number } | null>(null);
+  const [preselected, setPreselected] = useState<{
+    service: string;
+    key: number;
+  } | null>(null);
 
   const handleBook = useCallback(
     (service: string) => setPreselected({ service, key: Date.now() }),

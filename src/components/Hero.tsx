@@ -108,11 +108,11 @@ export default function Hero() {
             lines={[
               <>Nails, </>,
               <>
-                <em className="font-light italic text-cream">Elevated.</em>
+                <em className="font-light italic text-cream">Done right.</em>
                 {/* Reads as part of the H1 for search engines and screen readers */}
                 <span className="sr-only">
                   {" "}
-                  — {BUSINESS_NAME}, nail studio in {ADDRESS_PARTS.area},{" "}
+                  {BUSINESS_NAME}, nail studio in {ADDRESS_PARTS.area},{" "}
                   {ADDRESS_PARTS.city}, {ADDRESS_PARTS.country}
                 </span>
               </>,
@@ -125,8 +125,8 @@ export default function Hero() {
             transition={{ delay: baseDelay + 0.7, duration: 0.8 }}
             className="mt-8 max-w-md text-base font-light leading-relaxed text-cream-dim sm:text-lg"
           >
-            A luxury nail studio in Nayabazar, Kathmandu, Nepal — where every
-            set is crafted like couture, and every detail is deliberate.
+            Gel extensions, gel overlay, refills and nail art in Nayabazar,
+            Kathmandu, Nepal. Book your appointment on WhatsApp.
           </motion.p>
 
           <motion.div
@@ -166,12 +166,12 @@ export default function Hero() {
         >
           <div className="arch hairline relative p-2.5">
             <div className="arch relative aspect-[3/4.4] overflow-hidden bg-wine-rich">
-              {/* Placeholder hero image — swap in src/config.js (HERO_IMAGE) */}
+              {/* Placeholder hero image - swap in src/config.js (HERO_IMAGE) */}
               <img
                 {...imgProps(HERO_IMAGE, HERO_SIZES)}
                 width={900}
                 height={1320}
-                alt="Elegant French manicured hand with rings, resting gracefully"
+                alt="Nails by Ruchi Nail Studio, Kathmandu"
                 loading="eager"
                 className="h-full w-full object-cover"
               />
@@ -187,7 +187,9 @@ export default function Hero() {
 
           {/* Caption strip */}
           <div className="mt-4 flex items-center justify-between hairline-t pt-3">
-            <span className="eyebrow text-cream-dim">Est. Kathmandu</span>
+            <span className="eyebrow text-cream-dim">
+              {ADDRESS_PARTS.city}, {ADDRESS_PARTS.country}
+            </span>
             <a
               href={INSTAGRAM_URL}
               target="_blank"

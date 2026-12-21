@@ -5,30 +5,30 @@ import {
   useScroll,
   useTransform,
 } from "framer-motion";
-import { ShieldCheck, Gem, Scissors } from "lucide-react";
+import { Tag, MessageCircle, MapPin } from "lucide-react";
 import { FadeUp, RevealLines, SectionHeading, Sparkle } from "./ui";
-import { ABOUT_IMAGE } from "../config";
+import { ABOUT_IMAGE, ADDRESS } from "../config";
 import { imgProps } from "../images";
 
 const HIGHLIGHTS = [
   {
-    icon: ShieldCheck,
-    title: "Hygienic Tools",
-    text: "Hospital-grade sterilisation and single-use files for every guest, every time.",
+    icon: Tag,
+    title: "Clear prices",
+    text: "Every service and its price is listed on this page.",
   },
   {
-    icon: Gem,
-    title: "Premium Products",
-    text: "We stock only trusted, salon-professional brands — kind to nails, kind to skin.",
+    icon: MessageCircle,
+    title: "Book on WhatsApp",
+    text: "Send your service, date and time. We reply on WhatsApp to confirm.",
   },
   {
-    icon: Scissors,
-    title: "Skilled Artists",
-    text: "Trained technicians who treat every nail as a small canvas, never an assembly line.",
+    icon: MapPin,
+    title: "Easy to find",
+    text: ADDRESS,
   },
 ];
 
-/** About — cream section with arch image, story, outlined-number highlights, pull-quote. */
+/** About: arch image, a short intro and three highlights. */
 export default function About() {
   const reduce = useReducedMotion();
   const ref = useRef<HTMLDivElement>(null);
@@ -58,12 +58,12 @@ export default function About() {
           <FadeUp className="relative mx-auto w-full max-w-[15rem] sm:max-w-md">
             <div className="arch hairline border-wine/20 p-2.5">
               <div className="arch aspect-[3/4] overflow-hidden">
-                {/* About image — swap in src/config.js (ABOUT_IMAGE) */}
+                {/* About image - swap in src/config.js (ABOUT_IMAGE) */}
                 <motion.img
                   {...imgProps(ABOUT_IMAGE, "(min-width: 640px) 448px, 240px")}
                   width={900}
                   height={1200}
-                  alt="Inside Ruchi Nail Studio — a nail technician shaping a client's nails"
+                  alt="Nail work at Ruchi Nail Studio, Kathmandu"
                   loading="lazy"
                   style={reduce ? undefined : { y: imgY }}
                   className="h-[110%] w-full scale-105 object-cover"
@@ -79,23 +79,22 @@ export default function About() {
             <RevealLines
               className="font-serif text-4xl font-medium leading-[1.05] sm:text-6xl"
               lines={[
-                <>More than a salon —</>,
+                <>About</>,
                 <>
-                  a <em className="font-light italic">studio.</em>
+                  <em className="font-light italic">Ruchi Nail Studio.</em>
                 </>,
               ]}
             />
             <FadeUp delay={0.15}>
+              {/* TODO: replace with the owner's own words about the studio */}
               <p className="mt-8 max-w-xl text-base font-light leading-relaxed text-wine/70 sm:text-lg">
-                Ruchi Nail Studio began with a simple belief: nail care in
-                Kathmandu deserves the same polish, precision and poetry as any
-                atelier in Paris or Seoul. Tucked into Nayabazar, opposite
-                Paradise Banquet, our studio is a quiet, light-filled space
-                built around you.
+                Ruchi Nail Studio is a nail studio in Nayabazar, Kathmandu,
+                opposite Paradise Banquet. We do gel extensions, gel overlay on
+                natural nails, refills, gel removal and nail art.
               </p>
               <p className="mt-5 max-w-xl text-base font-light leading-relaxed text-wine/70 sm:text-lg">
-                Every appointment is unhurried. Every tool is sterilised. Every
-                colour, shape and stroke is chosen with you — never for you.
+                To book, choose your service and a time and send it to us on
+                WhatsApp. We will reply to confirm your appointment.
               </p>
             </FadeUp>
 
@@ -128,21 +127,6 @@ export default function About() {
             </div>
           </div>
         </div>
-
-        {/* Pull-quote */}
-        <FadeUp
-          delay={0.1}
-          className="mx-auto mt-16 max-w-4xl sm:mt-24 text-center"
-        >
-          <Sparkle className="mx-auto mb-8 h-5 w-5 text-wine/40" />
-          <blockquote className="font-serif text-3xl font-light italic leading-snug text-wine sm:text-5xl sm:leading-tight">
-            “A woman’s hands tell her story before she says a word. We make sure
-            it’s a beautiful one.”
-          </blockquote>
-          <p className="eyebrow mt-8 text-wine/70">
-            — Ruchi Nail Studio Philosophy
-          </p>
-        </FadeUp>
       </div>
     </section>
   );
