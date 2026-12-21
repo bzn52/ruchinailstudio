@@ -3,16 +3,35 @@ import react from "@vitejs/plugin-react";
 import { fileURLToPath, URL } from "node:url";
 import * as config from "./src/config.js";
 import { buildRobots, buildSeoHead, buildSitemap } from "./scripts/seo.mjs";
+import { buildLegalHtml } from "./scripts/legal.mjs";
 
-/** Fills the <!--SEO_HEAD--> marker in index.html and writes robots.txt + sitemap.xml,
- *  all generated from src/config.js so business data lives in one place. */
 function seo(): Plugin {
   return {
     name: "rns-seo",
     transformIndexHtml(html) {
       return html.replace("<!--SEO_HEAD-->", buildSeoHead(config));
     },
+    configureServer(server) {
+      const pages = new Map(
+        buildLegalHtml(config).map((p) => [`/${p.slug}`, p.html]),
+      );
+      server.middlewares.use((req, res, next) => {
+        const html = pages.get(
+          (req.url ?? "").split("?")[0].replace(/\/$/, ""),
+        );
+        if (!html) return next();
+        res.setHeader("Content-Type", "text/html; charset=utf-8");
+        res.end(html);
+      });
+    },
     generateBundle() {
+      for (const p of buildLegalHtml(config)) {
+        this.emitFile({
+          type: "asset",
+          fileName: `${p.slug}/index.html`,
+          source: p.html,
+        });
+      }
       this.emitFile({
         type: "asset",
         fileName: "robots.txt",
@@ -27,7 +46,6 @@ function seo(): Plugin {
   };
 }
 
-// https://vitejs.dev/config/
 export default defineConfig({
   plugins: [react(), seo()],
   resolve: {

@@ -1,9 +1,3 @@
-// Builds everything search engines read - <head> tags, structured data (JSON-LD),
-// robots.txt and sitemap.xml - straight from src/config.js, so prices, hours, phone and
-// address are written down in exactly ONE place.
-//
-// Used by vite.config.ts at build time. Nothing here runs in the browser.
-
 const DAYS = [
   "Sunday",
   "Monday",
@@ -21,7 +15,6 @@ const esc = (s) =>
     .replace(/</g, "&lt;")
     .replace(/>/g, "&gt;");
 
-/** "Rs. 1,800" → [1800, 1800]   "Rs. 30–200" → [30, 200] */
 function parsePrice(text) {
   const nums =
     String(text)
@@ -174,10 +167,12 @@ ${json}
 export const buildRobots = (c) =>
   `User-agent: *\nAllow: /\n\nSitemap: ${c.SITE_URL}/sitemap.xml\n`;
 
+import { LEGAL_PATHS } from "./legal.mjs";
+
 export const buildSitemap = (c) => `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>${c.SITE_URL}/</loc>
   </url>
-</urlset>
+${LEGAL_PATHS.map((slug) => `  <url>\n    <loc>${c.SITE_URL}/${slug}/</loc>\n  </url>\n`).join("")}</urlset>
 `;

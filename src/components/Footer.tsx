@@ -1,6 +1,6 @@
 import { Instagram, Phone, MessageCircle } from "lucide-react";
 import { Sparkle } from "./ui";
-import { INSTAGRAM_URL, PHONE, waLink } from "../config";
+import { GA_MEASUREMENT_ID, INSTAGRAM_URL, PHONE, waLink } from "../config";
 
 const QUICK_LINKS = [
   { label: "Services", href: "#services" },
@@ -90,7 +90,27 @@ export default function Footer() {
           <p className="text-xs font-light text-cream-dim">
             © 2026 Ruchi Nail Studio. All rights reserved.
           </p>
-          <p className="eyebrow text-cream-dim">Nayabazar, Kathmandu</p>
+          <nav aria-label="Legal">
+            <ul className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs font-light text-cream-dim">
+              {[
+                { label: "Privacy Policy", href: "/privacy/" },
+                { label: "Terms", href: "/terms/" },
+                { label: "Cancellations & Refunds", href: "/refunds/" },
+                ...(GA_MEASUREMENT_ID
+                  ? [{ label: "Cookie settings", href: "/#cookie-settings" }]
+                  : []),
+              ].map((l) => (
+                <li key={l.href}>
+                  <a
+                    href={l.href}
+                    className="underline underline-offset-4 transition-colors hover:text-cream"
+                  >
+                    {l.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
         </div>
       </div>
     </footer>

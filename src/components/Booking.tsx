@@ -449,7 +449,15 @@ export default function Booking({
                       </MagneticButton>
                       <p className="mt-4 text-center text-xs font-light text-cream-dim">
                         This opens WhatsApp with your details filled in. Nothing
-                        is sent until you press send there.
+                        is sent until you press send there. We use your details
+                        only to handle your booking (
+                        <a
+                          href="/privacy/"
+                          className="underline underline-offset-4 hover:text-cream"
+                        >
+                          Privacy Policy
+                        </a>
+                        ).
                       </p>
                     </div>
                   </motion.form>

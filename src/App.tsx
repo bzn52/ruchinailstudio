@@ -10,9 +10,8 @@ import Booking from "./components/Booking";
 import Contact from "./components/Contact";
 import Footer from "./components/Footer";
 import WhatsAppFloat from "./components/WhatsAppFloat";
+import CookieBanner from "./components/CookieBanner";
 
-/** Ruchi Nail Studio - single-page nail studio site.
- *  All editable content lives in src/config.js. */
 export default function App() {
   const [introDone, setIntroDone] = useState(!INTRO_ENABLED);
   const [preselected, setPreselected] = useState<{
@@ -27,7 +26,6 @@ export default function App() {
 
   return (
     <>
-      {/* Skip link: first thing keyboard users reach; jumps past the navbar */}
       <a
         href="#main"
         className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[110] focus:rounded-full focus:bg-cream focus:px-5 focus:py-3 focus:text-sm focus:font-medium focus:text-wine"
@@ -45,10 +43,11 @@ export default function App() {
         <About />
         <Marquee />
         <Booking preselected={preselected} />
-        <Contact />
+        <Contact preselected={preselected} />
       </main>
       <Footer />
       <WhatsAppFloat />
+      <CookieBanner />
     </>
   );
 }

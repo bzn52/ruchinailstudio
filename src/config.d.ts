@@ -1,9 +1,14 @@
+export const LEGAL_NAME: string;
+export const PAN_NUMBER: string;
+export const LEGAL_UPDATED: string;
+export const CANCELLATION_NOTICE_HOURS: string;
+
 export type ServiceItem = {
   name: string;
   price: string;
   unit?: string;
   note?: string;
-  image?: string; // hover preview photo; falls back to the category image
+  image?: string;
 };
 
 export type ServiceCategory = {
