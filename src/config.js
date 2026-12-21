@@ -1,4 +1,4 @@
-export const LEGAL_NAME = "Ruchi Nail Studio";
+export const LEGAL_NAME = "Ruchika Tandukar";
 export const PAN_NUMBER = "";
 export const LEGAL_UPDATED = "22 December 2026";
 export const CANCELLATION_NOTICE_HOURS = 24;
