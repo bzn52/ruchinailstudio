@@ -43,7 +43,7 @@ export default function App() {
         <About />
         <Marquee />
         <Booking preselected={preselected} />
-        <Contact preselected={preselected} />
+        <Contact />
       </main>
       <Footer />
       <WhatsAppFloat />

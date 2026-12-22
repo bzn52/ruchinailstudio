@@ -261,6 +261,12 @@ function render(c, slug, page) {
 <meta name="description" content="${esc(page.description)}" />
 <meta name="robots" content="index, follow" />
 <link rel="canonical" href="${url}" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="${esc(c.BUSINESS_NAME)}" />
+<meta property="og:title" content="${esc(page.title)} | ${esc(c.BUSINESS_NAME)}" />
+<meta property="og:description" content="${esc(page.description)}" />
+<meta property="og:url" content="${url}" />
+<meta property="og:image" content="${c.SITE_URL}/og-image.jpg" />
 <link rel="icon" type="image/png" href="/logo.png" />
 <style>${CSS}</style>
 <link rel="preconnect" href="https://fonts.googleapis.com" />

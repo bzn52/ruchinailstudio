@@ -78,7 +78,7 @@ export function buildJsonLd(c) {
     name: c.BUSINESS_NAME,
     description: c.SEO_DESCRIPTION,
     url: `${c.SITE_URL}/`,
-    image: `${c.SITE_URL}/og-image.png`,
+    image: `${c.SITE_URL}/og-image.jpg`,
     logo: `${c.SITE_URL}/logo.png`,
     telephone: c.PHONE,
     ...(all.length
@@ -128,7 +128,10 @@ export function buildJsonLd(c) {
 
 export function buildSeoHead(c) {
   const url = `${c.SITE_URL}/`;
-  const image = `${c.SITE_URL}/og-image.png`;
+  const image = `${c.SITE_URL}/og-image.jpg`;
+  // Link previews (WhatsApp, Facebook, Instagram, Messenger) can use shorter, friendlier text than Google.
+  const ogTitle = esc(c.OG_TITLE ?? c.SEO_TITLE);
+  const ogDesc = esc(c.OG_DESCRIPTION ?? c.SEO_DESCRIPTION);
   const t = esc(c.SEO_TITLE);
   const d = esc(c.SEO_DESCRIPTION);
   // "<" escaped so the JSON can never close the <script> tag early
@@ -166,19 +169,21 @@ export function buildSeoHead(c) {
          the closest match for Nepal - is used; hreflang above carries the Nepal signal. -->
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="${esc(c.BUSINESS_NAME)}" />
-    <meta property="og:title" content="${t}" />
-    <meta property="og:description" content="${d}" />
+    <meta property="og:title" content="${ogTitle}" />
+    <meta property="og:description" content="${ogDesc}" />
     <meta property="og:url" content="${url}" />
     <meta property="og:image" content="${image}" />
+    <meta property="og:image:secure_url" content="${image}" />
+    <meta property="og:image:type" content="image/jpeg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="${esc(c.BUSINESS_NAME)}, nail studio in ${esc(c.ADDRESS_PARTS.city)}, ${esc(c.ADDRESS_PARTS.country)}" />
+    <meta property="og:image:alt" content="${esc(c.BUSINESS_NAME)}, nail salon in ${esc(c.ADDRESS_PARTS.city)}, ${esc(c.ADDRESS_PARTS.country)}" />
     <meta property="og:locale" content="en_GB" />
 
     <!-- Twitter / X card -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="${t}" />
-    <meta name="twitter:description" content="${d}" />
+    <meta name="twitter:title" content="${ogTitle}" />
+    <meta name="twitter:description" content="${ogDesc}" />
     <meta name="twitter:image" content="${image}" />
 
     <!-- Structured data (generated from src/config.js) -->

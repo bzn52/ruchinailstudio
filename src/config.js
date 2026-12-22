@@ -6,6 +6,10 @@ export const CANCELLATION_NOTICE_HOURS = 24;
 export const BUSINESS_NAME = "Ruchi Nail Studio";
 export const SITE_URL = "https://ruchinailstudio.com";
 
+export const OG_TITLE = "Ruchi Nail Studio | Nail Salon in Kathmandu";
+export const OG_DESCRIPTION =
+  "Gel nails, nail extensions and nail art in Nayabazar, Kathmandu. Book on WhatsApp.";
+
 export const SEO_TITLE =
   "Nail Salon & Nail Studio in Kathmandu | Ruchi Nail Studio";
 export const SEO_DESCRIPTION =
