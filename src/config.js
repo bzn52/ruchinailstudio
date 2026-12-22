@@ -6,9 +6,10 @@ export const CANCELLATION_NOTICE_HOURS = 24;
 export const BUSINESS_NAME = "Ruchi Nail Studio";
 export const SITE_URL = "https://ruchinailstudio.com";
 
-export const SEO_TITLE = "Ruchi Nail Studio | Nail Studio in Kathmandu, Nepal";
+export const SEO_TITLE =
+  "Nail Salon & Nail Studio in Kathmandu | Ruchi Nail Studio";
 export const SEO_DESCRIPTION =
-  "Ruchi Nail Studio in Nayabazar, Kathmandu: gel extensions, gel overlay, refills, removal and custom nail art. Book your appointment on WhatsApp.";
+  "Ruchi Nail Studio is a nail salon in Nayabazar, Kathmandu, Nepal. Gel nails, nail extensions, refills, removal and nail art. Book on WhatsApp.";
 
 export const WHATSAPP_NUMBER = "9779767981464";
 

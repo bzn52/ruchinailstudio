@@ -97,7 +97,7 @@ export default function Hero() {
           >
             <MapPin className="h-3.5 w-3.5 text-cream-dim" aria-hidden="true" />
             <span className="eyebrow text-cream-dim">
-              Nail Studio · {ADDRESS_PARTS.area}, {ADDRESS_PARTS.city}
+              Nail Salon · {ADDRESS_PARTS.area}, {ADDRESS_PARTS.city}
             </span>
           </motion.p>
 
@@ -112,7 +112,7 @@ export default function Hero() {
                 {/* Reads as part of the H1 for search engines and screen readers */}
                 <span className="sr-only">
                   {" "}
-                  {BUSINESS_NAME}, nail studio in {ADDRESS_PARTS.area},{" "}
+                  {BUSINESS_NAME}, nail salon in {ADDRESS_PARTS.area},{" "}
                   {ADDRESS_PARTS.city}, {ADDRESS_PARTS.country}
                 </span>
               </>,
@@ -125,8 +125,8 @@ export default function Hero() {
             transition={{ delay: baseDelay + 0.7, duration: 0.8 }}
             className="mt-8 max-w-md text-base font-light leading-relaxed text-cream-dim sm:text-lg"
           >
-            Gel extensions, gel overlay, refills and nail art in Nayabazar,
-            Kathmandu, Nepal. Book your appointment on WhatsApp.
+            Nail salon in Nayabazar, Kathmandu, Nepal. Gel nails, nail
+            extensions, refills and nail art. Book your appointment on WhatsApp.
           </motion.p>
 
           <motion.div

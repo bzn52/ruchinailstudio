@@ -20,7 +20,9 @@ const a = (href, text) => `<a href="${esc(href)}">${esc(text)}</a>`;
 
 function content(c) {
   const name = esc(c.BUSINESS_NAME);
-  const operator = c.LEGAL_NAME ? `, operated by ${esc(c.LEGAL_NAME)}` : "";
+  const legalName =
+    c.LEGAL_NAME && c.LEGAL_NAME !== c.BUSINESS_NAME ? c.LEGAL_NAME : "";
+  const operator = legalName ? `, operated by ${esc(legalName)}` : "";
   const wa = a(`https://wa.me/${c.WHATSAPP_NUMBER}`, "WhatsApp");
   const phone = a(`tel:${c.PHONE.replace(/[^+\d]/g, "")}`, c.PHONE);
   const reach = `${wa} or by phone on ${phone}`;
@@ -45,7 +47,7 @@ function content(c) {
             <li><strong>Booking details.</strong> In the booking form you choose a service, a date and a time. You can also add your name and notes. The website does not store these and does not send them to us. It opens WhatsApp on your device with a ready-made message. We only receive it if you press send in WhatsApp.</li>
             <li><strong>Your WhatsApp details.</strong> When you message us, WhatsApp shows us your phone number and profile name.</li>
             ${analytics ? `<li><strong>Analytics, only if you accept cookies.</strong> Pages visited, links clicked (WhatsApp, call, Instagram, directions, Book), the service chosen when the booking form is used, your device and browser type, and your approximate location. We never send your name or notes to Google Analytics.</li>` : ""}
-            <li><strong>Technical logs.</strong> Our hosting provider, Cloudflare, records standard technical data such as your IP address and browser when you load the site.</li>
+            <li><strong>Technical logs.</strong> Our hosting provider, Vercel, records standard technical data such as your IP address and browser when you load the site.</li>
           </ul>`,
         ],
       },
@@ -85,7 +87,7 @@ function content(c) {
             <li><strong>Google Maps.</strong> The map in the Contact section loads only when you press Show map. Google may then set cookies and receive your IP address. You can use the Open in Google Maps link instead.</li>
             <li><strong>Google Fonts.</strong> The site's fonts are loaded from Google, so Google receives your IP address when a page loads.</li>
             <li><strong>WhatsApp and Instagram.</strong> Links to these services take you to their apps or sites, where their own policies apply.</li>
-            <li><strong>Cloudflare.</strong> Hosts this website.</li>
+            <li><strong>Vercel.</strong> Hosts this website.</li>
           </ul>`,
         ],
       },
@@ -240,7 +242,7 @@ function render(c, slug, page) {
     : "";
   const details = [
     esc(c.BUSINESS_NAME),
-    c.LEGAL_NAME && esc(c.LEGAL_NAME),
+    c.LEGAL_NAME && c.LEGAL_NAME !== c.BUSINESS_NAME && esc(c.LEGAL_NAME),
     esc(c.ADDRESS),
     c.PAN_NUMBER && `PAN ${esc(c.PAN_NUMBER)}`,
   ]

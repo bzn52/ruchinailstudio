@@ -3,6 +3,8 @@ export const PAN_NUMBER: string;
 export const LEGAL_UPDATED: string;
 export const CANCELLATION_NOTICE_HOURS: string;
 
+export const GALLERY_ALTS = [];
+
 export type ServiceItem = {
   name: string;
   price: string;

@@ -40,14 +40,14 @@ export default function Services({
 
         <FadeUp delay={0.1}>
           <h2 className="mt-6 font-serif text-5xl font-medium leading-[1.02] sm:text-7xl">
-            Services <em className="font-light italic">& Prices.</em>
+            Nail Services <em className="font-light italic">& Prices.</em>
           </h2>
         </FadeUp>
 
         <FadeUp delay={0.15}>
           <p className="mt-6 max-w-2xl text-base font-light leading-relaxed text-wine/70 sm:text-lg">
-            Gel extensions, gel overlay, refills, removal and nail art at Ruchi
-            Nail Studio in Nayabazar, Kathmandu.
+            Gel nails, nail extensions, gel overlay, refills, removal and nail
+            art at Ruchi Nail Studio, a nail salon in Nayabazar, Kathmandu.
           </p>
         </FadeUp>
 

@@ -11,7 +11,7 @@ import { ABOUT_IMAGE, ADDRESS } from "../config";
 import { imgProps } from "../images";
 
 // The quote shown at the bottom of this section. Change the wording here.
-const QUOTE = "Life is not perfect but your nails can be";
+const QUOTE = "Life is not perfect but your life can be";
 
 const HIGHLIGHTS = [
   {
@@ -91,9 +91,9 @@ export default function About() {
             <FadeUp delay={0.15}>
               {/* TODO: replace with the owner's own words about the studio */}
               <p className="mt-8 max-w-xl text-base font-light leading-relaxed text-wine/70 sm:text-lg">
-                Ruchi Nail Studio is a nail studio in Nayabazar, Kathmandu,
-                opposite Paradise Banquet. We do gel extensions, gel overlay on
-                natural nails, refills, gel removal and nail art.
+                Ruchi Nail Studio is a nail salon in Nayabazar, Kathmandu,
+                opposite Paradise Banquet. We do gel nails and nail extensions,
+                gel overlay on natural nails, refills, gel removal and nail art.
               </p>
               <p className="mt-5 max-w-xl text-base font-light leading-relaxed text-wine/70 sm:text-lg">
                 To book, choose your service and a time and send it to us on

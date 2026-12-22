@@ -2,7 +2,12 @@ import { useEffect, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { X, ChevronLeft, ChevronRight, ZoomIn } from "lucide-react";
 import { FadeUp, SectionHeading, Sparkle, MagneticButton } from "./ui";
-import { GALLERY, INSTAGRAM_URL, INSTAGRAM_HANDLE } from "../config";
+import {
+  GALLERY,
+  GALLERY_ALTS,
+  INSTAGRAM_URL,
+  INSTAGRAM_HANDLE,
+} from "../config";
 import { imgProps } from "../images";
 
 /** Gallery - dark even grid (4 x 2) with lightbox. */
@@ -67,7 +72,10 @@ export default function Gallery() {
                   {...imgProps(src, "(min-width: 768px) 25vw, 42vw")}
                   width={600}
                   height={800}
-                  alt={`Nail art by Ruchi Nail Studio, Kathmandu (photo ${i + 1})`}
+                  alt={
+                    GALLERY_ALTS[i] ||
+                    `Nail art by Ruchi Nail Studio, Kathmandu (photo ${i + 1})`
+                  }
                   loading="lazy"
                   className={`h-full w-full object-cover transition-transform duration-700 ease-out ${
                     reduce ? "" : "group-hover:scale-110"
@@ -150,7 +158,10 @@ export default function Gallery() {
             <motion.img
               key={active}
               {...imgProps(GALLERY[active], "90vw")}
-              alt={`Nail art by Ruchi Nail Studio, Kathmandu (photo ${active + 1})`}
+              alt={
+                GALLERY_ALTS[active] ||
+                `Nail art by Ruchi Nail Studio, Kathmandu (photo ${active + 1})`
+              }
               initial={{ opacity: 0, scale: reduce ? 1 : 0.92 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: reduce ? 0.15 : 0.4, ease: "easeOut" }}

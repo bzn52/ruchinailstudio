@@ -1,3 +1,12 @@
+import { buildFaq } from "../src/faq.js";
+import { LEGAL_PATHS } from "./legal.mjs";
+
+// Builds everything search engines read - <head> tags, structured data (JSON-LD),
+// robots.txt and sitemap.xml - straight from src/config.js, so prices, hours, phone and
+// address are written down in exactly ONE place.
+//
+// Used by vite.config.ts at build time. Nothing here runs in the browser.
+
 const DAYS = [
   "Sunday",
   "Monday",
@@ -15,6 +24,7 @@ const esc = (s) =>
     .replace(/</g, "&lt;")
     .replace(/>/g, "&gt;");
 
+/** "Rs. 1,800" → [1800, 1800]   "Rs. 30–200" → [30, 200] */
 function parsePrice(text) {
   const nums =
     String(text)
@@ -123,6 +133,19 @@ export function buildSeoHead(c) {
   const d = esc(c.SEO_DESCRIPTION);
   // "<" escaped so the JSON can never close the <script> tag early
   const json = JSON.stringify(buildJsonLd(c), null, 2).replace(/</g, "\\u003c");
+  const faqJson = JSON.stringify(
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      mainEntity: buildFaq(c).map(({ q, a }) => ({
+        "@type": "Question",
+        name: q,
+        acceptedAnswer: { "@type": "Answer", text: a },
+      })),
+    },
+    null,
+    2,
+  ).replace(/</g, "\\u003c");
 
   return `<title>${t}</title>
     <meta name="description" content="${d}" />
@@ -161,13 +184,14 @@ export function buildSeoHead(c) {
     <!-- Structured data (generated from src/config.js) -->
     <script type="application/ld+json">
 ${json}
+    </script>
+    <script type="application/ld+json">
+${faqJson}
     </script>`;
 }
 
 export const buildRobots = (c) =>
   `User-agent: *\nAllow: /\n\nSitemap: ${c.SITE_URL}/sitemap.xml\n`;
-
-import { LEGAL_PATHS } from "./legal.mjs";
 
 export const buildSitemap = (c) => `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
