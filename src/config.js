@@ -26,11 +26,11 @@ export const INSTAGRAM_HANDLE = "@ruchi_nail_studio";
 export const PHONE = "+977-9767981464";
 
 export const MAPS_EMBED_URL =
-  "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d220.7554810027564!2d85.30344287440963!3d27.714578491118267!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39eb18fa9b9f5d37%3A0x46948fca1d4d8eea!2sP873%2BRFM%2C%20Kathmandu%2C%20Bagmati%20Province%2044600!5e0!3m2!1sen!2snp!4v1797616859698!5m2!1sen!2snp";
+  "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3532.0866820998313!2d85.3036353!3d27.714609799999998!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39eb1985238d32f7%3A0xe33aaf759b0b8841!2sRuchi%20Nail%20Studio!5e0!3m2!1sen!2snp!4v1797916535979!5m2!1sen!2snp";
 
 export const LOCATION = { lat: 27.714578491118267, lng: 85.30344287440963 };
 
-export const MAPS_LINK = `https://www.google.com/maps?q=${LOCATION.lat},${LOCATION.lng}`;
+export const MAPS_LINK = `https://maps.app.goo.gl/gaHwBc7kuFdTCJ7J6`;
 
 export const ADDRESS_PARTS = {
   area: "Nayabazar",
