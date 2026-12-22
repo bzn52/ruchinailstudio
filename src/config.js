@@ -139,6 +139,8 @@ export const GALLERY = [
   "/images/gallery-8",
 ];
 
+export const GALLERY_ALTS = [];
+
 export const HERO_IMAGE = "/images/hero";
 
 export const ABOUT_IMAGE = "/images/about";

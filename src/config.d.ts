@@ -3,8 +3,6 @@ export const PAN_NUMBER: string;
 export const LEGAL_UPDATED: string;
 export const CANCELLATION_NOTICE_HOURS: string;
 
-export const GALLERY_ALTS = [];
-
 export type ServiceItem = {
   name: string;
   price: string;
@@ -58,6 +56,7 @@ export const BOOKING_LAST_SLOT_BUFFER_MIN: number;
 export const SERVICE_CATEGORIES: ServiceCategory[];
 export const SERVICES: (ServiceItem & { category: string; image: string })[];
 export const GALLERY: string[];
+export const GALLERY_ALTS = [];
 export const HERO_IMAGE: string;
 export const ABOUT_IMAGE: string;
 export const TESTIMONIALS: Testimonial[];
