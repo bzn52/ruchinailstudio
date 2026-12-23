@@ -4,6 +4,7 @@ import { ArrowUpRight, X } from "lucide-react";
 import { FadeUp, SectionHeading } from "./ui";
 import { SERVICE_CATEGORIES } from "../config";
 import { imgProps } from "../images";
+import { SERVICE_PAGES } from "../service-pages";
 
 /** Services - categorised editorial rows on cream; hovering fills the row burgundy
  *  with an image preview. "Book" preselects the service in the booking form. */
@@ -48,6 +49,20 @@ export default function Services({
           <p className="mt-6 max-w-2xl text-base font-light leading-relaxed text-wine/70 sm:text-lg">
             Gel nails, nail extensions, gel overlay, refills, removal and nail
             art at Ruchi Nail Studio, a nail salon in Nayabazar, Kathmandu.
+          </p>
+        </FadeUp>
+        <FadeUp delay={0.2}>
+          <p className="mt-4 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm font-light">
+            <span className="text-wine/70">Learn more:</span>
+            {SERVICE_PAGES.map((p) => (
+              <a
+                key={p.slug}
+                href={`/${p.slug}/`}
+                className="underline underline-offset-4 transition-opacity hover:opacity-70"
+              >
+                {p.label}
+              </a>
+            ))}
           </p>
         </FadeUp>
 

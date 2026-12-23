@@ -1,5 +1,6 @@
 import { buildFaq } from "../src/faq.js";
 import { LEGAL_PATHS } from "./legal.mjs";
+import { SERVICE_PAGES } from "../src/service-pages.js";
 
 // Builds everything search engines read - <head> tags, structured data (JSON-LD),
 // robots.txt and sitemap.xml - straight from src/config.js, so prices, hours, phone and
@@ -203,5 +204,5 @@ export const buildSitemap = (c) => `<?xml version="1.0" encoding="UTF-8"?>
   <url>
     <loc>${c.SITE_URL}/</loc>
   </url>
-${LEGAL_PATHS.map((slug) => `  <url>\n    <loc>${c.SITE_URL}/${slug}/</loc>\n  </url>\n`).join("")}</urlset>
+${[...SERVICE_PAGES.map((p) => p.slug), ...LEGAL_PATHS].map((slug) => `  <url>\n    <loc>${c.SITE_URL}/${slug}/</loc>\n  </url>\n`).join("")}</urlset>
 `;

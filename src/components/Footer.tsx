@@ -88,7 +88,8 @@ export default function Footer() {
         {/* Bottom bar */}
         <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-cream-ghost pt-8 sm:flex-row">
           <p className="text-xs font-light text-cream-dim">
-            © 2026 Ruchi Nail Studio. All rights reserved.
+            © 2026 Ruchi Nail Studio, nail studio in Kathmandu, Nepal. All
+            rights reserved.
           </p>
           <nav aria-label="Legal">
             <ul className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs font-light text-cream-dim">

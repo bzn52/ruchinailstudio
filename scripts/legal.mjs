@@ -2,7 +2,9 @@
 // All business details come from src/config.js, so there is nothing to keep in sync by hand.
 // These are drafts for the business owner to read and confirm. They are not legal advice.
 
-const esc = (s) =>
+import { SERVICE_PAGES } from "../src/service-pages.js";
+
+export const esc = (s) =>
   String(s)
     .replace(/&/g, "&amp;")
     .replace(/"/g, "&quot;")
@@ -16,7 +18,7 @@ export const LEGAL_PAGES = [
 ];
 export const LEGAL_PATHS = LEGAL_PAGES.map((p) => p.slug);
 
-const a = (href, text) => `<a href="${esc(href)}">${esc(text)}</a>`;
+export const a = (href, text) => `<a href="${esc(href)}">${esc(text)}</a>`;
 
 function content(c) {
   const name = esc(c.BUSINESS_NAME);
@@ -208,7 +210,7 @@ function content(c) {
   return { privacy, terms, refunds };
 }
 
-const CSS = `
+export const CSS = `
 :root{color-scheme:dark}*{box-sizing:border-box}
 html{background:#300206;color:#f0ddcb;-webkit-text-size-adjust:100%}
 body{margin:0;font-family:Jost,system-ui,sans-serif;font-weight:300;font-size:1.05rem;line-height:1.75}
@@ -226,17 +228,25 @@ code{font-size:.9em;background:rgba(240,221,203,.1);padding:.1em .35em;border-ra
 footer{margin-top:4rem;padding-top:1.5rem;padding-bottom:3rem;border-top:1px solid rgba(240,221,203,.15);font-size:.9rem}
 footer nav a{display:inline-block;margin:0 1.25rem .25rem 0;padding:.25rem 0}
 .skip{position:absolute;left:-999px;top:0}.skip:focus{left:1rem;top:1rem;background:#f0ddcb;color:#300206;padding:.5rem 1rem;border-radius:999px;z-index:10}
+.btn{display:inline-block;background:#f0ddcb;color:#300206;text-decoration:none;font-weight:500;letter-spacing:.12em;text-transform:uppercase;font-size:.8rem;padding:.85rem 1.5rem;border-radius:999px;border:1px solid #f0ddcb;margin:0 .75rem .75rem 0}
+.btn.ghost{background:transparent;color:#f0ddcb}.btn:focus-visible{outline:2px solid #f0ddcb;outline-offset:3px}
+.lead{font-size:1.2rem}.note{opacity:.8;font-size:.9rem}.crumbs{font-size:.9rem;opacity:.85;margin:2rem 0 0}
+table{width:100%;border-collapse:collapse;margin:1rem 0}th,td{text-align:left;padding:.75rem .5rem;border-bottom:1px solid rgba(240,221,203,.15);vertical-align:top}
+th{font-weight:400;opacity:.85;font-size:.8rem;letter-spacing:.1em;text-transform:uppercase}td.price{white-space:nowrap}
+details{border-bottom:1px solid rgba(240,221,203,.15);padding:.9rem 0}summary{cursor:pointer;font-family:'Cormorant Garamond',Georgia,serif;font-size:1.35rem;font-weight:500;line-height:1.3}
+details p{margin:.75rem 0 .25rem}footer nav{margin-bottom:.5rem}
 `.replace(/\n/g, "");
 
-function render(c, slug, page) {
-  const url = `${c.SITE_URL}/${slug}/`;
-  const sections = page.sections
-    .map(
-      (s) =>
-        `<section${s.id ? ` id="${s.id}"` : ""}><h2>${esc(s.h)}</h2>${s.html.join("")}</section>`,
-    )
-    .join("\n");
-  const nav = LEGAL_PAGES.map((p) => a(`/${p.slug}/`, p.nav)).join("");
+/** Shared page shell (head, header, footer). `mainHtml` is the page content. */
+export function layout(
+  c,
+  { path, title, description, mainHtml, headExtra = "" },
+) {
+  const url = `${c.SITE_URL}/${path}/`;
+  const legalNav = LEGAL_PAGES.map((p) => a(`/${p.slug}/`, p.nav)).join("");
+  const serviceNav = SERVICE_PAGES.map((p) => a(`/${p.slug}/`, p.label)).join(
+    "",
+  );
   const cookieLink = /^G-/i.test(c.GA_MEASUREMENT_ID || "")
     ? a("/#cookie-settings", "Cookie settings")
     : "";
@@ -249,7 +259,7 @@ function render(c, slug, page) {
     .filter(Boolean)
     .join(" | ");
   const fonts =
-    "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500&family=Jost:wght@300;400&display=swap";
+    "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500&family=Jost:wght@300;400;500&display=swap";
 
   return `<!doctype html>
 <html lang="en">
@@ -257,22 +267,24 @@ function render(c, slug, page) {
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <meta name="color-scheme" content="dark" />
-<title>${esc(page.title)} | ${esc(c.BUSINESS_NAME)}</title>
-<meta name="description" content="${esc(page.description)}" />
+<title>${esc(title)} | ${esc(c.BUSINESS_NAME)}</title>
+<meta name="description" content="${esc(description)}" />
 <meta name="robots" content="index, follow" />
 <link rel="canonical" href="${url}" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="${esc(c.BUSINESS_NAME)}" />
-<meta property="og:title" content="${esc(page.title)} | ${esc(c.BUSINESS_NAME)}" />
-<meta property="og:description" content="${esc(page.description)}" />
+<meta property="og:title" content="${esc(title)} | ${esc(c.BUSINESS_NAME)}" />
+<meta property="og:description" content="${esc(description)}" />
 <meta property="og:url" content="${url}" />
 <meta property="og:image" content="${c.SITE_URL}/og-image.jpg" />
+<meta name="twitter:card" content="summary_large_image" />
 <link rel="icon" type="image/png" href="/logo.png" />
 <style>${CSS}</style>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link rel="stylesheet" href="${fonts}" media="print" onload="this.media='all'" />
 <noscript><link rel="stylesheet" href="${fonts}" /></noscript>
+${headExtra}
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -281,17 +293,34 @@ function render(c, slug, page) {
 <a href="/">Back to the website</a>
 </header>
 <main id="main">
-<h1>${esc(page.title)}</h1>
-<p class="updated">Last updated: ${esc(c.LEGAL_UPDATED)}</p>
-${sections}
+${mainHtml}
 </main>
 <footer>
-<nav aria-label="Legal">${nav}${cookieLink}</nav>
+<nav aria-label="Services">${serviceNav}</nav>
+<nav aria-label="Legal">${legalNav}${cookieLink}</nav>
 <p>${details}</p>
 </footer>
 </body>
 </html>
 `;
+}
+
+function render(c, slug, page) {
+  const sections = page.sections
+    .map(
+      (s) =>
+        `<section${s.id ? ` id="${s.id}"` : ""}><h2>${esc(s.h)}</h2>${s.html.join("")}</section>`,
+    )
+    .join("\n");
+  const mainHtml = `<h1>${esc(page.title)}</h1>
+<p class="updated">Last updated: ${esc(c.LEGAL_UPDATED)}</p>
+${sections}`;
+  return layout(c, {
+    path: slug,
+    title: page.title,
+    description: page.description,
+    mainHtml,
+  });
 }
 
 /** → [{ slug, html }] for every legal page */

@@ -4,7 +4,10 @@ import { fileURLToPath, URL } from "node:url";
 import * as config from "./src/config.js";
 import { buildRobots, buildSeoHead, buildSitemap } from "./scripts/seo.mjs";
 import { buildLegalHtml } from "./scripts/legal.mjs";
+import { buildServicePages } from "./scripts/service-pages.mjs";
 
+/** Fills the <!--SEO_HEAD--> marker in index.html, writes robots.txt + sitemap.xml and the
+ *  legal pages (/privacy/, /terms/, /refunds/), all generated from src/config.js. */
 function seo(): Plugin {
   return {
     name: "rns-seo",
@@ -12,8 +15,12 @@ function seo(): Plugin {
       return html.replace("<!--SEO_HEAD-->", buildSeoHead(config));
     },
     configureServer(server) {
+      // npm run dev: serve the legal pages too
       const pages = new Map(
-        buildLegalHtml(config).map((p) => [`/${p.slug}`, p.html]),
+        [...buildLegalHtml(config), ...buildServicePages(config)].map((p) => [
+          `/${p.slug}`,
+          p.html,
+        ]),
       );
       server.middlewares.use((req, res, next) => {
         const html = pages.get(
@@ -25,7 +32,10 @@ function seo(): Plugin {
       });
     },
     generateBundle() {
-      for (const p of buildLegalHtml(config)) {
+      for (const p of [
+        ...buildLegalHtml(config),
+        ...buildServicePages(config),
+      ]) {
         this.emitFile({
           type: "asset",
           fileName: `${p.slug}/index.html`,
@@ -46,6 +56,7 @@ function seo(): Plugin {
   };
 }
 
+// https://vitejs.dev/config/
 export default defineConfig({
   plugins: [react(), seo()],
   resolve: {

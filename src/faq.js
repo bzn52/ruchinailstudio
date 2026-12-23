@@ -20,8 +20,8 @@ export function buildFaq(c) {
 
   return [
     {
-      q: "Where is Ruchi Nail Studio?",
-      a: `${c.BUSINESS_NAME} is a nail salon in ${a.area} (also written Naya Bazar), ${a.city}, ${a.country}, ${a.landmark}. The map and directions are in the Contact section of this page.`,
+      q: "Where is your nail studio in Kathmandu?",
+      a: `${c.BUSINESS_NAME} is a nail studio and nail salon in ${a.city}, ${a.country}. We are in ${a.area} (also written Naya Bazar), ${a.landmark}. The map and directions are in the Contact section of this page.`,
     },
     {
       q: "What are your opening hours?",
