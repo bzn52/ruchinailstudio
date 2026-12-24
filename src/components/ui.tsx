@@ -7,6 +7,7 @@ import {
 } from "react";
 import { motion, useReducedMotion, type Variants } from "framer-motion";
 import { ArrowRight } from "lucide-react";
+import { BUSINESS_NAME } from "../config";
 
 /* 
    Ruchi Nail Studio - shared UI primitives
@@ -109,7 +110,7 @@ export function Intro({ done }: { done: () => void }) {
       >
         <img
           src="/logo.png"
-          alt=""
+          alt={`${BUSINESS_NAME} logo`}
           width={640}
           height={560}
           className="h-36 w-auto object-contain sm:h-44"

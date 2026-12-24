@@ -126,7 +126,8 @@ export default function Hero() {
             className="mt-8 max-w-md text-base font-light leading-relaxed text-cream-dim sm:text-lg"
           >
             Nail salon in Nayabazar, Kathmandu, Nepal. Gel nails, nail
-            extensions, refills and nail art. Book your appointment on WhatsApp.
+            extensions, refills and nail art, done right. Book your appointment
+            on WhatsApp.
           </motion.p>
 
           <motion.div

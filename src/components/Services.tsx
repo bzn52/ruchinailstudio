@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ArrowUpRight, X } from "lucide-react";
 import { FadeUp, SectionHeading } from "./ui";
-import { SERVICE_CATEGORIES } from "../config";
+import { ADDRESS_PARTS, BUSINESS_NAME, SERVICE_CATEGORIES } from "../config";
 import { imgProps } from "../images";
 import { SERVICE_PAGES } from "../service-pages";
 
@@ -129,7 +129,7 @@ export default function Services({
                               {...imgProps(s.image ?? cat.image, "80px")}
                               width={80}
                               height={96}
-                              alt=""
+                              alt={`${s.name} at ${BUSINESS_NAME}, ${ADDRESS_PARTS.city}`}
                               loading="lazy"
                               className="arch h-full w-full object-cover"
                             />
@@ -183,7 +183,7 @@ export default function Services({
                                   {/* Per-service image - edit in src/config.js (SERVICE_CATEGORIES); falls back to the category image */}
                                   <img
                                     {...imgProps(s.image ?? cat.image, "144px")}
-                                    alt=""
+                                    alt={`${s.name} at ${BUSINESS_NAME}, ${ADDRESS_PARTS.city}`}
                                     loading="lazy"
                                     className="arch aspect-[3/4] w-full object-cover"
                                   />

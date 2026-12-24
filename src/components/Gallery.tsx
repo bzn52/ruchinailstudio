@@ -7,6 +7,8 @@ import {
   GALLERY_ALTS,
   INSTAGRAM_URL,
   INSTAGRAM_HANDLE,
+  ADDRESS_PARTS,
+  BUSINESS_NAME,
 } from "../config";
 import { imgProps } from "../images";
 
@@ -74,7 +76,7 @@ export default function Gallery() {
                   height={800}
                   alt={
                     GALLERY_ALTS[i] ||
-                    `Nail art by Ruchi Nail Studio, Kathmandu (photo ${i + 1})`
+                    `Nail art and gel nails by ${BUSINESS_NAME} in ${ADDRESS_PARTS.city}, photo ${i + 1} of ${GALLERY.length}`
                   }
                   loading="lazy"
                   className={`h-full w-full object-cover transition-transform duration-700 ease-out ${
@@ -160,7 +162,7 @@ export default function Gallery() {
               {...imgProps(GALLERY[active], "90vw")}
               alt={
                 GALLERY_ALTS[active] ||
-                `Nail art by Ruchi Nail Studio, Kathmandu (photo ${active + 1})`
+                `Nail art and gel nails by ${BUSINESS_NAME} in ${ADDRESS_PARTS.city}, photo ${active + 1} of ${GALLERY.length}`
               }
               initial={{ opacity: 0, scale: reduce ? 1 : 0.92 }}
               animate={{ opacity: 1, scale: 1 }}
