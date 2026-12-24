@@ -2,7 +2,12 @@ import { defineConfig, type Plugin } from "vite";
 import react from "@vitejs/plugin-react";
 import { fileURLToPath, URL } from "node:url";
 import * as config from "./src/config.js";
-import { buildRobots, buildSeoHead, buildSitemap } from "./scripts/seo.mjs";
+import {
+  buildLlmsTxt,
+  buildRobots,
+  buildSeoHead,
+  buildSitemap,
+} from "./scripts/seo.mjs";
 import { build404Html, buildLegalHtml } from "./scripts/legal.mjs";
 import { buildServicePages } from "./scripts/service-pages.mjs";
 
@@ -32,6 +37,11 @@ function seo(): Plugin {
       });
     },
     generateBundle() {
+      this.emitFile({
+        type: "asset",
+        fileName: "llms.txt",
+        source: buildLlmsTxt(config),
+      });
       // A real "not found" page: unknown addresses return a 404 status instead of the home page
       this.emitFile({
         type: "asset",

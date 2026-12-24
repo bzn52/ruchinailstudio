@@ -1,5 +1,5 @@
 import { buildFaq } from "../src/faq.js";
-import { LEGAL_PATHS } from "./legal.mjs";
+import { LEGAL_PAGES, LEGAL_PATHS } from "./legal.mjs";
 import { SERVICE_PAGES } from "../src/service-pages.js";
 
 // Builds everything search engines read - <head> tags, structured data (JSON-LD),
@@ -206,3 +206,48 @@ export const buildSitemap = (c) => `<?xml version="1.0" encoding="UTF-8"?>
   </url>
 ${[...SERVICE_PAGES.map((p) => p.slug), ...LEGAL_PATHS].map((slug) => `  <url>\n    <loc>${c.SITE_URL}/${slug}/</loc>\n  </url>\n`).join("")}</urlset>
 `;
+
+/** llms.txt: a short Markdown summary of the site for AI assistants (see llmstxt.org).
+ *  Built from config.js, so the facts always match the website. */
+export function buildLlmsTxt(c) {
+  const a = c.ADDRESS_PARTS;
+  const price = (i) => `${i.price}${i.unit ? ` ${i.unit}` : ""}`;
+  const hours = c.OPENING_HOURS.map((h) => `${h.days}: ${h.time}`).join("; ");
+  const services = c.SERVICE_CATEGORIES.map(
+    (cat) =>
+      `- ${cat.title}: ${cat.items.map((i) => `${i.name} (${price(i)})`).join(", ")}`,
+  ).join("\n");
+  const pages = [
+    `- [Home](${c.SITE_URL}/): services, prices, gallery, booking form, FAQ and map`,
+    ...SERVICE_PAGES.map((p) => `- [${p.label}](${c.SITE_URL}/${p.slug}/)`),
+  ].join("\n");
+  const legal = LEGAL_PAGES.map(
+    (p) => `- [${p.nav}](${c.SITE_URL}/${p.slug}/)`,
+  ).join("\n");
+
+  return `# ${c.BUSINESS_NAME}
+
+> ${c.BUSINESS_NAME} is a nail studio and nail salon in ${a.area}, ${a.city}, ${a.country}. It offers gel extensions, gel overlay, refills, gel removal and nail art. Appointments are booked through WhatsApp.
+
+- Address: ${c.ADDRESS}, ${a.country}
+- Phone and WhatsApp: ${c.PHONE}
+- Opening hours: ${hours}
+- Payment: at the studio after the service. Nothing is charged online.
+- Cancellation: please give at least ${c.CANCELLATION_NOTICE_HOURS} hours' notice.
+
+## Services and prices (Nepali rupees)
+
+${services}
+
+## Pages
+
+${pages}
+
+## Contact and policies
+
+- [WhatsApp](https://wa.me/${c.WHATSAPP_NUMBER})
+- [Instagram](${c.INSTAGRAM_URL})
+- [Map](${c.MAPS_LINK})
+${legal}
+`;
+}
