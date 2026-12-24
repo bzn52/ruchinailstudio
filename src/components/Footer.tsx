@@ -3,11 +3,11 @@ import { Sparkle } from "./ui";
 import { GA_MEASUREMENT_ID, INSTAGRAM_URL, PHONE, waLink } from "../config";
 
 const QUICK_LINKS = [
-  { label: "Services", href: "#services" },
-  { label: "Work", href: "#gallery" },
-  { label: "About", href: "#about" },
-  { label: "Book", href: "#booking" },
-  { label: "Contact", href: "#contact" },
+  { label: "Nail services", href: "#services" },
+  { label: "Nail art gallery", href: "#gallery" },
+  { label: "About the studio", href: "#about" },
+  { label: "Book an appointment", href: "#booking" },
+  { label: "Contact and map", href: "#contact" },
 ];
 
 /** Footer - oversized outlined wordmark, logo, quick links, socials. */

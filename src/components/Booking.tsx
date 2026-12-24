@@ -455,7 +455,7 @@ export default function Booking({
                           href="/privacy/"
                           className="underline underline-offset-4 hover:text-cream"
                         >
-                          Privacy Policy
+                          how we use your details
                         </a>
                         ).
                       </p>

@@ -127,7 +127,7 @@ export default function Contact() {
                 rel="noreferrer"
                 className="mt-6 inline-block text-sm font-light text-cream underline underline-offset-4 transition-colors hover:text-cream-dim"
               >
-                Prefer to chat? Message us on WhatsApp
+                Questions? Message us on WhatsApp
               </a>
             </FadeUp>
           </div>

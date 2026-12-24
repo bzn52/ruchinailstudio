@@ -141,7 +141,7 @@ export default function Hero() {
               variant="cream"
               ariaLabel="Book an appointment"
             >
-              Book Now
+              Book Your Visit
             </MagneticButton>
             <MagneticButton
               href="#services"

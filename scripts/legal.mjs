@@ -240,7 +240,14 @@ details p{margin:.75rem 0 .25rem}footer nav{margin-bottom:.5rem}
 /** Shared page shell (head, header, footer). `mainHtml` is the page content. */
 export function layout(
   c,
-  { path, title, description, mainHtml, headExtra = "" },
+  {
+    path,
+    title,
+    description,
+    mainHtml,
+    headExtra = "",
+    robots = "index, follow",
+  },
 ) {
   const url = `${c.SITE_URL}/${path}/`;
   const legalNav = LEGAL_PAGES.map((p) => a(`/${p.slug}/`, p.nav)).join("");
@@ -269,7 +276,7 @@ export function layout(
 <meta name="color-scheme" content="dark" />
 <title>${esc(title)} | ${esc(c.BUSINESS_NAME)}</title>
 <meta name="description" content="${esc(description)}" />
-<meta name="robots" content="index, follow" />
+<meta name="robots" content="${robots}" />
 <link rel="canonical" href="${url}" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="${esc(c.BUSINESS_NAME)}" />
@@ -278,7 +285,9 @@ export function layout(
 <meta property="og:url" content="${url}" />
 <meta property="og:image" content="${c.SITE_URL}/og-image.jpg" />
 <meta name="twitter:card" content="summary_large_image" />
-<link rel="icon" type="image/png" href="/logo.png" />
+<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png" />
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 <style>${CSS}</style>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -330,4 +339,26 @@ export function buildLegalHtml(c) {
     slug: p.slug,
     html: render(c, p.slug, pages[p.slug]),
   }));
+}
+
+/** The page shown for addresses that do not exist (served with a real 404 status by the host). */
+export function build404Html(c) {
+  const links = [
+    a("/", `${c.BUSINESS_NAME}, home`),
+    ...SERVICE_PAGES.map((p) => a(`/${p.slug}/`, p.label)),
+  ]
+    .map((l) => `<li>${l}</li>`)
+    .join("");
+  const mainHtml = `<h1>Page not found</h1>
+<p class="lead">We could not find that page. It may have moved, or the address may be typed wrong.</p>
+<p><a class="btn" href="/">Go to the home page</a></p>
+<p>Or try one of these:</p>
+<ul>${links}</ul>`;
+  return layout(c, {
+    path: "404",
+    title: "Page not found",
+    description: `This page does not exist. Visit the ${c.BUSINESS_NAME} home page.`,
+    mainHtml,
+    robots: "noindex, follow",
+  });
 }
