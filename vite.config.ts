@@ -6,6 +6,7 @@ import { fileURLToPath, URL } from "node:url";
 import * as config from "./src/config.js";
 import {
   buildLlmsTxt,
+  buildManifest,
   buildRobots,
   buildSeoHead,
   buildSitemap,
@@ -43,6 +44,11 @@ function seo(): Plugin {
       });
     },
     generateBundle() {
+      this.emitFile({
+        type: "asset",
+        fileName: "site.webmanifest",
+        source: buildManifest(config),
+      });
       this.emitFile({
         type: "asset",
         fileName: "llms.txt",

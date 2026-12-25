@@ -3,9 +3,10 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png" />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
     <!-- Return visitors skip the intro curtain: hide it instantly, before any JavaScript runs -->
     <script>
       try {
@@ -14,22 +15,35 @@
       } catch (e) {}
     </script>
     <style>
-      html.intro-seen [data-intro] { display: none !important; }
+      html.intro-seen [data-intro] {
+        display: none !important;
+      }
     </style>
     <meta name="color-scheme" content="dark" />
 
     <!-- Brand background from the very first paint, so there is never a white flash.
          (Dark red matches the intro curtain; return visitors get the page colour.) -->
     <style>
-      html { background: #1c0103; color: #f0ddcb; }
-      html.intro-seen { background: #300206; }
+      html {
+        background: #1c0103;
+        color: #f0ddcb;
+      }
+      html.intro-seen {
+        background: #300206;
+      }
     </style>
 
     <!-- Title, description, canonical, Open Graph and structured data (JSON-LD) are
          generated from src/config.js at build time. Do not hand-edit them here. -->
     <!--SEO_HEAD-->
 
-    <noscript><style>[data-intro] { display: none !important; }</style></noscript>
+    <noscript
+      ><style>
+        [data-intro] {
+          display: none !important;
+        }
+      </style></noscript
+    >
 
     <!-- Preload: the intro logo and the hero image (largest picture on first load) -->
     <link rel="preload" as="image" href="/logo.png" />
@@ -37,8 +51,8 @@
       rel="preload"
       as="image"
       type="image/webp"
-      href="/images/nail-salon-kathmandu-hero-960.webp"
-      imagesrcset="/images/nail-salon-kathmandu-hero-480.webp 480w, /images/nail-salon-kathmandu-hero-960.webp 960w"
+      href="/images/hero-960.webp"
+      imagesrcset="/images/hero-480.webp 480w, /images/hero-960.webp 960w"
       imagesizes="(min-width: 1024px) 448px, (min-width: 640px) 384px, 224px"
       fetchpriority="high"
     />
@@ -50,10 +64,13 @@
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600&family=Jost:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap"
       media="print"
-      onload="this.media='all'"
+      onload="this.media = 'all'"
     />
     <noscript>
-      <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600&family=Jost:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" />
+      <link
+        rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600&family=Jost:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap"
+      />
     </noscript>
   </head>
   <body>

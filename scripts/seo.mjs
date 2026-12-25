@@ -251,3 +251,42 @@ ${pages}
 ${legal}
 `;
 }
+
+/** site.webmanifest: lets phones show the right icon, name and colours (home screen, app switcher). */
+export function buildManifest(c) {
+  return JSON.stringify(
+    {
+      name: c.BUSINESS_NAME,
+      short_name: c.BUSINESS_NAME.split(" ")[0],
+      description: c.SEO_DESCRIPTION,
+      lang: "en",
+      start_url: "/",
+      scope: "/",
+      display: "standalone",
+      background_color: "#300206",
+      theme_color: "#300206",
+      icons: [
+        {
+          src: "/favicon-192.png",
+          sizes: "192x192",
+          type: "image/png",
+          purpose: "any",
+        },
+        {
+          src: "/favicon-512.png",
+          sizes: "512x512",
+          type: "image/png",
+          purpose: "any",
+        },
+        {
+          src: "/icon-maskable-512.png",
+          sizes: "512x512",
+          type: "image/png",
+          purpose: "maskable",
+        },
+      ],
+    },
+    null,
+    2,
+  );
+}
