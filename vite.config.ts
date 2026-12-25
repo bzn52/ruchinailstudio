@@ -1,5 +1,7 @@
 import { defineConfig, type Plugin } from "vite";
 import react from "@vitejs/plugin-react";
+import { existsSync } from "node:fs";
+import { join } from "node:path";
 import { fileURLToPath, URL } from "node:url";
 import * as config from "./src/config.js";
 import {
@@ -14,8 +16,12 @@ import { buildServicePages } from "./scripts/service-pages.mjs";
 /** Fills the <!--SEO_HEAD--> marker in index.html, writes robots.txt + sitemap.xml and the
  *  legal pages (/privacy/, /terms/, /refunds/), all generated from src/config.js. */
 function seo(): Plugin {
+  let publicDir = "";
   return {
     name: "rns-seo",
+    configResolved(resolved) {
+      publicDir = resolved.publicDir;
+    },
     transformIndexHtml(html) {
       return html.replace("<!--SEO_HEAD-->", buildSeoHead(config));
     },
@@ -42,12 +48,14 @@ function seo(): Plugin {
         fileName: "llms.txt",
         source: buildLlmsTxt(config),
       });
-      // A real "not found" page: unknown addresses return a 404 status instead of the home page
-      this.emitFile({
-        type: "asset",
-        fileName: "404.html",
-        source: build404Html(config),
-      });
+      // A real "not found" page. (If you keep your own public/404.html, that one is used instead.)
+      if (!publicDir || !existsSync(join(publicDir, "404.html"))) {
+        this.emitFile({
+          type: "asset",
+          fileName: "404.html",
+          source: build404Html(config),
+        });
+      }
       // Cloudflare Pages headers: say that HTML is UTF-8, and cache the hashed build files for a year
       const htmlPaths = [
         "/",
