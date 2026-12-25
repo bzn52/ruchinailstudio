@@ -58,9 +58,9 @@ export default function Contact() {
             <RevealLines
               className="font-serif text-5xl font-medium leading-[1.02] text-cream sm:text-7xl"
               lines={[
-                <>Visit</>,
+                <>Visit our</>,
                 <>
-                  <em className="font-light italic">us.</em>
+                  <em className="font-light italic">salon.</em>
                 </>,
               ]}
             />

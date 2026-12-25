@@ -41,7 +41,7 @@ export default function Services({
 
         <FadeUp delay={0.1}>
           <h2 className="mt-6 font-serif text-5xl font-medium leading-[1.02] sm:text-7xl">
-            Nail Services <em className="font-light italic">& Prices.</em>
+            Services <em className="font-light italic">& Prices.</em>
           </h2>
         </FadeUp>
 
@@ -129,7 +129,7 @@ export default function Services({
                               {...imgProps(s.image ?? cat.image, "80px")}
                               width={80}
                               height={96}
-                              alt={`${s.name} at ${BUSINESS_NAME}, ${ADDRESS_PARTS.city}`}
+                              alt={`${s.name} at ${BUSINESS_NAME}, nail salon in ${ADDRESS_PARTS.city}`}
                               loading="lazy"
                               className="arch h-full w-full object-cover"
                             />
@@ -183,7 +183,7 @@ export default function Services({
                                   {/* Per-service image - edit in src/config.js (SERVICE_CATEGORIES); falls back to the category image */}
                                   <img
                                     {...imgProps(s.image ?? cat.image, "144px")}
-                                    alt={`${s.name} at ${BUSINESS_NAME}, ${ADDRESS_PARTS.city}`}
+                                    alt={`${s.name} at ${BUSINESS_NAME}, nail salon in ${ADDRESS_PARTS.city}`}
                                     loading="lazy"
                                     className="arch aspect-[3/4] w-full object-cover"
                                   />

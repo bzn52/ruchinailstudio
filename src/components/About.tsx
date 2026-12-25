@@ -7,7 +7,7 @@ import {
 } from "framer-motion";
 import { Tag, MessageCircle, MapPin } from "lucide-react";
 import { FadeUp, RevealLines, SectionHeading, Sparkle } from "./ui";
-import { ABOUT_IMAGE, ADDRESS } from "../config";
+import { ABOUT_IMAGE, ADDRESS, ADDRESS_PARTS, BUSINESS_NAME } from "../config";
 import { imgProps } from "../images";
 
 // The quote shown at the bottom of this section. Change the wording here.
@@ -66,7 +66,7 @@ export default function About() {
                   {...imgProps(ABOUT_IMAGE, "(min-width: 640px) 448px, 240px")}
                   width={900}
                   height={1200}
-                  alt="Nail work at Ruchi Nail Studio, Kathmandu"
+                  alt={`Nail work at ${BUSINESS_NAME}, a nail salon in ${ADDRESS_PARTS.city}`}
                   loading="lazy"
                   style={reduce ? undefined : { y: imgY }}
                   className="h-[110%] w-full scale-105 object-cover"
@@ -82,9 +82,9 @@ export default function About() {
             <RevealLines
               className="font-serif text-4xl font-medium leading-[1.05] sm:text-6xl"
               lines={[
-                <>About</>,
+                <>About our</>,
                 <>
-                  <em className="font-light italic">Ruchi Nail Studio.</em>
+                  <em className="font-light italic">salon.</em>
                 </>,
               ]}
             />

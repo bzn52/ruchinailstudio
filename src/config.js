@@ -65,60 +65,60 @@ export const BOOKING_LAST_SLOT_BUFFER_MIN = 60;
 export const SERVICE_CATEGORIES = [
   {
     title: "Nail Extension",
-    image: "/images/gel-extension",
+    image: "/images/gel-nail-extensions-kathmandu",
     items: [
       {
         name: "Gel Extension",
         price: "Rs. 1,800",
-        image: "/images/gel-extension",
+        image: "/images/gel-nail-extensions-kathmandu",
       },
       {
         name: "Gel Overlay on Natural Nail",
         price: "Rs. 1,200",
-        image: "/images/gel-overlay",
+        image: "/images/gel-overlay-nails-kathmandu",
       },
     ],
   },
   {
     title: "Refills & Removal",
-    image: "/images/gel-refill",
+    image: "/images/gel-refill-nails-kathmandu",
     items: [
       {
         name: "Gel Refill",
         price: "Rs. 1,400",
-        image: "/images/gel-refill",
+        image: "/images/gel-refill-nails-kathmandu",
       },
       {
         name: "Removing",
         price: "Rs. 500",
-        image: "/images/removing",
+        image: "/images/gel-nail-removal-kathmandu",
       },
     ],
   },
   {
     title: "Nail Art & Design",
-    image: "/images/design",
+    image: "/images/nail-art-design-kathmandu",
     items: [
       {
         name: "Design",
         price: "Rs. 30 to 200",
         unit: "per finger",
         note: "Price depends on the art design",
-        image: "/images/design",
+        image: "/images/nail-art-design-kathmandu",
       },
       {
         name: "Stones",
         price: "Rs. 10 to 250",
         unit: "per piece",
         note: "Price depends on the stone type",
-        image: "/images/stones",
+        image: "/images/nail-stones-kathmandu",
       },
       {
         name: "Cat Eye",
         price: "Rs. 80",
         unit: "per nail",
         note: "Choose from our catalog",
-        image: "/images/gallery-4",
+        image: "/images/nail-art-kathmandu-gallery-4",
       },
     ],
   },
@@ -129,21 +129,21 @@ export const SERVICES = SERVICE_CATEGORIES.flatMap((c) =>
 );
 
 export const GALLERY = [
-  "/images/gallery-1",
-  "/images/gallery-2",
-  "/images/gallery-3",
-  "/images/gallery-4",
-  "/images/gallery-5",
-  "/images/gallery-6",
-  "/images/gallery-7",
-  "/images/gallery-8",
+  "/images/nail-art-kathmandu-gallery-1",
+  "/images/nail-art-kathmandu-gallery-2",
+  "/images/nail-art-kathmandu-gallery-3",
+  "/images/nail-art-kathmandu-gallery-4",
+  "/images/nail-art-kathmandu-gallery-5",
+  "/images/nail-art-kathmandu-gallery-6",
+  "/images/nail-art-kathmandu-gallery-7",
+  "/images/nail-art-kathmandu-gallery-8",
 ];
 
 export const GALLERY_ALTS = [];
 
-export const HERO_IMAGE = "/images/hero";
+export const HERO_IMAGE = "/images/nail-salon-kathmandu-hero";
 
-export const ABOUT_IMAGE = "/images/about";
+export const ABOUT_IMAGE = "/images/nail-salon-kathmandu-about";
 
 export const TESTIMONIALS = [];
 

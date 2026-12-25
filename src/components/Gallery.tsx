@@ -51,7 +51,7 @@ export default function Gallery() {
         <SectionHeading number="02" label="Our Work" />
         <FadeUp delay={0.1}>
           <h2 className="mt-6 font-serif text-5xl font-medium leading-[1.02] text-cream sm:text-7xl">
-            Nail Art <em className="font-light italic">Gallery.</em>
+            Our <em className="font-light italic">work.</em>
           </h2>
         </FadeUp>
 

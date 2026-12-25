@@ -104,16 +104,16 @@ export default function Hero() {
           <RevealLines
             as="h1"
             delay={baseDelay + 0.15}
-            className="font-serif font-medium leading-[0.95] text-cream text-[clamp(3.6rem,12vw,10rem)]"
+            className="font-serif font-medium leading-[0.95] text-cream text-[clamp(3.2rem,10vw,8rem)]"
             lines={[
-              <>Nails, </>,
+              <>Nail Salon, </>,
               <>
                 <em className="font-light italic text-cream">Done right.</em>
                 {/* Reads as part of the H1 for search engines and screen readers */}
                 <span className="sr-only">
                   {" "}
-                  {BUSINESS_NAME}, nail salon in {ADDRESS_PARTS.area},{" "}
-                  {ADDRESS_PARTS.city}, {ADDRESS_PARTS.country}
+                  Ruchi in {ADDRESS_PARTS.area}, {ADDRESS_PARTS.city},{" "}
+                  {ADDRESS_PARTS.country}
                 </span>
               </>,
             ]}
@@ -172,7 +172,7 @@ export default function Hero() {
                 {...imgProps(HERO_IMAGE, HERO_SIZES)}
                 width={900}
                 height={1320}
-                alt="Nails by Ruchi Nail Studio, Kathmandu"
+                alt={`Gel nails at ${BUSINESS_NAME}, nail salon in ${ADDRESS_PARTS.city}`}
                 loading="eager"
                 className="h-full w-full object-cover"
               />

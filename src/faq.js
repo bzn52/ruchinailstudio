@@ -28,11 +28,11 @@ export function buildFaq(c) {
       a: `We are open ${hours}.`,
     },
     {
-      q: "What nail services do you offer in Kathmandu?",
+      q: "What services does the salon offer in Kathmandu?",
       a: `Our nail salon offers: ${services}.`,
     },
     {
-      q: "How much do gel nails and nail extensions cost?",
+      q: "How much do gel nails and extensions cost?",
       a: `Our prices: ${prices}.${notes.length ? ` ${notes.join(". ")}.` : ""} Prices are in Nepali rupees.`,
     },
     {
