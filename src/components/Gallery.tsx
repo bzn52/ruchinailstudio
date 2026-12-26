@@ -61,6 +61,7 @@ export default function Gallery() {
             <FadeUp
               key={src}
               delay={(i % 4) * 0.08}
+              y={0}
               className="aspect-[3/4] w-[42vw] max-w-[200px] shrink-0 snap-start md:w-auto md:max-w-none"
             >
               <button
