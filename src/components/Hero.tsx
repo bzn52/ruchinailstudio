@@ -106,7 +106,7 @@ export default function Hero() {
             delay={baseDelay + 0.15}
             className="font-serif font-medium leading-[0.95] text-cream text-[clamp(3.2rem,10vw,8rem)]"
             lines={[
-              <>Nail Salon, </>,
+              <>Nails </>,
               <>
                 <em className="font-light italic text-cream">Done right.</em>
                 {/* Reads as part of the H1 for search engines and screen readers */}

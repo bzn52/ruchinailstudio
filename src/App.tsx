@@ -11,6 +11,7 @@ import Contact from "./components/Contact";
 import Footer from "./components/Footer";
 import WhatsAppFloat from "./components/WhatsAppFloat";
 import CookieBanner from "./components/CookieBanner";
+import Makeup from "./components/Makeup";
 
 export default function App() {
   const [introDone, setIntroDone] = useState(!INTRO_ENABLED);
@@ -40,6 +41,7 @@ export default function App() {
         <Marquee />
         <Services onBook={handleBook} />
         <Gallery />
+        <Makeup />
         <About />
         <Marquee />
         <Booking preselected={preselected} />
