@@ -5,16 +5,18 @@ import { FadeUp, MagneticButton, Sparkle } from "./ui";
 import { BUSINESS_NAME, ADDRESS_PARTS, waLink } from "../config";
 import { imgProps, imgSrc } from "../images";
 
-type CategoryId = "bridal" | "creative" | "other";
+type CategoryId = "bridal" | "creative" | "natural" | "halloween" | "other";
 
-/* Categories: the title, line and background mood that fade in when a photo of that
-   category is showing. Edit the wording here. */
+/* Categories: the title, line, description and background mood that fade in when a photo
+   of that category is showing. Edit the wording here.
+   A category only appears in the list once at least one slide below uses it. */
 const CATEGORIES: Record<
   CategoryId,
   {
     label: string;
     title: string;
     line: string;
+    text: string;
     enquiry: string;
     /** Background tint for this category (palette colours only). */
     tint: string;
@@ -24,6 +26,7 @@ const CATEGORIES: Record<
     label: "Bridal",
     title: "Bridal Makeup",
     line: "Your wedding day, done your way.",
+    text: "A polished, camera-ready look shaped around your features, your outfit and your wedding style. Soft and glowing or bold and dramatic, it is designed to feel like you.",
     enquiry: "bridal makeup",
     tint: "radial-gradient(ellipse at 15% 10%, rgba(74,10,16,0.95) 0%, rgba(48,2,6,0.75) 55%, rgba(28,1,3,0.9) 100%)",
   },
@@ -31,21 +34,39 @@ const CATEGORIES: Record<
     label: "Creative",
     title: "Creative Makeup",
     line: "Bold, artistic looks and creative expression.",
+    text: "Colour, shimmer, graphic liner and statement details. Creative makeup for shoots, performances, festivals, or anyone who wants to stand out.",
     enquiry: "creative makeup",
     tint: "radial-gradient(ellipse at 85% 90%, rgba(48,2,6,0.7) 0%, rgba(28,1,3,0.9) 60%, rgba(28,1,3,1) 100%)",
+  },
+  natural: {
+    label: "Natural",
+    title: "Natural Makeup",
+    line: "Fresh, soft and effortlessly you.",
+    text: "A light, skin-like finish that enhances your features without hiding them. Ideal for graduations, parties, family occasions and everyday polish.",
+    enquiry: "natural makeup",
+    tint: "radial-gradient(ellipse at 20% 85%, rgba(74,10,16,0.75) 0%, rgba(48,2,6,0.8) 55%, rgba(28,1,3,0.9) 100%)",
+  },
+  halloween: {
+    label: "Halloween",
+    title: "Halloween Makeup",
+    line: "Spooky, striking and unforgettable.",
+    text: "Costume-ready looks, from dark glam and gothic to full character transformations. Book ahead for Halloween parties, shoots and themed events.",
+    enquiry: "Halloween makeup",
+    tint: "radial-gradient(ellipse at 50% 100%, rgba(28,1,3,1) 0%, rgba(28,1,3,0.95) 50%, rgba(48,2,6,0.9) 100%)",
   },
   other: {
     label: "Other",
     title: "Other Makeup Services",
     line: "Parties, events and special occasions.",
+    text: "Parties, receptions, graduations, photoshoots and more. Tell us about your occasion and we will create a look that fits it.",
     enquiry: "makeup services",
     tint: "radial-gradient(ellipse at 50% 0%, rgba(74,10,16,0.8) 0%, rgba(48,2,6,0.85) 60%, rgba(28,1,3,0.95) 100%)",
   },
 };
 
-const CATEGORY_ORDER: CategoryId[] = ["bridal", "creative", "other"];
-
-const SLIDES: { category: CategoryId; image: string; alt: string }[] = [
+/* Slides: one photo each, tagged with its category. The slider plays them in this order,
+   so keep each category's photos together. */
+const SLIDES: { category: CategoryId; image?: string; alt: string }[] = [
   {
     category: "bridal",
     image: "/images/makeup/bridal-makeup-kathmandu-1",
@@ -62,26 +83,35 @@ const SLIDES: { category: CategoryId; image: string; alt: string }[] = [
     alt: "Creative makeup look by Ruchi",
   },
   {
-    category: "creative",
+    category: "natural",
     image: "/images/makeup/natural-makeup-kathmandu-1",
-    alt: "Artistic creative makeup by Ruchi",
+    alt: "Natural makeup by Ruchi",
   },
   {
-    category: "creative",
+    category: "natural",
     image: "/images/makeup/natural-makeup-kathmandu-2",
-    alt: "Bold creative makeup by Ruchi",
+    alt: "Natural makeup look by Ruchi",
   },
   {
-    category: "creative",
+    category: "halloween",
     image: "/images/makeup/halloween-makeup-kathmandu-1",
-    alt: "Editorial creative makeup by Ruchi",
+    alt: "Halloween makeup by Ruchi",
   },
+  {
+    category: "halloween",
+    image: "/images/makeup/halloween-makeup-kathmandu-2",
+    alt: "Halloween makeup look by Ruchi",
+  },
+  // "Other" has no photo: it shows a text card. Add `image: "/images/makeup/..."` to use a photo.
   {
     category: "other",
-    image: "/images/makeup/halloween-makeup-kathmandu-2",
-    alt: "Simple makeup by Ruchi",
+    alt: "Other makeup services by Ruchi",
   },
 ];
+
+const CATEGORY_ORDER = (Object.keys(CATEGORIES) as CategoryId[]).filter((id) =>
+  SLIDES.some((s) => s.category === id),
+);
 
 // Seconds each photo stays before the slider moves on by itself.
 const AUTOPLAY_SECONDS = 4;
@@ -157,7 +187,7 @@ export default function Makeup() {
     <section
       id="makeup"
       aria-labelledby="makeup-heading"
-      className="relative overflow-hidden bg-wine-deep py-16 sm:py-32"
+      className="relative overflow-clip bg-wine-deep py-16 sm:py-32"
     >
       {/* Background 1: one colour mood per category, cross-fading */}
       {CATEGORY_ORDER.map((id) => (
@@ -174,18 +204,20 @@ export default function Makeup() {
 
       {/* Background 2: the current photo, blurred and dimmed, cross-fading */}
       <div className="pointer-events-none absolute inset-0" aria-hidden="true">
-        {SLIDES.map((s, i) => (
-          <img
-            key={s.image}
-            src={imgSrc(s.image, 480)}
-            alt=""
-            loading="lazy"
-            decoding="async"
-            className={`absolute inset-0 h-full w-full scale-125 object-cover blur-2xl transition-opacity duration-1000 ease-in-out ${
-              i === index ? "opacity-60" : "opacity-0"
-            }`}
-          />
-        ))}
+        {SLIDES.map((s, i) =>
+          s.image ? (
+            <img
+              key={s.image}
+              src={imgSrc(s.image, 480)}
+              alt=""
+              loading="lazy"
+              decoding="async"
+              className={`absolute inset-0 h-full w-full scale-125 object-cover blur-2xl transition-opacity duration-1000 ease-in-out ${
+                i === index ? "opacity-60" : "opacity-0"
+              }`}
+            />
+          ) : null,
+        )}
         <div className="absolute inset-0 bg-wine-deep/30" />
       </div>
 
@@ -220,7 +252,7 @@ export default function Makeup() {
                   const on = i === index;
                   return (
                     <div
-                      key={s.image}
+                      key={s.image ?? s.category}
                       ref={(el) => {
                         slideRefs.current[i] = el;
                       }}
@@ -241,18 +273,31 @@ export default function Makeup() {
                             : "scale-90 border-cream-ghost opacity-50"
                         }`}
                       >
-                        <img
-                          {...imgProps(
-                            s.image,
-                            "(min-width: 1024px) 400px, (min-width: 640px) 340px, 270px",
-                          )}
-                          width={800}
-                          height={1000}
-                          alt={`${s.alt} at ${BUSINESS_NAME}, ${ADDRESS_PARTS.city}`}
-                          loading="lazy"
-                          draggable={false}
-                          className="h-full w-full select-none object-cover"
-                        />
+                        {s.image ? (
+                          <img
+                            {...imgProps(
+                              s.image,
+                              "(min-width: 1024px) 400px, (min-width: 640px) 340px, 270px",
+                            )}
+                            width={800}
+                            height={1000}
+                            alt={`${s.alt} at ${BUSINESS_NAME}, ${ADDRESS_PARTS.city}`}
+                            loading="lazy"
+                            draggable={false}
+                            className="h-full w-full select-none object-cover"
+                          />
+                        ) : (
+                          <span className="flex h-full w-full flex-col items-center justify-center gap-4 bg-gradient-to-b from-wine-rich to-wine px-6 text-center">
+                            <Sparkle className="h-6 w-6 text-cream/60" />
+                            <span className="font-serif text-3xl font-medium leading-tight text-cream">
+                              {CATEGORIES[s.category].title}
+                            </span>
+                            <span className="font-serif text-lg font-light italic text-cream/80">
+                              Tell us your occasion.
+                            </span>
+                            <Sparkle className="h-3 w-3 text-cream/40" />
+                          </span>
+                        )}
                         <div
                           className="pointer-events-none absolute inset-0 bg-gradient-to-t from-wine-deep/50 via-transparent to-transparent"
                           aria-hidden="true"
@@ -299,7 +344,7 @@ export default function Makeup() {
                 <div className="flex items-center">
                   {SLIDES.map((s, i) => (
                     <button
-                      key={s.image}
+                      key={s.image ?? s.category}
                       type="button"
                       onClick={() => goTo(i)}
                       aria-label={`Go to photo ${i + 1}`}
@@ -329,7 +374,7 @@ export default function Makeup() {
             </FadeUp>
 
             {/* Title + line: fade to the active category */}
-            <div className="mt-5 min-h-[9.5rem] sm:min-h-[12.5rem]">
+            <div className="mt-5 min-h-[20rem] sm:min-h-[17rem]">
               <AnimatePresence mode="wait" initial={false}>
                 <motion.div
                   key={active.category}
@@ -347,20 +392,16 @@ export default function Makeup() {
                   <p className="mt-5 font-serif text-2xl font-light italic text-cream/90 sm:text-3xl">
                     {cat.line}
                   </p>
+                  <p className="mt-5 max-w-md text-base font-light leading-relaxed text-cream-dim sm:text-lg">
+                    {cat.text}
+                  </p>
                 </motion.div>
               </AnimatePresence>
             </div>
 
-            <FadeUp delay={0.1}>
-              <p className="mt-4 max-w-md text-base font-light leading-relaxed text-cream-dim sm:text-lg">
-                Personalized makeup for your special occasions and creative
-                expressions.
-              </p>
-            </FadeUp>
-
             {/* Category selector: tap to jump to that category's photos */}
             <ul
-              className="mt-10 max-w-xl border-t border-cream-ghost"
+              className="mt-6 max-w-xl border-t border-cream-ghost"
               aria-label={`Makeup services at ${BUSINESS_NAME}`}
             >
               {CATEGORY_ORDER.map((id, i) => {
@@ -373,7 +414,7 @@ export default function Makeup() {
                         type="button"
                         onClick={() => goToCategory(id)}
                         aria-pressed={on}
-                        className={`group flex w-full items-center gap-5 border-b border-cream-ghost py-4 text-left transition-opacity duration-500 ${
+                        className={`group flex w-full items-center gap-5 border-b border-cream-ghost py-3 text-left transition-opacity duration-500 ${
                           on ? "opacity-100" : "opacity-50 hover:opacity-80"
                         }`}
                       >
@@ -401,7 +442,7 @@ export default function Makeup() {
 
             <FadeUp
               delay={0.15}
-              className="mt-10 flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:gap-6"
+              className="mt-8 flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:gap-6"
             >
               <MagneticButton
                 href={waLink(
