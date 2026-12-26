@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, m, useReducedMotion } from "framer-motion";
 import { X, ChevronLeft, ChevronRight, ZoomIn } from "lucide-react";
 import { FadeUp, SectionHeading, Sparkle, MagneticButton } from "./ui";
 import {
@@ -61,7 +61,6 @@ export default function Gallery() {
             <FadeUp
               key={src}
               delay={(i % 4) * 0.08}
-              y={0}
               className="aspect-[3/4] w-[42vw] max-w-[200px] shrink-0 snap-start md:w-auto md:max-w-none"
             >
               <button
@@ -113,7 +112,7 @@ export default function Gallery() {
       {/* Lightbox */}
       <AnimatePresence>
         {active !== null && (
-          <motion.div
+          <m.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -158,7 +157,7 @@ export default function Gallery() {
               <ChevronRight className="h-5 w-5" />
             </button>
 
-            <motion.img
+            <m.img
               key={active}
               {...imgProps(GALLERY[active], "90vw")}
               alt={
@@ -176,7 +175,7 @@ export default function Gallery() {
               {String(active + 1).padStart(2, "0")} /{" "}
               {String(GALLERY.length).padStart(2, "0")}
             </p>
-          </motion.div>
+          </m.div>
         )}
       </AnimatePresence>
     </section>

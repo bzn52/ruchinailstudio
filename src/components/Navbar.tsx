@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, m, useReducedMotion } from "framer-motion";
 import { Menu, X, Instagram, Sparkles } from "lucide-react";
 import { INSTAGRAM_URL } from "../config";
+import { logoProps } from "../images";
 import { REVEAL_DELAY } from "./ui";
 
 const LINKS = [
@@ -11,7 +12,6 @@ const LINKS = [
   { label: "Contact", href: "#contact" },
 ];
 
-/** Fixed navbar: transparent over the hero, blurred burgundy once scrolled. */
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
@@ -24,7 +24,6 @@ export default function Navbar() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  // Lock body scroll while the mobile menu is open
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
     return () => {
@@ -34,7 +33,7 @@ export default function Navbar() {
 
   return (
     <>
-      <motion.header
+      <m.header
         initial={{ y: -80, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
         transition={{
@@ -52,22 +51,18 @@ export default function Navbar() {
           className="mx-auto flex max-w-7xl items-center justify-between px-5 sm:px-8"
           aria-label="Main"
         >
-          {/* Logo - placeholder /logo.png */}
           <a
             href="#top"
             className="flex items-center gap-3"
             aria-label="Ruchi Nail Studio, home"
           >
             <img
-              src="/logo.png"
+              {...logoProps("74px")}
               alt="Ruchi Nail Studio logo"
-              width={640}
-              height={560}
               className={`w-auto object-contain transition-all duration-500 ${scrolled ? "h-11 sm:h-12" : "h-14 sm:h-16"}`}
             />
           </a>
 
-          {/* Desktop links */}
           <ul className="hidden items-center gap-9 md:flex">
             {LINKS.map((l) => (
               <li key={l.href}>
@@ -103,7 +98,6 @@ export default function Navbar() {
             </a>
           </div>
 
-          {/* Mobile menu toggle */}
           <button
             type="button"
             onClick={() => setOpen(true)}
@@ -114,12 +108,11 @@ export default function Navbar() {
             <Menu className="h-5 w-5" />
           </button>
         </nav>
-      </motion.header>
+      </m.header>
 
-      {/* Full-screen animated mobile menu */}
       <AnimatePresence>
         {open && (
-          <motion.div
+          <m.div
             initial={{ opacity: 0, clipPath: "circle(0% at 92% 6%)" }}
             animate={{ opacity: 1, clipPath: "circle(140% at 92% 6%)" }}
             exit={{ opacity: 0, clipPath: "circle(0% at 92% 6%)" }}
@@ -134,7 +127,7 @@ export default function Navbar() {
           >
             <div className="flex items-center justify-between px-5 py-5">
               <img
-                src="/logo.png"
+                {...logoProps("64px")}
                 alt="Ruchi Nail Studio logo"
                 className="h-14 w-auto object-contain"
               />
@@ -153,7 +146,7 @@ export default function Navbar() {
               aria-label="Mobile"
             >
               {LINKS.map((l, i) => (
-                <motion.a
+                <m.a
                   key={l.href}
                   href={l.href}
                   onClick={() => setOpen(false)}
@@ -169,11 +162,11 @@ export default function Navbar() {
                   <span className="font-serif text-4xl text-cream">
                     {l.label}
                   </span>
-                </motion.a>
+                </m.a>
               ))}
             </nav>
 
-            <motion.div
+            <m.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: reduce ? 0 : 0.5, duration: 0.5 }}
@@ -199,8 +192,8 @@ export default function Navbar() {
                 className="mx-auto h-4 w-4 text-cream-faint"
                 aria-hidden="true"
               />
-            </motion.div>
-          </motion.div>
+            </m.div>
+          </m.div>
         )}
       </AnimatePresence>
     </>

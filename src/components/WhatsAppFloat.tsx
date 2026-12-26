@@ -1,12 +1,12 @@
 import { MessageCircle } from "lucide-react";
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { waLink } from "../config";
 import { REVEAL_DELAY } from "./ui";
 
 /** Floating WhatsApp button - bottom-right cream circle with a soft pulse. */
 export default function WhatsAppFloat() {
   return (
-    <motion.a
+    <m.a
       href={waLink(
         "Hello Ruchi Nail Studio! I'd like to ask about booking an appointment.",
       )}
@@ -27,6 +27,6 @@ export default function WhatsAppFloat() {
       <span className="relative flex h-14 w-14 items-center justify-center rounded-full bg-cream text-wine shadow-lg shadow-wine-deep/50 transition-transform duration-300 group-hover:scale-110">
         <MessageCircle className="h-6 w-6" aria-hidden="true" />
       </span>
-    </motion.a>
+    </m.a>
   );
 }

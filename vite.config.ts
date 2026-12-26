@@ -14,8 +14,6 @@ import {
 import { build404Html, buildLegalHtml } from "./scripts/legal.mjs";
 import { buildServicePages } from "./scripts/service-pages.mjs";
 
-/** Fills the <!--SEO_HEAD--> marker in index.html, writes robots.txt + sitemap.xml and the
- *  legal pages (/privacy/, /terms/, /refunds/), all generated from src/config.js. */
 function seo(): Plugin {
   let publicDir = "";
   return {
@@ -27,7 +25,6 @@ function seo(): Plugin {
       return html.replace("<!--SEO_HEAD-->", buildSeoHead(config));
     },
     configureServer(server) {
-      // npm run dev: serve the legal pages too
       const pages = new Map(
         [...buildLegalHtml(config), ...buildServicePages(config)].map((p) => [
           `/${p.slug}`,
@@ -54,7 +51,6 @@ function seo(): Plugin {
         fileName: "llms.txt",
         source: buildLlmsTxt(config),
       });
-      // A real "not found" page. (If you keep your own public/404.html, that one is used instead.)
       if (!publicDir || !existsSync(join(publicDir, "404.html"))) {
         this.emitFile({
           type: "asset",
@@ -62,7 +58,6 @@ function seo(): Plugin {
           source: build404Html(config),
         });
       }
-      // Cloudflare Pages headers: say that HTML is UTF-8, and cache the hashed build files for a year
       const htmlPaths = [
         "/",
         ...[...buildLegalHtml(config), ...buildServicePages(config)].map(
@@ -102,9 +97,32 @@ function seo(): Plugin {
   };
 }
 
-// https://vitejs.dev/config/
+function inlineCss(): Plugin {
+  return {
+    name: "rns-inline-css",
+    apply: "build",
+    enforce: "post",
+    transformIndexHtml: {
+      order: "post",
+      handler(html, ctx) {
+        const bundle = ctx.bundle;
+        if (!bundle) return html;
+        return html.replace(
+          /<link rel="stylesheet"[^>]*href="\/(assets\/[^"]+\.css)"[^>]*>/g,
+          (tag, file) => {
+            const asset = bundle[file];
+            if (!asset || asset.type !== "asset") return tag;
+            delete bundle[file];
+            return `<style>${asset.source}</style>`;
+          },
+        );
+      },
+    },
+  };
+}
+
 export default defineConfig({
-  plugins: [react(), seo()],
+  plugins: [react(), seo(), inlineCss()],
   resolve: {
     alias: {
       "@": fileURLToPath(new URL("./src", import.meta.url)),

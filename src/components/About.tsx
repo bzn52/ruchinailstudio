@@ -1,10 +1,5 @@
 import { useRef } from "react";
-import {
-  motion,
-  useReducedMotion,
-  useScroll,
-  useTransform,
-} from "framer-motion";
+import { m, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { Tag, MessageCircle, MapPin } from "lucide-react";
 import { FadeUp, RevealLines, SectionHeading, Sparkle } from "./ui";
 import { ABOUT_IMAGE, ADDRESS, ADDRESS_PARTS, BUSINESS_NAME } from "../config";
@@ -62,7 +57,7 @@ export default function About() {
             <div className="arch hairline border-wine/20 p-2.5">
               <div className="arch aspect-[3/4] overflow-hidden">
                 {/* About image - swap in src/config.js (ABOUT_IMAGE) */}
-                <motion.img
+                <m.img
                   {...imgProps(ABOUT_IMAGE, "(min-width: 640px) 448px, 240px")}
                   width={900}
                   height={1200}

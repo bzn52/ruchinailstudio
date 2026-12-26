@@ -1,5 +1,5 @@
 import { useEffect, useState, type FormEvent } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, m } from "framer-motion";
 import { Clock, MessageCircle, Sparkles as SparklesIcon } from "lucide-react";
 import { FadeUp, RevealLines, SectionHeading, MagneticButton } from "./ui";
 import {
@@ -213,7 +213,7 @@ export default function Booking({
               <AnimatePresence mode="wait">
                 {step === "handoff" ? (
                   /* Hand-off state: honest about what has (not) happened */
-                  <motion.div
+                  <m.div
                     key="handoff"
                     initial={{ opacity: 0, scale: 0.94 }}
                     animate={{ opacity: 1, scale: 1 }}
@@ -222,7 +222,7 @@ export default function Booking({
                     className="flex min-h-[28rem] flex-col items-center justify-center text-center"
                     role="status"
                   >
-                    <motion.span
+                    <m.span
                       initial={{ scale: 0 }}
                       animate={{ scale: 1 }}
                       transition={{
@@ -234,7 +234,7 @@ export default function Booking({
                       className="flex h-20 w-20 items-center justify-center rounded-full border border-cream-faint text-cream"
                     >
                       <MessageCircle className="h-9 w-9" aria-hidden="true" />
-                    </motion.span>
+                    </m.span>
                     <h3 className="mt-8 font-serif text-4xl text-cream">
                       One last <em className="font-light italic">step.</em>
                     </h3>
@@ -276,10 +276,10 @@ export default function Booking({
                         New booking
                       </button>
                     </div>
-                  </motion.div>
+                  </m.div>
                 ) : (
                   /* The form */
-                  <motion.form
+                  <m.form
                     key="form"
                     initial={{ opacity: 0 }}
                     animate={{ opacity: 1 }}
@@ -460,7 +460,7 @@ export default function Booking({
                         ).
                       </p>
                     </div>
-                  </motion.form>
+                  </m.form>
                 )}
               </AnimatePresence>
             </div>

@@ -1,9 +1,9 @@
 import { useEffect, useState } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, m, useReducedMotion } from "framer-motion";
 import { ArrowUpRight, X } from "lucide-react";
 import { FadeUp, SectionHeading } from "./ui";
 import { ADDRESS_PARTS, BUSINESS_NAME, SERVICE_CATEGORIES } from "../config";
-import { imgProps } from "../images";
+import { imgProps, thumbProps } from "../images";
 import { SERVICE_PAGES } from "../service-pages";
 
 /** Services - categorised editorial rows on cream; hovering fills the row burgundy
@@ -126,7 +126,7 @@ export default function Services({
                             className="arch hairline relative z-20 block h-20 w-16 shrink-0 border-wine/20 p-0.5 sm:h-24 sm:w-20 lg:hidden"
                           >
                             <img
-                              {...imgProps(s.image ?? cat.image, "80px")}
+                              {...thumbProps(s.image ?? cat.image, "80px")}
                               width={80}
                               height={96}
                               alt={`${s.name} at ${BUSINESS_NAME}, nail salon in ${ADDRESS_PARTS.city}`}
@@ -167,7 +167,7 @@ export default function Services({
                           {/* Image preview - floats beside the row on hover (desktop) */}
                           <AnimatePresence>
                             {active && !reduce && (
-                              <motion.div
+                              <m.div
                                 initial={{
                                   opacity: 0,
                                   scale: 0.85,
@@ -188,7 +188,7 @@ export default function Services({
                                     className="arch aspect-[3/4] w-full object-cover"
                                   />
                                 </div>
-                              </motion.div>
+                              </m.div>
                             )}
                           </AnimatePresence>
 
@@ -248,7 +248,7 @@ export default function Services({
       {/* Photo viewer (mobile / tablet) */}
       <AnimatePresence>
         {photo && (
-          <motion.div
+          <m.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -267,7 +267,7 @@ export default function Services({
             >
               <X className="h-5 w-5" />
             </button>
-            <motion.img
+            <m.img
               key={photo.src}
               {...imgProps(photo.src, "90vw")}
               alt={photo.name}
@@ -278,7 +278,7 @@ export default function Services({
               onClick={(e) => e.stopPropagation()}
             />
             <p className="mt-5 font-serif text-2xl text-cream">{photo.name}</p>
-          </motion.div>
+          </m.div>
         )}
       </AnimatePresence>
     </section>

@@ -299,7 +299,7 @@ ${headExtra}
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header>
-<a href="/" aria-label="${esc(c.BUSINESS_NAME)}, home"><img src="/logo.png" alt="${esc(c.BUSINESS_NAME)} logo" width="640" height="560" /></a>
+<a href="/" aria-label="${esc(c.BUSINESS_NAME)}, home"><img src="/logo-320.webp" srcset="/logo-160.webp 160w, /logo-320.webp 320w, /logo-640.webp 640w" sizes="60px" alt="${esc(c.BUSINESS_NAME)} logo" width="640" height="560" /></a>
 <a href="/">Back to the website</a>
 </header>
 <main id="main">

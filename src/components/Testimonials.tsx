@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, m, useReducedMotion } from "framer-motion";
 import { ChevronLeft, ChevronRight, Star } from "lucide-react";
 import { SectionHeading, Sparkle } from "./ui";
 import { TESTIMONIALS } from "../config";
@@ -44,7 +44,7 @@ export default function Testimonials() {
 
           <div className="relative min-h-[16rem] sm:min-h-[13rem]">
             <AnimatePresence mode="wait">
-              <motion.figure
+              <m.figure
                 key={index}
                 initial={{ opacity: 0, y: reduce ? 0 : 24 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -73,7 +73,7 @@ export default function Testimonials() {
                   </p>
                   <p className="eyebrow mt-1 text-wine/70">{t.service}</p>
                 </figcaption>
-              </motion.figure>
+              </m.figure>
             </AnimatePresence>
           </div>
 

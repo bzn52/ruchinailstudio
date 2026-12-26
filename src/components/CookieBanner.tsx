@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { motion, useReducedMotion } from "framer-motion";
+import { m, useReducedMotion } from "framer-motion";
 import {
   analyticsEnabled,
   getConsent,
@@ -45,7 +45,7 @@ export default function CookieBanner() {
     "flex-1 rounded-full px-5 py-3 text-xs font-medium uppercase tracking-[0.18em] transition-colors";
 
   return (
-    <motion.section
+    <m.section
       aria-label="Cookie notice"
       initial={{ opacity: 0, y: reduce ? 0 : 24 }}
       animate={{ opacity: 1, y: 0 }}
@@ -86,6 +86,6 @@ export default function CookieBanner() {
           Accept
         </button>
       </div>
-    </motion.section>
+    </m.section>
   );
 }

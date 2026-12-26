@@ -1,6 +1,7 @@
 import { Instagram, Phone, MessageCircle } from "lucide-react";
 import { Sparkle } from "./ui";
 import { GA_MEASUREMENT_ID, INSTAGRAM_URL, PHONE, waLink } from "../config";
+import { logoProps } from "../images";
 
 const QUICK_LINKS = [
   { label: "Nail services", href: "#services" },
@@ -10,24 +11,19 @@ const QUICK_LINKS = [
   { label: "Contact and map", href: "#contact" },
 ];
 
-/** Footer - oversized outlined wordmark, logo, quick links, socials. */
 export default function Footer() {
   return (
     <footer className="relative overflow-hidden border-t border-cream-ghost bg-wine-deep pb-10 pt-16">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
-        {/* Top row: logo + links + socials */}
         <div className="flex flex-col items-start justify-between gap-10 md:flex-row md:items-center">
           <a
             href="#top"
             className="flex items-center gap-4"
             aria-label="Back to top, Ruchi Nail Studio"
           >
-            {/* Logo - placeholder /logo.png */}
             <img
-              src="/logo.png"
+              {...logoProps("(min-width: 640px) 128px, 110px")}
               alt="Ruchi Nail Studio logo"
-              width={640}
-              height={560}
               className="h-24 w-auto object-contain sm:h-28"
             />
             <Sparkle className="h-4 w-4 text-cream-faint" />
@@ -49,7 +45,6 @@ export default function Footer() {
           </nav>
 
           <div className="flex items-center gap-3">
-            {/* Social icons */}
             <a
               href={INSTAGRAM_URL}
               target="_blank"
@@ -78,14 +73,12 @@ export default function Footer() {
           </div>
         </div>
 
-        {/* Oversized outlined wordmark */}
         <div className="mt-14 select-none text-center" aria-hidden="true">
           <p className="outline-word whitespace-nowrap font-serif text-[clamp(1.6rem,7vw,6rem)] font-medium leading-none tracking-wide">
             RUCHI NAIL STUDIO
           </p>
         </div>
 
-        {/* Bottom bar */}
         <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-cream-ghost pt-8 sm:flex-row">
           <p className="text-xs font-light text-cream-dim">
             © 2026 Ruchi Nail Studio, nail studio in Kathmandu, Nepal. All
